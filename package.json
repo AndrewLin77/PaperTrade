@@ -1,0 +1,25 @@
+{
+  "name": "wolfiehood",
+  "private": true,
+  "workspaces": ["shared", "server", "client", "scripts"],
+  "scripts": {
+    "dev": "concurrently -n server,client \"npm:dev:server\" \"npm:dev:client\"",
+    "dev:server": "npm run dev --workspace=server",
+    "dev:client": "npm run dev --workspace=client",
+    "build": "npm run build --workspace=client",
+    "db:schema": "npm run db:schema --workspace=server",
+    "import:universe": "npm run import:universe --workspace=scripts",
+    "import:prices": "npm run import:prices --workspace=scripts",
+    "import:fundamentals": "npm run import:fundamentals --workspace=scripts",
+    "seed": "npm run seed --workspace=scripts",
+    "reset": "npm run reset --workspace=scripts",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.48.0",
+    "concurrently": "^9.1.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}

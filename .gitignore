@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+
+# Secrets: API keys must never be committed (spec 2.33)
+.env
+.env.*
+!.env.example
+
+# Market data must not be committed or redistributed (spec 2.38)
+data/
+*.dump
+
+.DS_Store
+.vscode/

@@ -1,0 +1,25 @@
+{
+  "name": "@wolfiehood/scripts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "import:universe": "tsx src/bin/importUniverse.ts",
+    "import:prices": "tsx src/bin/importPrices.ts",
+    "import:fundamentals": "tsx src/bin/importFundamentals.ts",
+    "seed": "tsx src/bin/seed.ts",
+    "reset": "tsx src/bin/reset.ts"
+  },
+  "dependencies": {
+    "@wolfiehood/shared": "*",
+    "@wolfiehood/server": "*",
+    "dotenv": "^16.4.5",
+    "pg": "^8.13.0",
+    "pg-copy-streams": "^6.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.10",
+    "tsx": "^4.19.0"
+  }
+}

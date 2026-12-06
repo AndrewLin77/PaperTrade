@@ -1,0 +1,7 @@
+-- Wolfiehood schema (see design doc §1 Data Diagram)
+-- TODO: tables
+--   securities, daily_prices, import_dates, security_snapshots, fundamentals
+--   users, user_avatars, session, positions, trades
+--   lists, list_items, list_likes, comments, comment_likes
+-- TODO: view current_opinions
+-- TODO: indexes listed in design doc §1

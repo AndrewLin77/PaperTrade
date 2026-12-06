@@ -1,0 +1,8 @@
+:root {
+  --brand: #990000;
+  --bg: #efeeea;
+  --card: #ffffff;
+  --up: #1a7f37;
+  --down: #c62828;
+}
+body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); }
