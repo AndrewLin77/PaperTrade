@@ -1,18 +1,60 @@
 // App — Facade / composition root: wires Database, repositories, services, controllers and middleware.
 import express, { type Express } from 'express';
+import session from 'express-session';
+import connectPgSimple from 'connect-pg-simple';
 import type { Config } from './config';
+import { Database } from './db/Database';
+import { PasswordHasher, type Hasher } from './adapters/PasswordHasher';
+import { NotFoundError } from './errors/AppError';
 import { errorHandler } from './middleware/errorHandler';
+import { noStore } from './middleware/noStore';
+import { UserRepository } from './repositories/UserRepository';
+import { AuthService } from './services/AuthService';
+import { AuthController, SESSION_COOKIE } from './controllers/AuthController';
+
+const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+
+export interface AppDeps {
+  db?: Database;
+  hasher?: Hasher;
+}
 
 export class App {
-  private constructor(private readonly express: Express, private readonly config: Config) {}
+  private constructor(readonly express: Express, readonly db: Database) {}
 
-  static create(config: Config): App {
+  static create(config: Config, deps: AppDeps = {}): App {
+    const db = deps.db ?? Database.get(config.databaseUrl);
+    const hasher = deps.hasher ?? new PasswordHasher();
+
+    // Repositories → services → controllers
+    const users = new UserRepository(db);
+    const auth = new AuthService(db, users, hasher);
+    const controllers = [new AuthController(auth, users)];
+
     const app = express();
-    app.use(express.json());
-    app.get('/api/health', (_req, res) => res.json({ ok: true }));
-    // TODO: session middleware, controllers under /api
+    app.disable('x-powered-by');
+    app.use(express.json({ limit: '100kb' }));
+
+    const PgStore = connectPgSimple(session);
+    app.use(session({
+      name: SESSION_COOKIE,
+      store: new PgStore({ pool: db.pool, tableName: 'session' }),
+      secret: config.sessionSecret,
+      resave: false,
+      saveUninitialized: false, // guests get no cookie and no session row
+      rolling: true,            // each request extends the week
+      cookie: { httpOnly: true, sameSite: 'lax', secure: config.env === 'prod', maxAge: WEEK_MS },
+    }));
+
+    const api = express.Router();
+    api.use(noStore);
+    api.get('/health', (_req, res) => res.json({ ok: true }));
+    for (const c of controllers) api.use(c.build());
+    api.use((_req, _res, next) => next(new NotFoundError('NOT_FOUND', 'No such API endpoint.')));
+    app.use('/api', api);
+
     app.use(errorHandler);
-    return new App(app, config);
+    return new App(app, db);
   }
 
   listen(port: number): void {

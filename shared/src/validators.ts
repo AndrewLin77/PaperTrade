@@ -22,7 +22,7 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export function validateEmail(email: string): string | null {
   const e = email.trim();
   if (e === '') return 'Enter your email address.';
-  if (e.length > LIMITS.emailMax || !EMAIL_RE.test(e)) return 'Enter a valid email address.';
+  if (e.length > LIMITS.emailMax || !EMAIL_RE.test(e)) return 'That is not an email address.';
   return null;
 }
 
@@ -33,13 +33,13 @@ export function validateUsername(username: string): string | null {
 }
 
 export function validatePassword(password: string): string | null {
-  if (password.length < LIMITS.passwordMin) return `Password must be at least ${LIMITS.passwordMin} characters.`;
+  if (password.length < LIMITS.passwordMin) return `A password must be at least ${LIMITS.passwordMin} characters long.`;
   if (new TextEncoder().encode(password).length > LIMITS.passwordMaxBytes) return 'Password is too long.';
   return null;
 }
 
 export function validatePasswordMatch(password: string, confirm: string): string | null {
-  return password === confirm ? null : 'Passwords do not match.';
+  return password === confirm ? null : 'The passwords do not match.';
 }
 
 /** Works with a browser File or a multer file ({ mimetype, size }). */

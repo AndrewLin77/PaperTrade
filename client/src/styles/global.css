@@ -1,8 +1,168 @@
+/* Styles follow the spec's mockups (docs/mockups/fig-3.*.png). */
 :root {
   --brand: #990000;
-  --bg: #efeeea;
+  --brand-dark: #7d0000;
+  --brand-active: #6e0000;
+  --bg: #f1f0ee;
   --card: #ffffff;
+  --text: #1f1f1f;
+  --muted: #5f5f5f;
+  --border: #c9c9c9;
+  --line: #e6e4e0;
   --up: #1a7f37;
   --down: #c62828;
+  --error: #b3261e;
+  --avatar: #57504a;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --script: 'Segoe Script', 'Brush Script MT', 'Lucida Handwriting', cursive;
 }
-body { margin: 0; font-family: system-ui, sans-serif; background: var(--bg); }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--bg);
+}
+h1, h2, h3 { margin: 0; line-height: 1.25; }
+a { color: inherit; }
+main { max-width: 1120px; margin: 0 auto; padding: 16px 20px 64px; }
+.loading { color: var(--muted); text-align: center; padding: 40px; }
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); }
+
+/* ---------- Title bar (all figures) ---------- */
+.title-bar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 22px;
+  height: 56px; padding: 0 20px;
+  background: var(--brand); color: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+.logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
+/* The figures show the wolf with a white outline; drop-shadows draw it around the transparent PNG. */
+.logo-image { height: 40px; width: auto; filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
+.logo-text { font-family: var(--script); font-size: 27px; line-height: 1; white-space: nowrap; }
+.nav-buttons { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
+.nav-button {
+  color: #fff; text-decoration: none; font-weight: 600; font-size: 14px;
+  padding: 7px 11px; border-radius: 6px; white-space: nowrap;
+}
+.nav-button:hover { background: rgba(0, 0, 0, 0.15); }
+.nav-button.active { background: var(--brand-active); }
+.logo:focus-visible, .nav-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* ---------- Avatar & account menu (Figure 3.2) ---------- */
+.avatar {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  border-radius: 50%; object-fit: cover; background: var(--avatar);
+  color: #fff; font-weight: 600; user-select: none;
+}
+.account-menu { position: relative; margin-left: auto; }
+.account-button {
+  display: flex; padding: 0; border: 2px solid #e0e0e0; border-radius: 50%;
+  background: none; cursor: pointer;
+}
+.account-button:hover { border-color: #fff; }
+.account-button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.menu {
+  position: absolute; right: 0; top: 47px; width: 224px; overflow: hidden;
+  background: var(--card); color: var(--text); border-radius: var(--radius);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); display: flex; flex-direction: column;
+}
+.menu-header {
+  padding: 12px 16px; font-size: 13px; font-weight: 600; border-bottom: 1px solid var(--line);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.menu-item {
+  display: block; width: 100%; text-align: left; padding: 11px 16px; border: 0;
+  background: none; color: var(--text); font: inherit; font-size: 13px; text-decoration: none; cursor: pointer;
+}
+.menu-item:hover, .menu-item:focus-visible { background: #f4f2ef; outline: none; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 34px; padding: 0 14px; border-radius: 6px; border: 1px solid transparent;
+  font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer;
+}
+.btn:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.btn:disabled { cursor: not-allowed; }
+.btn-primary { background: var(--brand); color: #fff; }
+.btn-primary:hover:not(:disabled) { background: var(--brand-dark); }
+.btn-primary:disabled { background: #d58d8d; }
+.btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
+.btn-secondary:hover:not(:disabled) { background: #f6f5f3; }
+.btn-secondary:disabled { color: #9a9a9a; }
+.link-button { border: 0; background: none; padding: 0; font: inherit; font-size: 13px; color: var(--brand); cursor: pointer; }
+.link-button:hover { text-decoration: underline; }
+
+/* ---------- Forms (Figures 3.3–3.5) ---------- */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+.field input {
+  display: block; width: 100%; height: 34px; padding: 0 10px;
+  border: 1px solid var(--border); border-radius: 6px; background: #fff;
+  font: inherit; font-size: 13px; color: var(--text);
+}
+.field input:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 1px var(--brand); }
+.field input[readonly] { color: var(--text); }
+.field-invalid input { border-color: var(--error); }
+.field-invalid input:focus { border-color: var(--error); box-shadow: 0 0 0 1px var(--error); }
+.field-error { margin: 6px 0 0; font-size: 13px; color: var(--error); }
+.form-error {
+  margin-bottom: 14px; padding: 8px 12px; border-radius: 6px;
+  background: #fdecea; color: var(--error); font-size: 13px;
+}
+.form-actions { margin-top: 2px; }
+.form-actions-block .btn { width: 100%; height: 32px; font-size: 13px; }
+.form-actions-end { display: flex; justify-content: flex-end; gap: 8px; }
+.checkbox-field { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; font-size: 13px; }
+.checkbox-field input { width: 14px; height: 14px; margin: 0; accent-color: #0b63ce; }
+
+.avatar-picker { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.avatar-picker-body { min-width: 0; }
+.avatar-picker label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.avatar-picker-input { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.avatar-picker-input input { font: inherit; font-size: 13px; max-width: 100%; }
+.avatar-picker .field-error { margin-top: 4px; }
+
+/* ---------- Account card ---------- */
+.account-card { width: 100%; max-width: 448px; margin: 0 auto; padding: 16px; }
+.account-card h1 { font-size: 15px; font-weight: 600; margin: 8px 0 14px; }
+.account-footer { margin: 8px 0 0; font-size: 13px; }
+.account-footer a { text-decoration: none; }
+.account-footer a:hover { text-decoration: underline; color: var(--brand); }
+
+/* ---------- Welcome (Figure 3.1) ---------- */
+.welcome { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 40px; }
+.welcome-image { width: 270px; height: auto; margin-bottom: -6px; filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff); }
+.welcome-title { font-family: var(--script); font-weight: 400; font-size: 52px; color: var(--brand); line-height: 1.1; }
+.welcome-tagline { max-width: 540px; margin: 8px 0 16px; font-size: 17px; line-height: 1.6; color: var(--muted); }
+.welcome-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.welcome-actions .btn { height: 44px; padding: 0 20px; font-size: 15px; }
+
+.not-found { max-width: 448px; margin: 40px auto 0; padding: 24px; text-align: center; }
+.not-found h1 { font-size: 20px; margin-bottom: 8px; }
+
+/* ---------- Toasts ---------- */
+.toast-stack { position: fixed; right: 20px; bottom: 20px; z-index: 50; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  display: flex; align-items: center; gap: 12px; min-width: 260px; max-width: 400px;
+  padding: 12px 12px 12px 16px; border-radius: 8px; color: #fff; font-size: 13px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2); animation: toast-in 0.2s ease-out;
+}
+.toast span { flex: 1; }
+.toast-ok { background: #2b2b2b; }
+.toast-error { background: var(--error); }
+.toast-close { border: 0; background: none; color: inherit; font-size: 18px; line-height: 1; cursor: pointer; opacity: 0.8; }
+.toast-close:hover { opacity: 1; }
+@keyframes toast-in { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+@media (max-width: 720px) {
+  .title-bar { gap: 10px; padding: 0 12px; }
+  .logo-text { display: none; }
+  .menu { right: 0; }
+}
