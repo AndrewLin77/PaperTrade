@@ -11,6 +11,9 @@ import { noStore } from './middleware/noStore';
 import { UserRepository } from './repositories/UserRepository';
 import { AuthService } from './services/AuthService';
 import { AuthController, SESSION_COOKIE } from './controllers/AuthController';
+import { SecurityRepository } from './repositories/SecurityRepository';
+import { MarketService } from './services/MarketService';
+import { MarketController } from './controllers/MarketController';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -29,7 +32,9 @@ export class App {
     // Repositories → services → controllers
     const users = new UserRepository(db);
     const auth = new AuthService(db, users, hasher);
-    const controllers = [new AuthController(auth, users)];
+    const securities = new SecurityRepository(db);
+    const market = new MarketService(securities);
+    const controllers = [new AuthController(auth, users), new MarketController(market)];
 
     const app = express();
     app.disable('x-powered-by');
