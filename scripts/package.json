@@ -8,14 +8,14 @@
     "import:prices": "tsx src/bin/importPrices.ts",
     "import:fundamentals": "tsx src/bin/importFundamentals.ts",
     "seed": "tsx src/bin/seed.ts",
-    "reset": "tsx src/bin/reset.ts"
+    "reset": "tsx src/bin/reset.ts",
+    "snapshots": "tsx src/bin/rebuildSnapshots.ts"
   },
   "dependencies": {
     "@wolfiehood/shared": "*",
     "@wolfiehood/server": "*",
     "dotenv": "^16.4.5",
-    "pg": "^8.13.0",
-    "pg-copy-streams": "^6.0.6"
+    "pg": "^8.13.0"
   },
   "devDependencies": {
     "@types/node": "^22.0.0",

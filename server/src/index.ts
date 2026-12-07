@@ -1,4 +1,4 @@
-import 'dotenv/config';
+import './env';
 import { App } from './app';
 import { Config } from './config';
 
