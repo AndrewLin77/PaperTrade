@@ -1,3 +1,11 @@
-// portfolioApi — portfolio, trades, placeOrder, startOver.
-// TODO: implement
-export {};
+// portfolioApi — portfolio, trades, account (for the Trade Modal), placeOrder, startOver.
+import type { OrderRequest, OrderResult, Page, PortfolioView, TradeAccount, TradeRow } from '@wolfiehood/shared';
+import { api } from './ApiClient';
+
+export const portfolioApi = {
+  portfolio: () => api.get<PortfolioView>('/portfolio'),
+  trades: (page: number) => api.get<Page<TradeRow>>(`/portfolio/trades${page > 1 ? `?page=${page}` : ''}`),
+  account: (symbol: string) => api.get<TradeAccount>('/portfolio/account/' + encodeURIComponent(symbol)),
+  placeOrder: (order: OrderRequest) => api.post<OrderResult>('/portfolio/orders', order),
+  startOver: () => api.post<void>('/portfolio/reset'),
+};

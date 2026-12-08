@@ -14,6 +14,9 @@ import { AuthController, SESSION_COOKIE } from './controllers/AuthController';
 import { SecurityRepository } from './repositories/SecurityRepository';
 import { MarketService } from './services/MarketService';
 import { MarketController } from './controllers/MarketController';
+import { PortfolioRepository } from './repositories/PortfolioRepository';
+import { TradingService } from './services/TradingService';
+import { PortfolioController } from './controllers/PortfolioController';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -34,7 +37,13 @@ export class App {
     const auth = new AuthService(db, users, hasher);
     const securities = new SecurityRepository(db);
     const market = new MarketService(securities);
-    const controllers = [new AuthController(auth, users), new MarketController(market)];
+    const portfolios = new PortfolioRepository(db);
+    const trading = new TradingService(db, portfolios);
+    const controllers = [
+      new AuthController(auth, users),
+      new MarketController(market),
+      new PortfolioController(trading, securities),
+    ];
 
     const app = express();
     app.disable('x-powered-by');
