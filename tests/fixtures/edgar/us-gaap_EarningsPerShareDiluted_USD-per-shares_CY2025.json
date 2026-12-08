@@ -1,0 +1,20 @@
+{
+ "taxonomy": "us-gaap",
+ "tag": "EarningsPerShareDiluted",
+ "ccp": "CY2025",
+ "uom": "USD-per-shares",
+ "label": "EarningsPerShareDiluted",
+ "description": "",
+ "pts": 1,
+ "data": [
+  {
+   "accn": "0000000000-00-000000",
+   "cik": 77476,
+   "entityName": "Company 77476",
+   "loc": "US-XX",
+   "start": "2024-12-29",
+   "end": "2025-12-27",
+   "val": 6.95
+  }
+ ]
+}

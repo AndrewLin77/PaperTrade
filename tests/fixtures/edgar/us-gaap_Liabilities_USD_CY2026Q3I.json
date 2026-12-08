@@ -1,0 +1,19 @@
+{
+ "taxonomy": "us-gaap",
+ "tag": "Liabilities",
+ "ccp": "CY2026Q3I",
+ "uom": "USD",
+ "label": "Liabilities",
+ "description": "",
+ "pts": 1,
+ "data": [
+  {
+   "accn": "0000000000-00-000000",
+   "cik": 320193,
+   "entityName": "Company 320193",
+   "loc": "US-XX",
+   "end": "2026-09-26",
+   "val": 300000000000
+  }
+ ]
+}

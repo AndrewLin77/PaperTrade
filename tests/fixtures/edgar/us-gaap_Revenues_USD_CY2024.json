@@ -1,0 +1,38 @@
+{
+ "taxonomy": "us-gaap",
+ "tag": "Revenues",
+ "ccp": "CY2024",
+ "uom": "USD",
+ "label": "Revenues",
+ "description": "",
+ "pts": 3,
+ "data": [
+  {
+   "accn": "0000000000-00-000000",
+   "cik": 789019,
+   "entityName": "Company 789019",
+   "loc": "US-XX",
+   "start": "2023-07-01",
+   "end": "2024-06-30",
+   "val": 245100000000
+  },
+  {
+   "accn": "0000000000-00-000001",
+   "cik": 21344,
+   "entityName": "Company 21344",
+   "loc": "US-XX",
+   "start": "2024-01-01",
+   "end": "2024-12-31",
+   "val": 47000000000
+  },
+  {
+   "accn": "0000000000-00-000002",
+   "cik": 77476,
+   "entityName": "Company 77476",
+   "loc": "US-XX",
+   "start": "2023-12-31",
+   "end": "2024-12-28",
+   "val": 99999000000
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "taxonomy": "us-gaap",
+ "tag": "WeightedAverageNumberOfDilutedSharesOutstanding",
+ "ccp": "CY2025",
+ "uom": "shares",
+ "label": "WeightedAverageNumberOfDilutedSharesOutstanding",
+ "description": "",
+ "pts": 2,
+ "data": [
+  {
+   "accn": "0000000000-00-000000",
+   "cik": 21344,
+   "entityName": "Company 21344",
+   "loc": "US-XX",
+   "start": "2025-01-01",
+   "end": "2025-12-31",
+   "val": 4310000000
+  },
+  {
+   "accn": "0000000000-00-000001",
+   "cik": 77476,
+   "entityName": "Company 77476",
+   "loc": "US-XX",
+   "start": "2024-12-29",
+   "end": "2025-12-27",
+   "val": 1375000000
+  }
+ ]
+}

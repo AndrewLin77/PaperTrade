@@ -5,7 +5,7 @@ import type { Database, Tx } from '@wolfiehood/server/db/Database';
 export type Stats = Record<string, number | string>;
 
 export abstract class ImportScript<Raw, Records> {
-  constructor(protected readonly db: Database, protected readonly log: Pick<Console, 'log' | 'warn'> = console) {}
+  constructor(protected readonly db: Pick<Database, 'query' | 'transaction'>, protected readonly log: Pick<Console, 'log' | 'warn'> = console) {}
 
   async run(): Promise<Stats> {
     const raw = await this.fetch();

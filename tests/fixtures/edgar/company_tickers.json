@@ -1,0 +1,32 @@
+{
+ "0": {
+  "cik_str": 320193,
+  "ticker": "AAPL",
+  "title": "Company AAPL"
+ },
+ "1": {
+  "cik_str": 789019,
+  "ticker": "MSFT",
+  "title": "Company MSFT"
+ },
+ "2": {
+  "cik_str": 21344,
+  "ticker": "KO",
+  "title": "Company KO"
+ },
+ "3": {
+  "cik_str": 77476,
+  "ticker": "PEP",
+  "title": "Company PEP"
+ },
+ "4": {
+  "cik_str": 1045810,
+  "ticker": "NVDA",
+  "title": "Company NVDA"
+ },
+ "5": {
+  "cik_str": 999999,
+  "ticker": "ZZZQ",
+  "title": "Company ZZZQ"
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "taxonomy": "us-gaap",
+ "tag": "NetIncomeLoss",
+ "ccp": "CY2025",
+ "uom": "USD",
+ "label": "NetIncomeLoss",
+ "description": "",
+ "pts": 4,
+ "data": [
+  {
+   "accn": "0000000000-00-000000",
+   "cik": 320193,
+   "entityName": "Company 320193",
+   "loc": "US-XX",
+   "start": "2024-09-29",
+   "end": "2025-09-27",
+   "val": 93700000000
+  },
+  {
+   "accn": "0000000000-00-000001",
+   "cik": 789019,
+   "entityName": "Company 789019",
+   "loc": "US-XX",
+   "start": "2024-07-01",
+   "end": "2025-06-30",
+   "val": 101800000000
+  },
+  {
+   "accn": "0000000000-00-000002",
+   "cik": 21344,
+   "entityName": "Company 21344",
+   "loc": "US-XX",
+   "start": "2025-01-01",
+   "end": "2025-12-31",
+   "val": 12100000000
+  },
+  {
+   "accn": "0000000000-00-000003",
+   "cik": 77476,
+   "entityName": "Company 77476",
+   "loc": "US-XX",
+   "start": "2024-12-29",
+   "end": "2025-12-27",
+   "val": 9500000000
+  }
+ ]
+}

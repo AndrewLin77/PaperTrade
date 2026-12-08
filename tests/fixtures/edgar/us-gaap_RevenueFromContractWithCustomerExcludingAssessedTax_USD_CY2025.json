@@ -1,0 +1,29 @@
+{
+ "taxonomy": "us-gaap",
+ "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+ "ccp": "CY2025",
+ "uom": "USD",
+ "label": "RevenueFromContractWithCustomerExcludingAssessedTax",
+ "description": "",
+ "pts": 2,
+ "data": [
+  {
+   "accn": "0000000000-00-000000",
+   "cik": 320193,
+   "entityName": "Company 320193",
+   "loc": "US-XX",
+   "start": "2024-09-29",
+   "end": "2025-09-27",
+   "val": 391000000000
+  },
+  {
+   "accn": "0000000000-00-000001",
+   "cik": 21344,
+   "entityName": "Company 21344",
+   "loc": "US-XX",
+   "start": "2025-01-01",
+   "end": "2025-12-31",
+   "val": 1234
+  }
+ ]
+}

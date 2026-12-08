@@ -1,0 +1,19 @@
+{
+ "taxonomy": "us-gaap",
+ "tag": "StockholdersEquity",
+ "ccp": "CY2026Q2I",
+ "uom": "USD",
+ "label": "StockholdersEquity",
+ "description": "",
+ "pts": 1,
+ "data": [
+  {
+   "accn": "0000000000-00-000000",
+   "cik": 789019,
+   "entityName": "Company 789019",
+   "loc": "US-XX",
+   "end": "2026-06-30",
+   "val": 320000000000
+  }
+ ]
+}
