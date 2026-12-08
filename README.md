@@ -2,46 +2,142 @@
 
 PERN app for researching real stocks, sharing recommendation lists, and trading with simulated money.
 
+This page takes you from a fresh clone to the running app. With the quick price import it takes
+about **10 minutes**; with a full year of prices, about **1 hour**, almost all of it waiting on the
+price provider's free-plan limit of 5 requests a minute.
+
+## 1. Install the prerequisites
+
+- **Node.js 20 or later** (https://nodejs.org)
+- **PostgreSQL**, running locally (https://www.postgresql.org/download; developed on version 18).
+  You need a user that can create databases; the default `postgres` superuser is fine.
+- **Google Chrome**, only for the end-to-end tests
+
+## 2. Get two keys (about 5 minutes, both free)
+
+| Key | How to get it | Used for |
+|-----|---------------|----------|
+| **Massive API key** | Create a free account at https://massive.com (formerly Polygon.io) and copy your API key from your dashboard. The free plan is enough. | Daily stock prices |
+| **SEC EDGAR User-Agent** | Nothing to sign up for. The SEC only asks every program to identify itself with a name and email, e.g. `Jane Grader jane@stonybrook.edu`. | Company fundamentals (revenue, EPS, …) |
+
+## 3. Clone, install and configure (about 2 minutes)
+
+```bash
+git clone https://github.com/SBU-CSE316-F26/316-FP-Wizards.git
+cd 316-FP-Wizards
+npm install
+cp .env.example .env          # Windows Command Prompt: copy .env.example .env
+```
+
+Open `.env` and fill it in:
+
+| Variable | What to put |
+|----------|-------------|
+| `DATABASE_URL` | `postgres://USER:PASSWORD@localhost:5432/wolfiehood`, with your PostgreSQL user and password. The database is created for you |
+| `TEST_DATABASE_URL` | The same, with a database name containing "test", e.g. `…/wolfiehood_test`. Only the tests use it |
+| `SESSION_SECRET` | Any long random string |
+| `PORT` | Leave as `4000` |
+| `NODE_ENV` | Leave as `dev` |
+| `MASSIVE_API_KEY` | Your Massive key |
+| `EDGAR_USER_AGENT` | Your name and email, e.g. `Jane Grader jane@stonybrook.edu` |
+
+`npm install` may warn that it skipped esbuild's install scripts; that is harmless.
+
+## 4. Load the data
+
+Run these in order. Each prints what it did and how long it took. If one fails, it writes nothing
+and tells you what to fix, so you can simply run it again.
+
+| Step | Command | Time | What it does |
+|------|---------|------|--------------|
+| 1 | `npm run db:schema` | seconds | Creates the database and its tables |
+| 2 | `npm run import:universe` | seconds | About 5,900 stocks and ETFs, with S&P 500, Dow 30 and NASDAQ membership and sectors |
+| 3 | `npm run import:prices` | **~55 min** | A year of daily closing prices (272 requests at 5 a minute) |
+|   | *or, to start sooner:* `npm run import:prices -- --days 14` | **~3 min** | The last two weeks only; see below |
+| 4 | `npm run import:fundamentals` | ~1 min | The latest annual report of every company that files one (over 3,000) |
+| 5 | `npm run seed` | under a minute | 500 sample users, 2,000 lists, 20,000 comments, 50,000 trades, 10,000 likes |
+
+**The quick way:** with `--days 14` everything works, but statistics that need more history (52-week
+high and low, 1-month to 1-year returns) show a dash. To fill them in later, stop the app, run
+`npm run import:prices` with no options, and it fetches only the older dates it doesn't have yet. You
+can stop the price import at any time and run it again to continue where it stopped.
+
+## 5. Run it
+
+```bash
+npm run dev
+```
+
+Open **http://localhost:5173** (the API runs on port 4000). Log in as one of the sample users:
+
+| Email | Password |
+|-------|----------|
+| joe@shmo.com | 12345678 |
+| jane@doe.com | abcdefgh |
+| any other sample user | wolfiehood |
+
+The other 498 sample users' emails have the form `first.last.N@example.com`; the app never shows
+email addresses, so Joe and Jane are the easiest to use. Or choose **Continue as Guest**, or create your own account. Things to try: Markets → find a stock
+→ Trade; Lists → Create List; Trending; Investors.
+
+## If something goes wrong
+
+| You see | Do this |
+|---------|---------|
+| `MASSIVE_API_KEY is not set` or `Massive refused … (HTTP 401/403)` | Check the key in `.env` |
+| `EDGAR_USER_AGENT is not set` or `The SEC refused … (HTTP 403)` | Put a name **and** an email in `EDGAR_USER_AGENT` |
+| `password authentication failed` or `ECONNREFUSED` | Check that PostgreSQL is running and that the user and password in `DATABASE_URL` are right |
+| `There are no stocks yet`, `No securities in the database` or `There is no market data to trade at` | Run the steps in section 4 in order |
+| `npm run seed` says `There are already … users` | Use `npm run reset` instead (it replaces all users; see below) |
+| "Something went wrong" in the app after pulling new code | Run `npm run db:schema` again: it applies only new migrations |
+| Port 4000 or 5173 already in use | Stop the other program. If you must change `PORT`, start the app with `API_PORT` set to the same number |
+
+## Sample data
+
+`npm run seed` fills an empty database. It refuses to run if there are any users. `npm run reset`
+erases **all** users and everything they made (your own accounts too), then generates the sample
+data again. Market data is never touched. Both take `--seed <number>` (default 316) and
+`--size full|test`, e.g. `npm run reset -- --seed 7 --size test`. The same seed and market data
+always give the same data, apart from timestamps, which are placed relative to when you run it.
+Every sample trade was made at a real imported closing price and follows the trading rules.
+
+## Keeping the data current
+
+Rerun `npm run import:prices` (it fetches only the days you don't have) and, now and then,
+`npm run import:fundamentals` (it replaces the old figures). `npm run import:universe` is safe to
+rerun and never duplicates. `npm run snapshots` rebuilds the per-stock summaries from stored prices,
+though the price import already does this.
+
+Price data must not be committed or redistributed: each person imports their own copy with their own
+key. `.env`, `data/` and database dumps are ignored by git.
+
+## Tests
+
+Tests never touch your development database. They use `TEST_DATABASE_URL`, with an invented market
+of 32 securities and invented prices, so they need no keys and no network.
+
+```bash
+npm run db:schema:test   # once (and again after pulling new migrations)
+npm test                 # unit, integration, import and seed tests (Vitest), about 10 seconds
+npm run test:e2e         # end-to-end tests (Playwright), about 1 minute
+```
+
+- Without `TEST_DATABASE_URL`, `npm test` skips the database tests and runs the rest.
+- `npm run test:e2e` starts its own API (port 4100) and app (port 5174) on the test database, so it
+  can run alongside `npm run dev`. The sample data is reset before every test.
+- It uses your installed Google Chrome. To use Playwright's own browser instead, run
+  `npx playwright install chromium` once, then `PW_CHANNEL=chromium npm run test:e2e`.
+- `SEED_FULL=1 npm test` also times a full-size reset and the rankings on full-size data.
+- In Windows PowerShell, set a variable for one command like this:
+  `$env:SEED_FULL='1'; npm test` (then `Remove-Item Env:SEED_FULL`).
+- `npm run build` checks that the client compiles for production.
+
 ## Layout
 
 | Folder    | What lives there |
 |-----------|------------------|
 | `shared/` | Pure rules used by server, client and seed generator (TradingRules, ListPolicy, Rating, validators) |
-| `server/` | Express API: controllers → services → repositories, middleware, error hierarchy, SQL schema |
+| `server/` | Express API: controllers → services → repositories, middleware, error hierarchy, SQL migrations |
 | `client/` | React (Vite) app: screens, modals, components, API facade, contexts, Edit List undo/redo |
 | `scripts/`| Developer npm scripts: import universe/prices/fundamentals, generate/reset sample data |
-| `tests/`  | Playwright e2e specs (one per use-case group) and script/seed specs with recorded fixtures |
-
-## Setup
-
-```bash
-npm install
-cp .env.example .env        # fill in DATABASE_URL, MASSIVE_API_KEY, EDGAR_USER_AGENT
-npm run db:schema
-npm run import:universe
-npm run import:prices       # ~1 hour first time (5 req/min)
-npm run import:fundamentals
-npm run seed
-npm run dev
-```
-
-## Sample data
-
-`npm run seed` fills an empty database with a realistic community: 500 users, 2,000 lists,
-20,000 comments, 50,000 trades and 10,000 likes, all traded at real imported closing prices.
-It refuses to run if there are any users. `npm run reset` erases **all** users and everything
-they made (your own account too), then generates the same data again. Market data is never touched.
-
-| Log in as | Password |
-|-----------|----------|
-| joe@shmo.com | 12345678 |
-| jane@doe.com | abcdefgh |
-| any other sample user (`…@example.com`) | wolfiehood |
-
-Both scripts take `--seed <number>` (default 316) and `--size full|test`, e.g.
-`npm run reset -- --seed 7 --size test`. The same seed and market data always give the
-same data, apart from timestamps, which are placed relative to when you run it.
-
-Tests never use your development database: they use `TEST_DATABASE_URL` (its name must
-contain "test"), with invented prices, and `npm run db:schema:test` creates it.
-`SEED_FULL=1 npm test` also times a full-size reset.
+| `tests/`  | Unit and integration tests (Vitest), import and seed tests with fixtures in each provider's format, and Playwright end-to-end specs (one per use-case group) |
