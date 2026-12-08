@@ -1,70 +1,49 @@
-// CommentController — stock/list comments, replies, edit, delete, like.
-import { Request } from "express";
-import { ValidationError, NotFoundError } from "../errors/AppError";
-import { requireAuth } from "../middleware/requireAuth";
-import type { CommentService } from "../services/CommentService";
-import { BaseController } from "./BaseController";
+// CommentController — comments on a stock or a list, replies, edit, delete, like (spec 2.23–2.27).
+// Reading is open to guests; everything else needs a login.
+//   GET  /stocks/:symbol/comments?sort=&page=     GET  /lists/:id/comments?sort=&page=
+//   POST /stocks/:symbol/comments {body, parentId?} POST /lists/:id/comments {body, parentId?}
+//   PATCH /comments/:id {body}   DELETE /comments/:id   PUT|DELETE /comments/:id/like
+import type { Request } from 'express';
+import { DEFAULT_COMMENT_SORT, isCommentSort } from '@wolfiehood/shared';
+import { optionalAuth } from '../middleware/optionalAuth';
+import { requireAuth } from '../middleware/requireAuth';
+import type { CommentService, TargetParam } from '../services/CommentService';
+import { BaseController } from './BaseController';
 
-export class CommentController extends BaseController{
-  // TODO: implement
+const stock = (req: Request): TargetParam => ({ kind: 'stock', symbol: req.params.symbol });
+const list = (req: Request): TargetParam => ({ kind: 'list', id: CommentController.parseId(req.params.id) });
+
+function readPage(req: Request) {
+  const sort = isCommentSort(req.query.sort) ? req.query.sort : DEFAULT_COMMENT_SORT;
+  const page = Number(req.query.page);
+  return { sort, page: Number.isInteger(page) && page >= 1 && page <= 100_000 ? page : 1 };
+}
+
+export class CommentController extends BaseController {
   constructor(private readonly comments: CommentService) {
     super();
   }
 
+  static parseId(value: string | undefined): number | null {
+    return BaseController.id(value);
+  }
+
   protected routes(): void {
-    this.get('/comments', async (req: Request) => {
-      const targetType = String(req.query.targetType || '') as 'stock' | 'list';
-      const targetId = String(req.query.targetId || '');
-      const sort = String(req.query.sort || 'newest') as 'newest' | 'most_liked';
-      const page = Number(req.query.page) || 1;
-      const pageSize = Number(req.query.pageSize) || 20;
-
-      if (!targetType || !targetId) {
-        throw new ValidationError('INVALID_INPUT', 'targetType and targetId are required.');
-      }
-
-      return this.comments.getComments(targetType, targetId, sort, page, pageSize);
-    });
-
-    this.post('/comments', requireAuth, async (req: Request) => {
-      const b = req.body ?? {};
-      const comment = await this.comments.createComment(req.viewerId!, {
-        targetType: b.targetType as 'stock' | 'list',
-        targetId: String(b.targetId || ''),
-        body: String(b.body || ''),
-        parentId: b.parentId ? Number(b.parentId) : null,
+    for (const [path, target] of [['/stocks/:symbol/comments', stock], ['/lists/:id/comments', list]] as const) {
+      this.get(path, optionalAuth, (req) => {
+        const { sort, page } = readPage(req);
+        return this.comments.page(target(req), sort, page, req.viewerId ?? null);
       });
-      return { comment };
-    });
+      this.post(path, requireAuth, async (req, res) => {
+        const comment = await this.comments.post(req.viewerId!, target(req), req.body ?? {});
+        res.status(201);
+        return comment;
+      });
+    }
 
-    this.patch('/comments/:id', requireAuth, async (req: Request) => {
-      const id = BaseController.id(req.params.id);
-      if (id === null) {
-        throw new NotFoundError('NOT_FOUND', 'Invalid comment ID.');
-      }
-
-      const comment = await this.comments.editComment(req.viewerId!, id, String(req.body?.body || ''));
-      return { comment };
-    });
-
-    this.delete('/comments/:id', requireAuth, async (req: Request) => {
-      const id = BaseController.id(req.params.id);
-      if (id === null) {
-        throw new NotFoundError('NOT_FOUND', 'Invalid comment ID.'); 
-      }
-
-      await this.comments.deleteComment(req.viewerId!, id);
-      return undefined; // Gets turned into 204 No Content
-    });
-
-    this.post('/comments/:id', requireAuth, async (req: Request) => {
-      const id = BaseController.id(req.params.id);
-      if (id === null) {
-        throw new NotFoundError('NOT_FOUND', 'Invalid comment ID.');
-      }
-
-      const comment = await this.comments.toggleLike(req.viewerId!, id);
-      return { comment };
-    }); 
+    this.patch('/comments/:id', requireAuth, (req) => this.comments.edit(req.viewerId!, BaseController.id(req.params.id), req.body ?? {}));
+    this.delete('/comments/:id', requireAuth, (req) => this.comments.remove(req.viewerId!, BaseController.id(req.params.id)));
+    this.put('/comments/:id/like', requireAuth, (req) => this.comments.like(req.viewerId!, BaseController.id(req.params.id), true));
+    this.delete('/comments/:id/like', requireAuth, (req) => this.comments.like(req.viewerId!, BaseController.id(req.params.id), false));
   }
 }

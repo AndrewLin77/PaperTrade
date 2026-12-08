@@ -1,5 +1,5 @@
 // StockScreen — everything the site knows about one stock (Figure 3.8, spec 2.10).
-// Logged-in users get Trade (spec 2.11) and Add to List (spec 2.16) buttons.
+// Logged-in users get Trade (spec 2.11) and Add to List (spec 2.16) buttons; everyone sees the comments (2.23–2.27).
 import { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../state/AuthContext';
@@ -13,6 +13,7 @@ import StatsCard from '../components/stock/StatsCard';
 import ReturnsCard from '../components/stock/ReturnsCard';
 import FundamentalsCard from '../components/stock/FundamentalsCard';
 import RatingsCard from '../components/stock/RatingsCard';
+import CommentSection from '../components/comments/CommentSection';
 import NotFoundScreen from './NotFoundScreen';
 
 export default function StockScreen() {
@@ -74,6 +75,7 @@ export default function StockScreen() {
           <RatingsCard stock={stock} />
         </div>
       </div>
+      <CommentSection target={{ kind: 'stock', symbol: stock.symbol }} />
     </div>
   );
 }

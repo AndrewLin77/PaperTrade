@@ -1,58 +1,62 @@
-// CommentThread
+// CommentThread — a top-level comment, its replies indented beneath it (oldest first), and the reply box.
 import { useState } from 'react';
-import type { CommentData } from '../../api/commentsApi';
+import type { CommentThreadView, CommentView } from '@wolfiehood/shared';
+import type { CommentTargetRef } from '../../api/commentsApi';
 import CommentItem from './CommentItem';
 import ReplyBox from './ReplyBox';
 
 interface Props {
-  comment: CommentData;
-  replies: CommentData[];
-  targetType: 'stock' | 'list';
-  targetId: string | number;
-  onUpdate: () => void;
+  thread: CommentThreadView;
+  target: CommentTargetRef;
+  onChanged(thread: CommentThreadView): void;
+  /** How many comments went (1 + its replies, or 1 for a reply), and whether the whole thread did. */
+  onDeleted(gone: number, whole: boolean): void;
 }
 
-export default function CommentThread({ comment, replies, targetType, targetId, onUpdate }: Props) {
-  const [isReplying, setIsReplying] = useState(false);
+export default function CommentThread({ thread, target, onChanged, onDeleted }: Props) {
+  const [replying, setReplying] = useState(false);
+  const setReply = (reply: CommentView) =>
+    onChanged({ ...thread, replies: thread.replies.map((r) => (r.id === reply.id ? reply : r)) });
 
   return (
-    <div className="comment-thread" style={{ marginBottom: '2rem' }}>
-      
-      {/* The parent comment */}
-      <CommentItem 
-        comment={comment} 
-        onUpdate={onUpdate} 
-        onReplyClick={() => setIsReplying(!isReplying)} 
+    <li className="comment-thread">
+      <CommentItem
+        comment={thread}
+        replyCount={thread.replies.length}
+        onReply={() => setReplying((r) => !r)}
+        onChanged={(c) => onChanged({ ...thread, ...c })}
+        onDeleted={() => onDeleted(1 + thread.replies.length, true)}
       />
-      
-      {/* Conditionally render the ReplyBox */}
-      {isReplying && (
-        <div style={{ marginLeft: '2rem', marginTop: '1rem' }}>
-          <ReplyBox 
-            targetType={targetType}
-            targetId={targetId}
-            parentId={comment.id}
-            onSuccess={() => {
-              setIsReplying(false);
-              onUpdate();
-            }}
-            onCancel={() => setIsReplying(false)}
-          />
-        </div>
-      )}
-
-      {/* Render the replies */}
-      {replies.length > 0 && (
-        <div className="comment-replies" style={{ marginLeft: '2rem', marginTop: '1rem', borderLeft: '2px solid #eee', paddingLeft: '1rem' }}>
-          {replies.map(reply => (
-            <CommentItem 
-              key={reply.id} 
-              comment={reply} 
-              onUpdate={onUpdate} 
-            />
+      {(thread.replies.length > 0 || replying) && (
+        <ul className="comment-replies">
+          {thread.replies.map((r) => (
+            <li key={r.id}>
+              <CommentItem
+                comment={r}
+                replyCount={null}
+                onChanged={setReply}
+                onDeleted={() => {
+                  onChanged({ ...thread, replies: thread.replies.filter((x) => x.id !== r.id) });
+                  onDeleted(1, false);
+                }}
+              />
+            </li>
           ))}
-        </div>
+          {replying && (
+            <li>
+              <ReplyBox
+                target={target}
+                parentId={thread.id}
+                onCancel={() => setReplying(false)}
+                onReplied={(reply) => {
+                  setReplying(false);
+                  onChanged({ ...thread, replies: [...thread.replies, reply] });
+                }}
+              />
+            </li>
+          )}
+        </ul>
       )}
-    </div>
+    </li>
   );
 }

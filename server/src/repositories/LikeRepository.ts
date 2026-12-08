@@ -4,21 +4,32 @@ import { BaseRepository } from "./BaseRepository";
 export class LikeRepository extends BaseRepository {
   // Comment likes
 
-  async addCommentLike(commentId: number, userId: number): Promise<void> {
-    // ON CONFLICT DO NOTHING ensures a user can't like the same comment twice
-    await this.sql.query(
-      `INSERT INTO comment_likes (comment_id, user_id)
-       VALUES ($1, $2)
-       ON CONFLICT DO NOTHING`,
+  // Both keep comments.like_count in step in the same statement (for Most liked), and return the
+  // like count afterwards. ON CONFLICT DO NOTHING ensures a user can't like the same comment twice.
+
+  async addCommentLike(commentId: number, userId: number): Promise<number> {
+    const row = await this.one<{ likeCount: number }>(
+      `WITH ins AS (
+         INSERT INTO comment_likes (comment_id, user_id) VALUES ($1, $2)
+         ON CONFLICT DO NOTHING RETURNING comment_id
+       )
+       UPDATE comments SET like_count = like_count + (SELECT count(*) FROM ins)::int
+       WHERE id = $1 RETURNING like_count AS "likeCount"`,
       [commentId, userId]
     );
+    return row?.likeCount ?? 0;
   }
 
-  async removeCommentLike(commentId: number, userId: number): Promise<void> {
-    await this.sql.query(
-      `DELETE FROM comment_likes WHERE comment_id = $1 AND user_id = $2`,
+  async removeCommentLike(commentId: number, userId: number): Promise<number> {
+    const row = await this.one<{ likeCount: number }>(
+      `WITH del AS (
+         DELETE FROM comment_likes WHERE comment_id = $1 AND user_id = $2 RETURNING comment_id
+       )
+       UPDATE comments SET like_count = like_count - (SELECT count(*) FROM del)::int
+       WHERE id = $1 RETURNING like_count AS "likeCount"`,
       [commentId, userId]
     );
+    return row?.likeCount ?? 0;
   }
 
   async hasLikedComment(commentId: number, userId: number): Promise<boolean> {

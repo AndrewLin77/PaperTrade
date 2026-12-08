@@ -1,118 +1,98 @@
-// CommentItem
+// CommentItem — avatar, name (linking to the Investor Screen), date, "(edited)", the text, and the
+// Like (n) · Reply · Edit · Delete links (Figure 3.8, spec 2.23–2.27). The text is rendered as plain
+// text by React, never as HTML, so a "<script>" in a comment is shown, not run.
 import { useState } from 'react';
-import type { CommentData } from '../../api/commentsApi';
+import { Link } from 'react-router-dom';
+import type { CommentView } from '@wolfiehood/shared';
 import { commentsApi } from '../../api/commentsApi';
-import { useAuth } from '../../state/AuthContext'; 
+import { ApiError } from '../../api/ApiClient';
+import { useAuth } from '../../state/AuthContext';
+import { useToast } from '../../state/ToastContext';
+import { count, date, dateTime } from '../../lib/format';
+import Avatar from '../common/Avatar';
+import VerifyDeleteCommentModal from '../../modals/VerifyDeleteCommentModal';
+import CommentComposer from './CommentComposer';
 
 interface Props {
-  comment: CommentData;
-  onUpdate: () => void;
-  onReplyClick?: () => void;
+  comment: CommentView;
+  /** Replies deleted with it; null for a reply. */
+  replyCount: number | null;
+  /** Top-level comments only: there is one level of replies (spec 2.24). */
+  onReply?(): void;
+  onChanged(comment: CommentView): void;
+  onDeleted(): void;
 }
 
-export default function CommentItem({ comment, onUpdate, onReplyClick }: Props) {
-  const { user } = useAuth(); 
-  
-  const [isEditing, setIsEditing] = useState(false);
-  const [editBody, setEditBody] = useState(comment.body);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+export default function CommentItem({ comment: c, replyCount, onReply, onChanged, onDeleted }: Props) {
+  const { status, user } = useAuth();
+  const { notify } = useToast();
+  const [editing, setEditing] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [liking, setLiking] = useState(false);
+  const loggedIn = status === 'user';
+  const mine = user?.id === c.author.id;
 
-  const isOwner = user?.id === comment.author_id;
-
-  const handleEdit = async () => {
-    if (!editBody.trim()) return;
-    setIsSubmitting(true);
+  const toggleLike = async () => {
+    setLiking(true);
     try {
-      await commentsApi.edit(comment.id, editBody);
-      setIsEditing(false);
-      onUpdate();
-    } catch (err) {
-      console.error(err);
+      const s = await (c.liked ? commentsApi.unlike(c.id) : commentsApi.like(c.id));
+      onChanged({ ...c, liked: s.liked, likeCount: s.likeCount });
+    } catch (e) {
+      notify(e instanceof ApiError ? e.message : 'Something went wrong.', 'error');
     } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  const handleDelete = async () => {
-    // Triggers the "Verify Delete Comment Modal"
-    if (!window.confirm('Are you sure you want to delete this comment?')) return;
-    
-    try {
-      await commentsApi.remove(comment.id);
-      onUpdate();
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  const handleLike = async () => {
-    try {
-      await commentsApi.toggleLike(comment.id);
-      onUpdate();
-    } catch (err) {
-      console.error(err);
+      setLiking(false);
     }
   };
 
   return (
-    <div style={{ padding: '1rem', backgroundColor: '#f9f9f9', borderRadius: '8px', marginBottom: '1rem' }}>
-      
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-        <div>
-          <strong>{comment.username}</strong>
-          <span style={{ color: '#666', fontSize: '0.85rem', marginLeft: '0.5rem' }}>
-            {new Date(comment.created_at).toLocaleString()}
-          </span>
-          {comment.edited_at && <span style={{ fontSize: '0.85rem', color: '#999' }}> (edited)</span>}
-        </div>
-      </div>
-
-      {isEditing ? (
-        <div>
-          <textarea 
-            value={editBody} 
-            onChange={(e) => setEditBody(e.target.value)} 
-            rows={3} 
-            style={{ width: '100%', padding: '0.5rem' }}
-          />
-          <div style={{ marginTop: '0.5rem' }}>
-            <button onClick={handleEdit} disabled={isSubmitting || !editBody.trim()}>
-              {isSubmitting ? 'Saving...' : 'Save'}
-            </button>
-            <button onClick={() => setIsEditing(false)} style={{ marginLeft: '0.5rem' }}>Cancel</button>
-          </div>
-        </div>
+    <article className="comment" aria-label={`Comment by ${c.author.username}`}>
+      <header className="comment-head">
+        <Link className="investor-link" to={`/investors/${c.author.id}`}>
+          <Avatar user={c.author} size={24} />
+          <span>{c.author.username}</span>
+        </Link>
+        <time className="muted" dateTime={c.createdAt} title={dateTime(c.createdAt)}>{date(c.createdAt)}</time>
+        {c.editedAt && <span className="muted" title={`Edited ${dateTime(c.editedAt)}`}>(edited)</span>}
+      </header>
+      {editing ? (
+        <CommentComposer
+          placeholder="Edit your comment"
+          submitLabel="Save"
+          busyLabel="Saving…"
+          initial={c.body}
+          rows={3}
+          autoFocus
+          onSubmit={async (body) => { onChanged(await commentsApi.edit(c.id, body)); setEditing(false); }}
+          onCancel={() => setEditing(false)}
+        />
       ) : (
-        <div style={{ marginBottom: '0.5rem' }}>
-          <p style={{ margin: 0 }}>{comment.body}</p>
+        <p className="comment-body">{c.body}</p>
+      )}
+      {!editing && (
+        <div className="comment-actions">
+          {loggedIn ? (
+            <button type="button" className="link-button" aria-pressed={c.liked} onClick={toggleLike} disabled={liking}>
+              {c.liked ? 'Liked' : 'Like'} ({count(c.likeCount)})
+            </button>
+          ) : (
+            <span className="muted">{count(c.likeCount)} {c.likeCount === 1 ? 'like' : 'likes'}</span>
+          )}
+          {loggedIn && onReply && <button type="button" className="link-button" onClick={onReply}>Reply</button>}
+          {mine && <button type="button" className="link-button" onClick={() => setEditing(true)}>Edit</button>}
+          {mine && <button type="button" className="link-button" onClick={() => setDeleting(true)}>Delete</button>}
         </div>
       )}
-
-      <div style={{ display: 'flex', gap: '1rem', fontSize: '0.9rem', marginTop: '0.5rem' }}>
-        <button 
-          onClick={handleLike} 
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: comment.user_has_liked ? '#0056b3' : 'gray', padding: 0 }}
-        >
-          {comment.user_has_liked ? 'Liked' : 'Like'} ({comment.like_count})
-        </button>
-
-        {onReplyClick && (
-          <button onClick={onReplyClick} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#0056b3', padding: 0 }}>
-            Reply
-          </button>
-        )}
-
-        {isOwner && (
-          <>
-            <button onClick={() => setIsEditing(true)} style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#0056b3', padding: 0 }}>
-              Edit
-            </button>
-            <button onClick={handleDelete} style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'red', padding: 0 }}>
-              Delete
-            </button>
-          </>
-        )}
-      </div>
-    </div>
+      {deleting && (
+        <VerifyDeleteCommentModal
+          replies={replyCount}
+          onClose={() => setDeleting(false)}
+          onConfirm={async () => {
+            await commentsApi.remove(c.id);
+            setDeleting(false);
+            onDeleted();
+          }}
+        />
+      )}
+    </article>
   );
 }

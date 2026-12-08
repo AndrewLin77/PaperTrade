@@ -405,6 +405,29 @@ select.input { padding-right: 6px; }
 .draft-choice input { margin-top: 2px; }
 .draft-choice-detail { display: block; font-size: 12px; }
 
+/* ---------- Comments (Figures 3.8, 3.13) ---------- */
+.comments { margin-top: 16px; }
+.comment-composer { margin-bottom: 4px; }
+.comment-composer .textarea { min-height: 54px; }
+.comment-composer-foot { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-top: 6px; }
+.comment-composer-foot p { margin: 0; }
+.comment-composer-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+.comments-login { margin: 0 0 8px; font-size: 13px; }
+.comments-login a { color: var(--brand); }
+.comment-threads { list-style: none; margin: 8px 0 0; padding: 0; }
+.comment-thread { padding: 12px 0; border-top: 1px solid var(--line); }
+.comment-replies { list-style: none; margin: 10px 0 0 14px; padding: 0 0 0 12px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+.comment-head { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.comment-head .investor-link { font-weight: 600; }
+.comment-body { margin: 8px 0 6px; font-size: 15px; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+.comment-actions { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.comment-actions .link-button { color: var(--muted); }
+.comment-actions .link-button:hover { color: var(--brand); }
+.comment-actions .link-button[aria-pressed="true"] { color: var(--brand); font-weight: 600; }
+.comment .comment-composer { margin-top: 8px; }
+.reply-box { padding-top: 2px; }
+.comments-more { margin-top: 8px; }
+
 @media (max-width: 960px) {
   .trending-grid { grid-template-columns: 1fr; }
   .list-grid { grid-template-columns: 1fr; }

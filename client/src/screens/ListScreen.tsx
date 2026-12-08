@@ -11,6 +11,7 @@ import { useToast } from '../state/ToastContext';
 import { count } from '../lib/format';
 import ListHeader from '../components/lists/ListHeader';
 import ListItemsTable from '../components/lists/ListItemsTable';
+import CommentSection from '../components/comments/CommentSection';
 import EditListModal from '../modals/EditListModal';
 import VerifyDeleteListModal from '../modals/VerifyDeleteListModal';
 import NotFoundScreen from './NotFoundScreen';
@@ -106,6 +107,8 @@ export default function ListScreen() {
       <section className="card panel" aria-label="Stocks in this list">
         <ListItemsTable items={list.items} empty={owner && draft ? 'No stocks yet. Use Edit to add some.' : 'This list has no stocks.'} />
       </section>
+      {/* Comments open once a list is published; a draft is private to its owner. */}
+      {!draft && <CommentSection target={{ kind: 'list', id: list.id }} />}
       {modal === 'edit' && (
         <EditListModal
           list={list}
