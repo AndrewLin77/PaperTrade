@@ -1,0 +1,433 @@
+Symbol,Security,GICS Sector,GICS Sub-Industry,Headquarters Location,Date added,CIK,Founded
+AAPL,"Apple Inc.",Information Technology,Sub-Industry 0,"City 0, State",2000-01-01,0001000001,1950
+AMGN,"Amgen",Health Care,Sub-Industry 1,"City 1, State",2000-01-01,0001000002,1950
+AMZN,"Amazon",Financials,Sub-Industry 2,"City 2, State",2000-01-01,0001000003,1950
+CSCO,"Cisco",Consumer Discretionary,Sub-Industry 3,"City 3, State",2000-01-01,0001000004,1950
+MSFT,"Microsoft",Industrials,Sub-Industry 4,"City 4, State",2000-01-01,0001000005,1950
+NVDA,"Nvidia",Communication Services,Sub-Industry 0,"City 5, State",2000-01-01,0001000006,1950
+AXP,"American Express",Consumer Staples,Sub-Industry 1,"City 6, State",2000-01-01,0001000007,1950
+BA,"Boeing",Energy,Sub-Industry 2,"City 7, State",2000-01-01,0001000008,1950
+CAT,"Caterpillar Inc.",Utilities,Sub-Industry 3,"City 8, State",2000-01-01,0001000009,1950
+CRM,"Salesforce",Real Estate,Sub-Industry 4,"City 9, State",2000-01-01,0001000010,1950
+CVX,"Chevron Corporation",Materials,Sub-Industry 0,"City 10, State",2000-01-01,0001000011,1950
+DIS,"Walt Disney Company (The)",Information Technology,Sub-Industry 1,"City 11, State",2000-01-01,0001000012,1950
+GS,"Goldman Sachs",Health Care,Sub-Industry 2,"City 12, State",2000-01-01,0001000013,1950
+HD,"Home Depot (The)",Financials,Sub-Industry 3,"City 13, State",2000-01-01,0001000014,1950
+HON,"Honeywell",Consumer Discretionary,Sub-Industry 4,"City 14, State",2000-01-01,0001000015,1950
+IBM,"IBM",Industrials,Sub-Industry 0,"City 15, State",2000-01-01,0001000016,1950
+JNJ,"Johnson & Johnson",Communication Services,Sub-Industry 1,"City 16, State",2000-01-01,0001000017,1950
+JPM,"JPMorgan Chase",Consumer Staples,Sub-Industry 2,"City 17, State",2000-01-01,0001000018,1950
+KO,"Coca-Cola Company (The)",Energy,Sub-Industry 3,"City 18, State",2000-01-01,0001000019,1950
+MCD,"McDonald's",Utilities,Sub-Industry 4,"City 19, State",2000-01-01,0001000020,1950
+MMM,"3M",Real Estate,Sub-Industry 0,"City 20, State",2000-01-01,0001000021,1950
+MRK,"Merck & Co.",Materials,Sub-Industry 1,"City 21, State",2000-01-01,0001000022,1950
+NKE,"Nike, Inc.",Information Technology,Sub-Industry 2,"City 22, State",2000-01-01,0001000023,1950
+PG,"Procter & Gamble",Health Care,Sub-Industry 3,"City 23, State",2000-01-01,0001000024,1950
+SHW,"Sherwin-Williams",Financials,Sub-Industry 4,"City 24, State",2000-01-01,0001000025,1950
+TRV,"Travelers Companies (The)",Consumer Discretionary,Sub-Industry 0,"City 25, State",2000-01-01,0001000026,1950
+UNH,"UnitedHealth Group",Industrials,Sub-Industry 1,"City 26, State",2000-01-01,0001000027,1950
+V,"Visa Inc.",Communication Services,Sub-Industry 2,"City 27, State",2000-01-01,0001000028,1950
+VZ,"Verizon",Consumer Staples,Sub-Industry 3,"City 28, State",2000-01-01,0001000029,1950
+WMT,"Walmart",Energy,Sub-Industry 4,"City 29, State",2000-01-01,0001000030,1950
+BRK.B,"Berkshire Hathaway",Utilities,Sub-Industry 0,"City 30, State",2000-01-01,0001000031,1950
+GONE,"Gone Corp",Real Estate,Sub-Industry 1,"City 31, State",2000-01-01,0001000032,1950
+NQAAA,"Nasdaq Filler 0",Materials,Sub-Industry 2,"City 32, State",2000-01-01,0001000033,1950
+NQAAB,"Nasdaq Filler 1",Information Technology,Sub-Industry 3,"City 33, State",2000-01-01,0001000034,1950
+NQAAC,"Nasdaq Filler 2",Health Care,Sub-Industry 4,"City 34, State",2000-01-01,0001000035,1950
+NQAAD,"Nasdaq Filler 3",Financials,Sub-Industry 0,"City 35, State",2000-01-01,0001000036,1950
+NQAAE,"Nasdaq Filler 4",Consumer Discretionary,Sub-Industry 1,"City 36, State",2000-01-01,0001000037,1950
+NQAAF,"Nasdaq Filler 5",Industrials,Sub-Industry 2,"City 37, State",2000-01-01,0001000038,1950
+NQAAG,"Nasdaq Filler 6",Communication Services,Sub-Industry 3,"City 38, State",2000-01-01,0001000039,1950
+NQAAH,"Nasdaq Filler 7",Consumer Staples,Sub-Industry 4,"City 39, State",2000-01-01,0001000040,1950
+NQAAI,"Nasdaq Filler 8",Energy,Sub-Industry 0,"City 40, State",2000-01-01,0001000041,1950
+NQAAJ,"Nasdaq Filler 9",Utilities,Sub-Industry 1,"City 41, State",2000-01-01,0001000042,1950
+NQAAK,"Nasdaq Filler 10",Real Estate,Sub-Industry 2,"City 42, State",2000-01-01,0001000043,1950
+NQAAL,"Nasdaq Filler 11",Materials,Sub-Industry 3,"City 43, State",2000-01-01,0001000044,1950
+NQAAM,"Nasdaq Filler 12",Information Technology,Sub-Industry 4,"City 44, State",2000-01-01,0001000045,1950
+NQAAN,"Nasdaq Filler 13",Health Care,Sub-Industry 0,"City 45, State",2000-01-01,0001000046,1950
+NQAAO,"Nasdaq Filler 14",Financials,Sub-Industry 1,"City 46, State",2000-01-01,0001000047,1950
+NQAAP,"Nasdaq Filler 15",Consumer Discretionary,Sub-Industry 2,"City 47, State",2000-01-01,0001000048,1950
+NQAAQ,"Nasdaq Filler 16",Industrials,Sub-Industry 3,"City 48, State",2000-01-01,0001000049,1950
+NQAAR,"Nasdaq Filler 17",Communication Services,Sub-Industry 4,"City 49, State",2000-01-01,0001000050,1950
+NQAAS,"Nasdaq Filler 18",Consumer Staples,Sub-Industry 0,"City 50, State",2000-01-01,0001000051,1950
+NQAAT,"Nasdaq Filler 19",Energy,Sub-Industry 1,"City 51, State",2000-01-01,0001000052,1950
+NQAAU,"Nasdaq Filler 20",Utilities,Sub-Industry 2,"City 52, State",2000-01-01,0001000053,1950
+NQAAV,"Nasdaq Filler 21",Real Estate,Sub-Industry 3,"City 53, State",2000-01-01,0001000054,1950
+NQAAW,"Nasdaq Filler 22",Materials,Sub-Industry 4,"City 54, State",2000-01-01,0001000055,1950
+NQAAX,"Nasdaq Filler 23",Information Technology,Sub-Industry 0,"City 55, State",2000-01-01,0001000056,1950
+NQAAY,"Nasdaq Filler 24",Health Care,Sub-Industry 1,"City 56, State",2000-01-01,0001000057,1950
+NQAAZ,"Nasdaq Filler 25",Financials,Sub-Industry 2,"City 57, State",2000-01-01,0001000058,1950
+NQABA,"Nasdaq Filler 26",Consumer Discretionary,Sub-Industry 3,"City 58, State",2000-01-01,0001000059,1950
+NQABB,"Nasdaq Filler 27",Industrials,Sub-Industry 4,"City 59, State",2000-01-01,0001000060,1950
+NQABC,"Nasdaq Filler 28",Communication Services,Sub-Industry 0,"City 60, State",2000-01-01,0001000061,1950
+NQABD,"Nasdaq Filler 29",Consumer Staples,Sub-Industry 1,"City 61, State",2000-01-01,0001000062,1950
+NQABE,"Nasdaq Filler 30",Energy,Sub-Industry 2,"City 62, State",2000-01-01,0001000063,1950
+NQABF,"Nasdaq Filler 31",Utilities,Sub-Industry 3,"City 63, State",2000-01-01,0001000064,1950
+NQABG,"Nasdaq Filler 32",Real Estate,Sub-Industry 4,"City 64, State",2000-01-01,0001000065,1950
+NQABH,"Nasdaq Filler 33",Materials,Sub-Industry 0,"City 65, State",2000-01-01,0001000066,1950
+NQABI,"Nasdaq Filler 34",Information Technology,Sub-Industry 1,"City 66, State",2000-01-01,0001000067,1950
+NQABJ,"Nasdaq Filler 35",Health Care,Sub-Industry 2,"City 67, State",2000-01-01,0001000068,1950
+NQABK,"Nasdaq Filler 36",Financials,Sub-Industry 3,"City 68, State",2000-01-01,0001000069,1950
+NQABL,"Nasdaq Filler 37",Consumer Discretionary,Sub-Industry 4,"City 69, State",2000-01-01,0001000070,1950
+NQABM,"Nasdaq Filler 38",Industrials,Sub-Industry 0,"City 70, State",2000-01-01,0001000071,1950
+NQABN,"Nasdaq Filler 39",Communication Services,Sub-Industry 1,"City 71, State",2000-01-01,0001000072,1950
+NQABO,"Nasdaq Filler 40",Consumer Staples,Sub-Industry 2,"City 72, State",2000-01-01,0001000073,1950
+NQABP,"Nasdaq Filler 41",Energy,Sub-Industry 3,"City 73, State",2000-01-01,0001000074,1950
+NQABQ,"Nasdaq Filler 42",Utilities,Sub-Industry 4,"City 74, State",2000-01-01,0001000075,1950
+NQABR,"Nasdaq Filler 43",Real Estate,Sub-Industry 0,"City 75, State",2000-01-01,0001000076,1950
+NQABS,"Nasdaq Filler 44",Materials,Sub-Industry 1,"City 76, State",2000-01-01,0001000077,1950
+NQABT,"Nasdaq Filler 45",Information Technology,Sub-Industry 2,"City 77, State",2000-01-01,0001000078,1950
+NQABU,"Nasdaq Filler 46",Health Care,Sub-Industry 3,"City 78, State",2000-01-01,0001000079,1950
+NQABV,"Nasdaq Filler 47",Financials,Sub-Industry 4,"City 79, State",2000-01-01,0001000080,1950
+NQABW,"Nasdaq Filler 48",Consumer Discretionary,Sub-Industry 0,"City 80, State",2000-01-01,0001000081,1950
+NQABX,"Nasdaq Filler 49",Industrials,Sub-Industry 1,"City 81, State",2000-01-01,0001000082,1950
+NQABY,"Nasdaq Filler 50",Communication Services,Sub-Industry 2,"City 82, State",2000-01-01,0001000083,1950
+NQABZ,"Nasdaq Filler 51",Consumer Staples,Sub-Industry 3,"City 83, State",2000-01-01,0001000084,1950
+NQACA,"Nasdaq Filler 52",Energy,Sub-Industry 4,"City 84, State",2000-01-01,0001000085,1950
+NQACB,"Nasdaq Filler 53",Utilities,Sub-Industry 0,"City 85, State",2000-01-01,0001000086,1950
+NQACC,"Nasdaq Filler 54",Real Estate,Sub-Industry 1,"City 86, State",2000-01-01,0001000087,1950
+NQACD,"Nasdaq Filler 55",Materials,Sub-Industry 2,"City 87, State",2000-01-01,0001000088,1950
+NQACE,"Nasdaq Filler 56",Information Technology,Sub-Industry 3,"City 88, State",2000-01-01,0001000089,1950
+NQACF,"Nasdaq Filler 57",Health Care,Sub-Industry 4,"City 89, State",2000-01-01,0001000090,1950
+NQACG,"Nasdaq Filler 58",Financials,Sub-Industry 0,"City 90, State",2000-01-01,0001000091,1950
+NQACH,"Nasdaq Filler 59",Consumer Discretionary,Sub-Industry 1,"City 91, State",2000-01-01,0001000092,1950
+NQACI,"Nasdaq Filler 60",Industrials,Sub-Industry 2,"City 92, State",2000-01-01,0001000093,1950
+NQACJ,"Nasdaq Filler 61",Communication Services,Sub-Industry 3,"City 93, State",2000-01-01,0001000094,1950
+NQACK,"Nasdaq Filler 62",Consumer Staples,Sub-Industry 4,"City 94, State",2000-01-01,0001000095,1950
+NQACL,"Nasdaq Filler 63",Energy,Sub-Industry 0,"City 95, State",2000-01-01,0001000096,1950
+NQACM,"Nasdaq Filler 64",Utilities,Sub-Industry 1,"City 96, State",2000-01-01,0001000097,1950
+NQACN,"Nasdaq Filler 65",Real Estate,Sub-Industry 2,"City 97, State",2000-01-01,0001000098,1950
+NQACO,"Nasdaq Filler 66",Materials,Sub-Industry 3,"City 98, State",2000-01-01,0001000099,1950
+NQACP,"Nasdaq Filler 67",Information Technology,Sub-Industry 4,"City 99, State",2000-01-01,0001000100,1950
+NQACQ,"Nasdaq Filler 68",Health Care,Sub-Industry 0,"City 100, State",2000-01-01,0001000101,1950
+NQACR,"Nasdaq Filler 69",Financials,Sub-Industry 1,"City 101, State",2000-01-01,0001000102,1950
+NQACS,"Nasdaq Filler 70",Consumer Discretionary,Sub-Industry 2,"City 102, State",2000-01-01,0001000103,1950
+NQACT,"Nasdaq Filler 71",Industrials,Sub-Industry 3,"City 103, State",2000-01-01,0001000104,1950
+NQACU,"Nasdaq Filler 72",Communication Services,Sub-Industry 4,"City 104, State",2000-01-01,0001000105,1950
+NQACV,"Nasdaq Filler 73",Consumer Staples,Sub-Industry 0,"City 105, State",2000-01-01,0001000106,1950
+NQACW,"Nasdaq Filler 74",Energy,Sub-Industry 1,"City 106, State",2000-01-01,0001000107,1950
+NQACX,"Nasdaq Filler 75",Utilities,Sub-Industry 2,"City 107, State",2000-01-01,0001000108,1950
+NQACY,"Nasdaq Filler 76",Real Estate,Sub-Industry 3,"City 108, State",2000-01-01,0001000109,1950
+NQACZ,"Nasdaq Filler 77",Materials,Sub-Industry 4,"City 109, State",2000-01-01,0001000110,1950
+NQADA,"Nasdaq Filler 78",Information Technology,Sub-Industry 0,"City 110, State",2000-01-01,0001000111,1950
+NQADB,"Nasdaq Filler 79",Health Care,Sub-Industry 1,"City 111, State",2000-01-01,0001000112,1950
+NQADC,"Nasdaq Filler 80",Financials,Sub-Industry 2,"City 112, State",2000-01-01,0001000113,1950
+NQADD,"Nasdaq Filler 81",Consumer Discretionary,Sub-Industry 3,"City 113, State",2000-01-01,0001000114,1950
+NQADE,"Nasdaq Filler 82",Industrials,Sub-Industry 4,"City 114, State",2000-01-01,0001000115,1950
+NQADF,"Nasdaq Filler 83",Communication Services,Sub-Industry 0,"City 115, State",2000-01-01,0001000116,1950
+NQADG,"Nasdaq Filler 84",Consumer Staples,Sub-Industry 1,"City 116, State",2000-01-01,0001000117,1950
+NQADH,"Nasdaq Filler 85",Energy,Sub-Industry 2,"City 117, State",2000-01-01,0001000118,1950
+NQADI,"Nasdaq Filler 86",Utilities,Sub-Industry 3,"City 118, State",2000-01-01,0001000119,1950
+NQADJ,"Nasdaq Filler 87",Real Estate,Sub-Industry 4,"City 119, State",2000-01-01,0001000120,1950
+NQADK,"Nasdaq Filler 88",Materials,Sub-Industry 0,"City 120, State",2000-01-01,0001000121,1950
+NQADL,"Nasdaq Filler 89",Information Technology,Sub-Industry 1,"City 121, State",2000-01-01,0001000122,1950
+NQADM,"Nasdaq Filler 90",Health Care,Sub-Industry 2,"City 122, State",2000-01-01,0001000123,1950
+NQADN,"Nasdaq Filler 91",Financials,Sub-Industry 3,"City 123, State",2000-01-01,0001000124,1950
+NQADO,"Nasdaq Filler 92",Consumer Discretionary,Sub-Industry 4,"City 124, State",2000-01-01,0001000125,1950
+NQADP,"Nasdaq Filler 93",Industrials,Sub-Industry 0,"City 125, State",2000-01-01,0001000126,1950
+NQADQ,"Nasdaq Filler 94",Communication Services,Sub-Industry 1,"City 126, State",2000-01-01,0001000127,1950
+NQADR,"Nasdaq Filler 95",Consumer Staples,Sub-Industry 2,"City 127, State",2000-01-01,0001000128,1950
+NQADS,"Nasdaq Filler 96",Energy,Sub-Industry 3,"City 128, State",2000-01-01,0001000129,1950
+NQADT,"Nasdaq Filler 97",Utilities,Sub-Industry 4,"City 129, State",2000-01-01,0001000130,1950
+NQADU,"Nasdaq Filler 98",Real Estate,Sub-Industry 0,"City 130, State",2000-01-01,0001000131,1950
+NQADV,"Nasdaq Filler 99",Materials,Sub-Industry 1,"City 131, State",2000-01-01,0001000132,1950
+NQADW,"Nasdaq Filler 100",Information Technology,Sub-Industry 2,"City 132, State",2000-01-01,0001000133,1950
+NQADX,"Nasdaq Filler 101",Health Care,Sub-Industry 3,"City 133, State",2000-01-01,0001000134,1950
+NQADY,"Nasdaq Filler 102",Financials,Sub-Industry 4,"City 134, State",2000-01-01,0001000135,1950
+NQADZ,"Nasdaq Filler 103",Consumer Discretionary,Sub-Industry 0,"City 135, State",2000-01-01,0001000136,1950
+NQAEA,"Nasdaq Filler 104",Industrials,Sub-Industry 1,"City 136, State",2000-01-01,0001000137,1950
+NQAEB,"Nasdaq Filler 105",Communication Services,Sub-Industry 2,"City 137, State",2000-01-01,0001000138,1950
+NQAEC,"Nasdaq Filler 106",Consumer Staples,Sub-Industry 3,"City 138, State",2000-01-01,0001000139,1950
+NQAED,"Nasdaq Filler 107",Energy,Sub-Industry 4,"City 139, State",2000-01-01,0001000140,1950
+NQAEE,"Nasdaq Filler 108",Utilities,Sub-Industry 0,"City 140, State",2000-01-01,0001000141,1950
+NQAEF,"Nasdaq Filler 109",Real Estate,Sub-Industry 1,"City 141, State",2000-01-01,0001000142,1950
+NQAEG,"Nasdaq Filler 110",Materials,Sub-Industry 2,"City 142, State",2000-01-01,0001000143,1950
+NQAEH,"Nasdaq Filler 111",Information Technology,Sub-Industry 3,"City 143, State",2000-01-01,0001000144,1950
+NQAEI,"Nasdaq Filler 112",Health Care,Sub-Industry 4,"City 144, State",2000-01-01,0001000145,1950
+NQAEJ,"Nasdaq Filler 113",Financials,Sub-Industry 0,"City 145, State",2000-01-01,0001000146,1950
+NQAEK,"Nasdaq Filler 114",Consumer Discretionary,Sub-Industry 1,"City 146, State",2000-01-01,0001000147,1950
+NQAEL,"Nasdaq Filler 115",Industrials,Sub-Industry 2,"City 147, State",2000-01-01,0001000148,1950
+NQAEM,"Nasdaq Filler 116",Communication Services,Sub-Industry 3,"City 148, State",2000-01-01,0001000149,1950
+NQAEN,"Nasdaq Filler 117",Consumer Staples,Sub-Industry 4,"City 149, State",2000-01-01,0001000150,1950
+NQAEO,"Nasdaq Filler 118",Energy,Sub-Industry 0,"City 150, State",2000-01-01,0001000151,1950
+NQAEP,"Nasdaq Filler 119",Utilities,Sub-Industry 1,"City 151, State",2000-01-01,0001000152,1950
+NQAEQ,"Nasdaq Filler 120",Real Estate,Sub-Industry 2,"City 152, State",2000-01-01,0001000153,1950
+NQAER,"Nasdaq Filler 121",Materials,Sub-Industry 3,"City 153, State",2000-01-01,0001000154,1950
+NQAES,"Nasdaq Filler 122",Information Technology,Sub-Industry 4,"City 154, State",2000-01-01,0001000155,1950
+NQAET,"Nasdaq Filler 123",Health Care,Sub-Industry 0,"City 155, State",2000-01-01,0001000156,1950
+NQAEU,"Nasdaq Filler 124",Financials,Sub-Industry 1,"City 156, State",2000-01-01,0001000157,1950
+NQAEV,"Nasdaq Filler 125",Consumer Discretionary,Sub-Industry 2,"City 157, State",2000-01-01,0001000158,1950
+NQAEW,"Nasdaq Filler 126",Industrials,Sub-Industry 3,"City 158, State",2000-01-01,0001000159,1950
+NQAEX,"Nasdaq Filler 127",Communication Services,Sub-Industry 4,"City 159, State",2000-01-01,0001000160,1950
+NQAEY,"Nasdaq Filler 128",Consumer Staples,Sub-Industry 0,"City 160, State",2000-01-01,0001000161,1950
+NQAEZ,"Nasdaq Filler 129",Energy,Sub-Industry 1,"City 161, State",2000-01-01,0001000162,1950
+NQAFA,"Nasdaq Filler 130",Utilities,Sub-Industry 2,"City 162, State",2000-01-01,0001000163,1950
+NQAFB,"Nasdaq Filler 131",Real Estate,Sub-Industry 3,"City 163, State",2000-01-01,0001000164,1950
+NQAFC,"Nasdaq Filler 132",Materials,Sub-Industry 4,"City 164, State",2000-01-01,0001000165,1950
+NQAFD,"Nasdaq Filler 133",Information Technology,Sub-Industry 0,"City 165, State",2000-01-01,0001000166,1950
+NQAFE,"Nasdaq Filler 134",Health Care,Sub-Industry 1,"City 166, State",2000-01-01,0001000167,1950
+NQAFF,"Nasdaq Filler 135",Financials,Sub-Industry 2,"City 167, State",2000-01-01,0001000168,1950
+NQAFG,"Nasdaq Filler 136",Consumer Discretionary,Sub-Industry 3,"City 168, State",2000-01-01,0001000169,1950
+NQAFH,"Nasdaq Filler 137",Industrials,Sub-Industry 4,"City 169, State",2000-01-01,0001000170,1950
+NQAFI,"Nasdaq Filler 138",Communication Services,Sub-Industry 0,"City 170, State",2000-01-01,0001000171,1950
+NQAFJ,"Nasdaq Filler 139",Consumer Staples,Sub-Industry 1,"City 171, State",2000-01-01,0001000172,1950
+NQAFK,"Nasdaq Filler 140",Energy,Sub-Industry 2,"City 172, State",2000-01-01,0001000173,1950
+NQAFL,"Nasdaq Filler 141",Utilities,Sub-Industry 3,"City 173, State",2000-01-01,0001000174,1950
+NQAFM,"Nasdaq Filler 142",Real Estate,Sub-Industry 4,"City 174, State",2000-01-01,0001000175,1950
+NQAFN,"Nasdaq Filler 143",Materials,Sub-Industry 0,"City 175, State",2000-01-01,0001000176,1950
+NQAFO,"Nasdaq Filler 144",Information Technology,Sub-Industry 1,"City 176, State",2000-01-01,0001000177,1950
+NQAFP,"Nasdaq Filler 145",Health Care,Sub-Industry 2,"City 177, State",2000-01-01,0001000178,1950
+NQAFQ,"Nasdaq Filler 146",Financials,Sub-Industry 3,"City 178, State",2000-01-01,0001000179,1950
+NQAFR,"Nasdaq Filler 147",Consumer Discretionary,Sub-Industry 4,"City 179, State",2000-01-01,0001000180,1950
+NQAFS,"Nasdaq Filler 148",Industrials,Sub-Industry 0,"City 180, State",2000-01-01,0001000181,1950
+NQAFT,"Nasdaq Filler 149",Communication Services,Sub-Industry 1,"City 181, State",2000-01-01,0001000182,1950
+NQAFU,"Nasdaq Filler 150",Consumer Staples,Sub-Industry 2,"City 182, State",2000-01-01,0001000183,1950
+NQAFV,"Nasdaq Filler 151",Energy,Sub-Industry 3,"City 183, State",2000-01-01,0001000184,1950
+NQAFW,"Nasdaq Filler 152",Utilities,Sub-Industry 4,"City 184, State",2000-01-01,0001000185,1950
+NQAFX,"Nasdaq Filler 153",Real Estate,Sub-Industry 0,"City 185, State",2000-01-01,0001000186,1950
+NQAFY,"Nasdaq Filler 154",Materials,Sub-Industry 1,"City 186, State",2000-01-01,0001000187,1950
+NQAFZ,"Nasdaq Filler 155",Information Technology,Sub-Industry 2,"City 187, State",2000-01-01,0001000188,1950
+NQAGA,"Nasdaq Filler 156",Health Care,Sub-Industry 3,"City 188, State",2000-01-01,0001000189,1950
+NQAGB,"Nasdaq Filler 157",Financials,Sub-Industry 4,"City 189, State",2000-01-01,0001000190,1950
+NQAGC,"Nasdaq Filler 158",Consumer Discretionary,Sub-Industry 0,"City 190, State",2000-01-01,0001000191,1950
+NQAGD,"Nasdaq Filler 159",Industrials,Sub-Industry 1,"City 191, State",2000-01-01,0001000192,1950
+NQAGE,"Nasdaq Filler 160",Communication Services,Sub-Industry 2,"City 192, State",2000-01-01,0001000193,1950
+NQAGF,"Nasdaq Filler 161",Consumer Staples,Sub-Industry 3,"City 193, State",2000-01-01,0001000194,1950
+NQAGG,"Nasdaq Filler 162",Energy,Sub-Industry 4,"City 194, State",2000-01-01,0001000195,1950
+NQAGH,"Nasdaq Filler 163",Utilities,Sub-Industry 0,"City 195, State",2000-01-01,0001000196,1950
+NQAGI,"Nasdaq Filler 164",Real Estate,Sub-Industry 1,"City 196, State",2000-01-01,0001000197,1950
+NQAGJ,"Nasdaq Filler 165",Materials,Sub-Industry 2,"City 197, State",2000-01-01,0001000198,1950
+NQAGK,"Nasdaq Filler 166",Information Technology,Sub-Industry 3,"City 198, State",2000-01-01,0001000199,1950
+NQAGL,"Nasdaq Filler 167",Health Care,Sub-Industry 4,"City 199, State",2000-01-01,0001000200,1950
+NQAGM,"Nasdaq Filler 168",Financials,Sub-Industry 0,"City 200, State",2000-01-01,0001000201,1950
+NQAGN,"Nasdaq Filler 169",Consumer Discretionary,Sub-Industry 1,"City 201, State",2000-01-01,0001000202,1950
+NQAGO,"Nasdaq Filler 170",Industrials,Sub-Industry 2,"City 202, State",2000-01-01,0001000203,1950
+NQAGP,"Nasdaq Filler 171",Communication Services,Sub-Industry 3,"City 203, State",2000-01-01,0001000204,1950
+NQAGQ,"Nasdaq Filler 172",Consumer Staples,Sub-Industry 4,"City 204, State",2000-01-01,0001000205,1950
+NQAGR,"Nasdaq Filler 173",Energy,Sub-Industry 0,"City 205, State",2000-01-01,0001000206,1950
+NQAGS,"Nasdaq Filler 174",Utilities,Sub-Industry 1,"City 206, State",2000-01-01,0001000207,1950
+NQAGT,"Nasdaq Filler 175",Real Estate,Sub-Industry 2,"City 207, State",2000-01-01,0001000208,1950
+NQAGU,"Nasdaq Filler 176",Materials,Sub-Industry 3,"City 208, State",2000-01-01,0001000209,1950
+NQAGV,"Nasdaq Filler 177",Information Technology,Sub-Industry 4,"City 209, State",2000-01-01,0001000210,1950
+NQAGW,"Nasdaq Filler 178",Health Care,Sub-Industry 0,"City 210, State",2000-01-01,0001000211,1950
+NQAGX,"Nasdaq Filler 179",Financials,Sub-Industry 1,"City 211, State",2000-01-01,0001000212,1950
+NQAGY,"Nasdaq Filler 180",Consumer Discretionary,Sub-Industry 2,"City 212, State",2000-01-01,0001000213,1950
+NQAGZ,"Nasdaq Filler 181",Industrials,Sub-Industry 3,"City 213, State",2000-01-01,0001000214,1950
+NQAHA,"Nasdaq Filler 182",Communication Services,Sub-Industry 4,"City 214, State",2000-01-01,0001000215,1950
+NQAHB,"Nasdaq Filler 183",Consumer Staples,Sub-Industry 0,"City 215, State",2000-01-01,0001000216,1950
+NQAHC,"Nasdaq Filler 184",Energy,Sub-Industry 1,"City 216, State",2000-01-01,0001000217,1950
+NQAHD,"Nasdaq Filler 185",Utilities,Sub-Industry 2,"City 217, State",2000-01-01,0001000218,1950
+NQAHE,"Nasdaq Filler 186",Real Estate,Sub-Industry 3,"City 218, State",2000-01-01,0001000219,1950
+NQAHF,"Nasdaq Filler 187",Materials,Sub-Industry 4,"City 219, State",2000-01-01,0001000220,1950
+NQAHG,"Nasdaq Filler 188",Information Technology,Sub-Industry 0,"City 220, State",2000-01-01,0001000221,1950
+NQAHH,"Nasdaq Filler 189",Health Care,Sub-Industry 1,"City 221, State",2000-01-01,0001000222,1950
+NQAHI,"Nasdaq Filler 190",Financials,Sub-Industry 2,"City 222, State",2000-01-01,0001000223,1950
+NQAHJ,"Nasdaq Filler 191",Consumer Discretionary,Sub-Industry 3,"City 223, State",2000-01-01,0001000224,1950
+NQAHK,"Nasdaq Filler 192",Industrials,Sub-Industry 4,"City 224, State",2000-01-01,0001000225,1950
+NQAHL,"Nasdaq Filler 193",Communication Services,Sub-Industry 0,"City 225, State",2000-01-01,0001000226,1950
+NQAHM,"Nasdaq Filler 194",Consumer Staples,Sub-Industry 1,"City 226, State",2000-01-01,0001000227,1950
+NQAHN,"Nasdaq Filler 195",Energy,Sub-Industry 2,"City 227, State",2000-01-01,0001000228,1950
+NQAHO,"Nasdaq Filler 196",Utilities,Sub-Industry 3,"City 228, State",2000-01-01,0001000229,1950
+NQAHP,"Nasdaq Filler 197",Real Estate,Sub-Industry 4,"City 229, State",2000-01-01,0001000230,1950
+NQAHQ,"Nasdaq Filler 198",Materials,Sub-Industry 0,"City 230, State",2000-01-01,0001000231,1950
+NQAHR,"Nasdaq Filler 199",Information Technology,Sub-Industry 1,"City 231, State",2000-01-01,0001000232,1950
+NYAAA,"NYSE Filler 0",Health Care,Sub-Industry 2,"City 232, State",2000-01-01,0001000233,1950
+NYAAB,"NYSE Filler 1",Financials,Sub-Industry 3,"City 233, State",2000-01-01,0001000234,1950
+NYAAC,"NYSE Filler 2",Consumer Discretionary,Sub-Industry 4,"City 234, State",2000-01-01,0001000235,1950
+NYAAD,"NYSE Filler 3",Industrials,Sub-Industry 0,"City 235, State",2000-01-01,0001000236,1950
+NYAAE,"NYSE Filler 4",Communication Services,Sub-Industry 1,"City 236, State",2000-01-01,0001000237,1950
+NYAAF,"NYSE Filler 5",Consumer Staples,Sub-Industry 2,"City 237, State",2000-01-01,0001000238,1950
+NYAAG,"NYSE Filler 6",Energy,Sub-Industry 3,"City 238, State",2000-01-01,0001000239,1950
+NYAAH,"NYSE Filler 7",Utilities,Sub-Industry 4,"City 239, State",2000-01-01,0001000240,1950
+NYAAI,"NYSE Filler 8",Real Estate,Sub-Industry 0,"City 240, State",2000-01-01,0001000241,1950
+NYAAJ,"NYSE Filler 9",Materials,Sub-Industry 1,"City 241, State",2000-01-01,0001000242,1950
+NYAAK,"NYSE Filler 10",Information Technology,Sub-Industry 2,"City 242, State",2000-01-01,0001000243,1950
+NYAAL,"NYSE Filler 11",Health Care,Sub-Industry 3,"City 243, State",2000-01-01,0001000244,1950
+NYAAM,"NYSE Filler 12",Financials,Sub-Industry 4,"City 244, State",2000-01-01,0001000245,1950
+NYAAN,"NYSE Filler 13",Consumer Discretionary,Sub-Industry 0,"City 245, State",2000-01-01,0001000246,1950
+NYAAO,"NYSE Filler 14",Industrials,Sub-Industry 1,"City 246, State",2000-01-01,0001000247,1950
+NYAAP,"NYSE Filler 15",Communication Services,Sub-Industry 2,"City 247, State",2000-01-01,0001000248,1950
+NYAAQ,"NYSE Filler 16",Consumer Staples,Sub-Industry 3,"City 248, State",2000-01-01,0001000249,1950
+NYAAR,"NYSE Filler 17",Energy,Sub-Industry 4,"City 249, State",2000-01-01,0001000250,1950
+NYAAS,"NYSE Filler 18",Utilities,Sub-Industry 0,"City 250, State",2000-01-01,0001000251,1950
+NYAAT,"NYSE Filler 19",Real Estate,Sub-Industry 1,"City 251, State",2000-01-01,0001000252,1950
+NYAAU,"NYSE Filler 20",Materials,Sub-Industry 2,"City 252, State",2000-01-01,0001000253,1950
+NYAAV,"NYSE Filler 21",Information Technology,Sub-Industry 3,"City 253, State",2000-01-01,0001000254,1950
+NYAAW,"NYSE Filler 22",Health Care,Sub-Industry 4,"City 254, State",2000-01-01,0001000255,1950
+NYAAX,"NYSE Filler 23",Financials,Sub-Industry 0,"City 255, State",2000-01-01,0001000256,1950
+NYAAY,"NYSE Filler 24",Consumer Discretionary,Sub-Industry 1,"City 256, State",2000-01-01,0001000257,1950
+NYAAZ,"NYSE Filler 25",Industrials,Sub-Industry 2,"City 257, State",2000-01-01,0001000258,1950
+NYABA,"NYSE Filler 26",Communication Services,Sub-Industry 3,"City 258, State",2000-01-01,0001000259,1950
+NYABB,"NYSE Filler 27",Consumer Staples,Sub-Industry 4,"City 259, State",2000-01-01,0001000260,1950
+NYABC,"NYSE Filler 28",Energy,Sub-Industry 0,"City 260, State",2000-01-01,0001000261,1950
+NYABD,"NYSE Filler 29",Utilities,Sub-Industry 1,"City 261, State",2000-01-01,0001000262,1950
+NYABE,"NYSE Filler 30",Real Estate,Sub-Industry 2,"City 262, State",2000-01-01,0001000263,1950
+NYABF,"NYSE Filler 31",Materials,Sub-Industry 3,"City 263, State",2000-01-01,0001000264,1950
+NYABG,"NYSE Filler 32",Information Technology,Sub-Industry 4,"City 264, State",2000-01-01,0001000265,1950
+NYABH,"NYSE Filler 33",Health Care,Sub-Industry 0,"City 265, State",2000-01-01,0001000266,1950
+NYABI,"NYSE Filler 34",Financials,Sub-Industry 1,"City 266, State",2000-01-01,0001000267,1950
+NYABJ,"NYSE Filler 35",Consumer Discretionary,Sub-Industry 2,"City 267, State",2000-01-01,0001000268,1950
+NYABK,"NYSE Filler 36",Industrials,Sub-Industry 3,"City 268, State",2000-01-01,0001000269,1950
+NYABL,"NYSE Filler 37",Communication Services,Sub-Industry 4,"City 269, State",2000-01-01,0001000270,1950
+NYABM,"NYSE Filler 38",Consumer Staples,Sub-Industry 0,"City 270, State",2000-01-01,0001000271,1950
+NYABN,"NYSE Filler 39",Energy,Sub-Industry 1,"City 271, State",2000-01-01,0001000272,1950
+NYABO,"NYSE Filler 40",Utilities,Sub-Industry 2,"City 272, State",2000-01-01,0001000273,1950
+NYABP,"NYSE Filler 41",Real Estate,Sub-Industry 3,"City 273, State",2000-01-01,0001000274,1950
+NYABQ,"NYSE Filler 42",Materials,Sub-Industry 4,"City 274, State",2000-01-01,0001000275,1950
+NYABR,"NYSE Filler 43",Information Technology,Sub-Industry 0,"City 275, State",2000-01-01,0001000276,1950
+NYABS,"NYSE Filler 44",Health Care,Sub-Industry 1,"City 276, State",2000-01-01,0001000277,1950
+NYABT,"NYSE Filler 45",Financials,Sub-Industry 2,"City 277, State",2000-01-01,0001000278,1950
+NYABU,"NYSE Filler 46",Consumer Discretionary,Sub-Industry 3,"City 278, State",2000-01-01,0001000279,1950
+NYABV,"NYSE Filler 47",Industrials,Sub-Industry 4,"City 279, State",2000-01-01,0001000280,1950
+NYABW,"NYSE Filler 48",Communication Services,Sub-Industry 0,"City 280, State",2000-01-01,0001000281,1950
+NYABX,"NYSE Filler 49",Consumer Staples,Sub-Industry 1,"City 281, State",2000-01-01,0001000282,1950
+NYABY,"NYSE Filler 50",Energy,Sub-Industry 2,"City 282, State",2000-01-01,0001000283,1950
+NYABZ,"NYSE Filler 51",Utilities,Sub-Industry 3,"City 283, State",2000-01-01,0001000284,1950
+NYACA,"NYSE Filler 52",Real Estate,Sub-Industry 4,"City 284, State",2000-01-01,0001000285,1950
+NYACB,"NYSE Filler 53",Materials,Sub-Industry 0,"City 285, State",2000-01-01,0001000286,1950
+NYACC,"NYSE Filler 54",Information Technology,Sub-Industry 1,"City 286, State",2000-01-01,0001000287,1950
+NYACD,"NYSE Filler 55",Health Care,Sub-Industry 2,"City 287, State",2000-01-01,0001000288,1950
+NYACE,"NYSE Filler 56",Financials,Sub-Industry 3,"City 288, State",2000-01-01,0001000289,1950
+NYACF,"NYSE Filler 57",Consumer Discretionary,Sub-Industry 4,"City 289, State",2000-01-01,0001000290,1950
+NYACG,"NYSE Filler 58",Industrials,Sub-Industry 0,"City 290, State",2000-01-01,0001000291,1950
+NYACH,"NYSE Filler 59",Communication Services,Sub-Industry 1,"City 291, State",2000-01-01,0001000292,1950
+NYACI,"NYSE Filler 60",Consumer Staples,Sub-Industry 2,"City 292, State",2000-01-01,0001000293,1950
+NYACJ,"NYSE Filler 61",Energy,Sub-Industry 3,"City 293, State",2000-01-01,0001000294,1950
+NYACK,"NYSE Filler 62",Utilities,Sub-Industry 4,"City 294, State",2000-01-01,0001000295,1950
+NYACL,"NYSE Filler 63",Real Estate,Sub-Industry 0,"City 295, State",2000-01-01,0001000296,1950
+NYACM,"NYSE Filler 64",Materials,Sub-Industry 1,"City 296, State",2000-01-01,0001000297,1950
+NYACN,"NYSE Filler 65",Information Technology,Sub-Industry 2,"City 297, State",2000-01-01,0001000298,1950
+NYACO,"NYSE Filler 66",Health Care,Sub-Industry 3,"City 298, State",2000-01-01,0001000299,1950
+NYACP,"NYSE Filler 67",Financials,Sub-Industry 4,"City 299, State",2000-01-01,0001000300,1950
+NYACQ,"NYSE Filler 68",Consumer Discretionary,Sub-Industry 0,"City 300, State",2000-01-01,0001000301,1950
+NYACR,"NYSE Filler 69",Industrials,Sub-Industry 1,"City 301, State",2000-01-01,0001000302,1950
+NYACS,"NYSE Filler 70",Communication Services,Sub-Industry 2,"City 302, State",2000-01-01,0001000303,1950
+NYACT,"NYSE Filler 71",Consumer Staples,Sub-Industry 3,"City 303, State",2000-01-01,0001000304,1950
+NYACU,"NYSE Filler 72",Energy,Sub-Industry 4,"City 304, State",2000-01-01,0001000305,1950
+NYACV,"NYSE Filler 73",Utilities,Sub-Industry 0,"City 305, State",2000-01-01,0001000306,1950
+NYACW,"NYSE Filler 74",Real Estate,Sub-Industry 1,"City 306, State",2000-01-01,0001000307,1950
+NYACX,"NYSE Filler 75",Materials,Sub-Industry 2,"City 307, State",2000-01-01,0001000308,1950
+NYACY,"NYSE Filler 76",Information Technology,Sub-Industry 3,"City 308, State",2000-01-01,0001000309,1950
+NYACZ,"NYSE Filler 77",Health Care,Sub-Industry 4,"City 309, State",2000-01-01,0001000310,1950
+NYADA,"NYSE Filler 78",Financials,Sub-Industry 0,"City 310, State",2000-01-01,0001000311,1950
+NYADB,"NYSE Filler 79",Consumer Discretionary,Sub-Industry 1,"City 311, State",2000-01-01,0001000312,1950
+NYADC,"NYSE Filler 80",Industrials,Sub-Industry 2,"City 312, State",2000-01-01,0001000313,1950
+NYADD,"NYSE Filler 81",Communication Services,Sub-Industry 3,"City 313, State",2000-01-01,0001000314,1950
+NYADE,"NYSE Filler 82",Consumer Staples,Sub-Industry 4,"City 314, State",2000-01-01,0001000315,1950
+NYADF,"NYSE Filler 83",Energy,Sub-Industry 0,"City 315, State",2000-01-01,0001000316,1950
+NYADG,"NYSE Filler 84",Utilities,Sub-Industry 1,"City 316, State",2000-01-01,0001000317,1950
+NYADH,"NYSE Filler 85",Real Estate,Sub-Industry 2,"City 317, State",2000-01-01,0001000318,1950
+NYADI,"NYSE Filler 86",Materials,Sub-Industry 3,"City 318, State",2000-01-01,0001000319,1950
+NYADJ,"NYSE Filler 87",Information Technology,Sub-Industry 4,"City 319, State",2000-01-01,0001000320,1950
+NYADK,"NYSE Filler 88",Health Care,Sub-Industry 0,"City 320, State",2000-01-01,0001000321,1950
+NYADL,"NYSE Filler 89",Financials,Sub-Industry 1,"City 321, State",2000-01-01,0001000322,1950
+NYADM,"NYSE Filler 90",Consumer Discretionary,Sub-Industry 2,"City 322, State",2000-01-01,0001000323,1950
+NYADN,"NYSE Filler 91",Industrials,Sub-Industry 3,"City 323, State",2000-01-01,0001000324,1950
+NYADO,"NYSE Filler 92",Communication Services,Sub-Industry 4,"City 324, State",2000-01-01,0001000325,1950
+NYADP,"NYSE Filler 93",Consumer Staples,Sub-Industry 0,"City 325, State",2000-01-01,0001000326,1950
+NYADQ,"NYSE Filler 94",Energy,Sub-Industry 1,"City 326, State",2000-01-01,0001000327,1950
+NYADR,"NYSE Filler 95",Utilities,Sub-Industry 2,"City 327, State",2000-01-01,0001000328,1950
+NYADS,"NYSE Filler 96",Real Estate,Sub-Industry 3,"City 328, State",2000-01-01,0001000329,1950
+NYADT,"NYSE Filler 97",Materials,Sub-Industry 4,"City 329, State",2000-01-01,0001000330,1950
+NYADU,"NYSE Filler 98",Information Technology,Sub-Industry 0,"City 330, State",2000-01-01,0001000331,1950
+NYADV,"NYSE Filler 99",Health Care,Sub-Industry 1,"City 331, State",2000-01-01,0001000332,1950
+NYADW,"NYSE Filler 100",Financials,Sub-Industry 2,"City 332, State",2000-01-01,0001000333,1950
+NYADX,"NYSE Filler 101",Consumer Discretionary,Sub-Industry 3,"City 333, State",2000-01-01,0001000334,1950
+NYADY,"NYSE Filler 102",Industrials,Sub-Industry 4,"City 334, State",2000-01-01,0001000335,1950
+NYADZ,"NYSE Filler 103",Communication Services,Sub-Industry 0,"City 335, State",2000-01-01,0001000336,1950
+NYAEA,"NYSE Filler 104",Consumer Staples,Sub-Industry 1,"City 336, State",2000-01-01,0001000337,1950
+NYAEB,"NYSE Filler 105",Energy,Sub-Industry 2,"City 337, State",2000-01-01,0001000338,1950
+NYAEC,"NYSE Filler 106",Utilities,Sub-Industry 3,"City 338, State",2000-01-01,0001000339,1950
+NYAED,"NYSE Filler 107",Real Estate,Sub-Industry 4,"City 339, State",2000-01-01,0001000340,1950
+NYAEE,"NYSE Filler 108",Materials,Sub-Industry 0,"City 340, State",2000-01-01,0001000341,1950
+NYAEF,"NYSE Filler 109",Information Technology,Sub-Industry 1,"City 341, State",2000-01-01,0001000342,1950
+NYAEG,"NYSE Filler 110",Health Care,Sub-Industry 2,"City 342, State",2000-01-01,0001000343,1950
+NYAEH,"NYSE Filler 111",Financials,Sub-Industry 3,"City 343, State",2000-01-01,0001000344,1950
+NYAEI,"NYSE Filler 112",Consumer Discretionary,Sub-Industry 4,"City 344, State",2000-01-01,0001000345,1950
+NYAEJ,"NYSE Filler 113",Industrials,Sub-Industry 0,"City 345, State",2000-01-01,0001000346,1950
+NYAEK,"NYSE Filler 114",Communication Services,Sub-Industry 1,"City 346, State",2000-01-01,0001000347,1950
+NYAEL,"NYSE Filler 115",Consumer Staples,Sub-Industry 2,"City 347, State",2000-01-01,0001000348,1950
+NYAEM,"NYSE Filler 116",Energy,Sub-Industry 3,"City 348, State",2000-01-01,0001000349,1950
+NYAEN,"NYSE Filler 117",Utilities,Sub-Industry 4,"City 349, State",2000-01-01,0001000350,1950
+NYAEO,"NYSE Filler 118",Real Estate,Sub-Industry 0,"City 350, State",2000-01-01,0001000351,1950
+NYAEP,"NYSE Filler 119",Materials,Sub-Industry 1,"City 351, State",2000-01-01,0001000352,1950
+NYAEQ,"NYSE Filler 120",Information Technology,Sub-Industry 2,"City 352, State",2000-01-01,0001000353,1950
+NYAER,"NYSE Filler 121",Health Care,Sub-Industry 3,"City 353, State",2000-01-01,0001000354,1950
+NYAES,"NYSE Filler 122",Financials,Sub-Industry 4,"City 354, State",2000-01-01,0001000355,1950
+NYAET,"NYSE Filler 123",Consumer Discretionary,Sub-Industry 0,"City 355, State",2000-01-01,0001000356,1950
+NYAEU,"NYSE Filler 124",Industrials,Sub-Industry 1,"City 356, State",2000-01-01,0001000357,1950
+NYAEV,"NYSE Filler 125",Communication Services,Sub-Industry 2,"City 357, State",2000-01-01,0001000358,1950
+NYAEW,"NYSE Filler 126",Consumer Staples,Sub-Industry 3,"City 358, State",2000-01-01,0001000359,1950
+NYAEX,"NYSE Filler 127",Energy,Sub-Industry 4,"City 359, State",2000-01-01,0001000360,1950
+NYAEY,"NYSE Filler 128",Utilities,Sub-Industry 0,"City 360, State",2000-01-01,0001000361,1950
+NYAEZ,"NYSE Filler 129",Real Estate,Sub-Industry 1,"City 361, State",2000-01-01,0001000362,1950
+NYAFA,"NYSE Filler 130",Materials,Sub-Industry 2,"City 362, State",2000-01-01,0001000363,1950
+NYAFB,"NYSE Filler 131",Information Technology,Sub-Industry 3,"City 363, State",2000-01-01,0001000364,1950
+NYAFC,"NYSE Filler 132",Health Care,Sub-Industry 4,"City 364, State",2000-01-01,0001000365,1950
+NYAFD,"NYSE Filler 133",Financials,Sub-Industry 0,"City 365, State",2000-01-01,0001000366,1950
+NYAFE,"NYSE Filler 134",Consumer Discretionary,Sub-Industry 1,"City 366, State",2000-01-01,0001000367,1950
+NYAFF,"NYSE Filler 135",Industrials,Sub-Industry 2,"City 367, State",2000-01-01,0001000368,1950
+NYAFG,"NYSE Filler 136",Communication Services,Sub-Industry 3,"City 368, State",2000-01-01,0001000369,1950
+NYAFH,"NYSE Filler 137",Consumer Staples,Sub-Industry 4,"City 369, State",2000-01-01,0001000370,1950
+NYAFI,"NYSE Filler 138",Energy,Sub-Industry 0,"City 370, State",2000-01-01,0001000371,1950
+NYAFJ,"NYSE Filler 139",Utilities,Sub-Industry 1,"City 371, State",2000-01-01,0001000372,1950
+NYAFK,"NYSE Filler 140",Real Estate,Sub-Industry 2,"City 372, State",2000-01-01,0001000373,1950
+NYAFL,"NYSE Filler 141",Materials,Sub-Industry 3,"City 373, State",2000-01-01,0001000374,1950
+NYAFM,"NYSE Filler 142",Information Technology,Sub-Industry 4,"City 374, State",2000-01-01,0001000375,1950
+NYAFN,"NYSE Filler 143",Health Care,Sub-Industry 0,"City 375, State",2000-01-01,0001000376,1950
+NYAFO,"NYSE Filler 144",Financials,Sub-Industry 1,"City 376, State",2000-01-01,0001000377,1950
+NYAFP,"NYSE Filler 145",Consumer Discretionary,Sub-Industry 2,"City 377, State",2000-01-01,0001000378,1950
+NYAFQ,"NYSE Filler 146",Industrials,Sub-Industry 3,"City 378, State",2000-01-01,0001000379,1950
+NYAFR,"NYSE Filler 147",Communication Services,Sub-Industry 4,"City 379, State",2000-01-01,0001000380,1950
+NYAFS,"NYSE Filler 148",Consumer Staples,Sub-Industry 0,"City 380, State",2000-01-01,0001000381,1950
+NYAFT,"NYSE Filler 149",Energy,Sub-Industry 1,"City 381, State",2000-01-01,0001000382,1950
+NYAFU,"NYSE Filler 150",Utilities,Sub-Industry 2,"City 382, State",2000-01-01,0001000383,1950
+NYAFV,"NYSE Filler 151",Real Estate,Sub-Industry 3,"City 383, State",2000-01-01,0001000384,1950
+NYAFW,"NYSE Filler 152",Materials,Sub-Industry 4,"City 384, State",2000-01-01,0001000385,1950
+NYAFX,"NYSE Filler 153",Information Technology,Sub-Industry 0,"City 385, State",2000-01-01,0001000386,1950
+NYAFY,"NYSE Filler 154",Health Care,Sub-Industry 1,"City 386, State",2000-01-01,0001000387,1950
+NYAFZ,"NYSE Filler 155",Financials,Sub-Industry 2,"City 387, State",2000-01-01,0001000388,1950
+NYAGA,"NYSE Filler 156",Consumer Discretionary,Sub-Industry 3,"City 388, State",2000-01-01,0001000389,1950
+NYAGB,"NYSE Filler 157",Industrials,Sub-Industry 4,"City 389, State",2000-01-01,0001000390,1950
+NYAGC,"NYSE Filler 158",Communication Services,Sub-Industry 0,"City 390, State",2000-01-01,0001000391,1950
+NYAGD,"NYSE Filler 159",Consumer Staples,Sub-Industry 1,"City 391, State",2000-01-01,0001000392,1950
+NYAGE,"NYSE Filler 160",Energy,Sub-Industry 2,"City 392, State",2000-01-01,0001000393,1950
+NYAGF,"NYSE Filler 161",Utilities,Sub-Industry 3,"City 393, State",2000-01-01,0001000394,1950
+NYAGG,"NYSE Filler 162",Real Estate,Sub-Industry 4,"City 394, State",2000-01-01,0001000395,1950
+NYAGH,"NYSE Filler 163",Materials,Sub-Industry 0,"City 395, State",2000-01-01,0001000396,1950
+NYAGI,"NYSE Filler 164",Information Technology,Sub-Industry 1,"City 396, State",2000-01-01,0001000397,1950
+NYAGJ,"NYSE Filler 165",Health Care,Sub-Industry 2,"City 397, State",2000-01-01,0001000398,1950
+NYAGK,"NYSE Filler 166",Financials,Sub-Industry 3,"City 398, State",2000-01-01,0001000399,1950
+NYAGL,"NYSE Filler 167",Consumer Discretionary,Sub-Industry 4,"City 399, State",2000-01-01,0001000400,1950
+NYAGM,"NYSE Filler 168",Industrials,Sub-Industry 0,"City 400, State",2000-01-01,0001000401,1950
+NYAGN,"NYSE Filler 169",Communication Services,Sub-Industry 1,"City 401, State",2000-01-01,0001000402,1950
+NYAGO,"NYSE Filler 170",Consumer Staples,Sub-Industry 2,"City 402, State",2000-01-01,0001000403,1950
+NYAGP,"NYSE Filler 171",Energy,Sub-Industry 3,"City 403, State",2000-01-01,0001000404,1950
+NYAGQ,"NYSE Filler 172",Utilities,Sub-Industry 4,"City 404, State",2000-01-01,0001000405,1950
+NYAGR,"NYSE Filler 173",Real Estate,Sub-Industry 0,"City 405, State",2000-01-01,0001000406,1950
+NYAGS,"NYSE Filler 174",Materials,Sub-Industry 1,"City 406, State",2000-01-01,0001000407,1950
+NYAGT,"NYSE Filler 175",Information Technology,Sub-Industry 2,"City 407, State",2000-01-01,0001000408,1950
+NYAGU,"NYSE Filler 176",Health Care,Sub-Industry 3,"City 408, State",2000-01-01,0001000409,1950
+NYAGV,"NYSE Filler 177",Financials,Sub-Industry 4,"City 409, State",2000-01-01,0001000410,1950
+NYAGW,"NYSE Filler 178",Consumer Discretionary,Sub-Industry 0,"City 410, State",2000-01-01,0001000411,1950
+NYAGX,"NYSE Filler 179",Industrials,Sub-Industry 1,"City 411, State",2000-01-01,0001000412,1950
+NYAGY,"NYSE Filler 180",Communication Services,Sub-Industry 2,"City 412, State",2000-01-01,0001000413,1950
+NYAGZ,"NYSE Filler 181",Consumer Staples,Sub-Industry 3,"City 413, State",2000-01-01,0001000414,1950
+NYAHA,"NYSE Filler 182",Energy,Sub-Industry 4,"City 414, State",2000-01-01,0001000415,1950
+NYAHB,"NYSE Filler 183",Utilities,Sub-Industry 0,"City 415, State",2000-01-01,0001000416,1950
+NYAHC,"NYSE Filler 184",Real Estate,Sub-Industry 1,"City 416, State",2000-01-01,0001000417,1950
+NYAHD,"NYSE Filler 185",Materials,Sub-Industry 2,"City 417, State",2000-01-01,0001000418,1950
+NYAHE,"NYSE Filler 186",Information Technology,Sub-Industry 3,"City 418, State",2000-01-01,0001000419,1950
+NYAHF,"NYSE Filler 187",Health Care,Sub-Industry 4,"City 419, State",2000-01-01,0001000420,1950
+NYAHG,"NYSE Filler 188",Financials,Sub-Industry 0,"City 420, State",2000-01-01,0001000421,1950
+NYAHH,"NYSE Filler 189",Consumer Discretionary,Sub-Industry 1,"City 421, State",2000-01-01,0001000422,1950
+NYAHI,"NYSE Filler 190",Industrials,Sub-Industry 2,"City 422, State",2000-01-01,0001000423,1950
+NYAHJ,"NYSE Filler 191",Communication Services,Sub-Industry 3,"City 423, State",2000-01-01,0001000424,1950
+NYAHK,"NYSE Filler 192",Consumer Staples,Sub-Industry 4,"City 424, State",2000-01-01,0001000425,1950
+NYAHL,"NYSE Filler 193",Energy,Sub-Industry 0,"City 425, State",2000-01-01,0001000426,1950
+NYAHM,"NYSE Filler 194",Utilities,Sub-Industry 1,"City 426, State",2000-01-01,0001000427,1950
+NYAHN,"NYSE Filler 195",Real Estate,Sub-Industry 2,"City 427, State",2000-01-01,0001000428,1950
+NYAHO,"NYSE Filler 196",Materials,Sub-Industry 3,"City 428, State",2000-01-01,0001000429,1950
+NYAHP,"NYSE Filler 197",Information Technology,Sub-Industry 4,"City 429, State",2000-01-01,0001000430,1950
+NYAHQ,"NYSE Filler 198",Health Care,Sub-Industry 0,"City 430, State",2000-01-01,0001000431,1950
+NYAHR,"NYSE Filler 199",Financials,Sub-Industry 1,"City 431, State",2000-01-01,0001000432,1950

@@ -34,7 +34,7 @@ export function cleanName(raw: string): string {
 
 export class UniverseImporter extends ImportScript<Raw, SecurityRecord[]> {
   constructor(
-    db: Database,
+    db: Pick<Database, 'query' | 'transaction'>,
     private readonly nasdaq = new NasdaqTraderClient(),
     private readonly sp500 = new Sp500CsvClient(),
     private readonly dow30: readonly string[] = DOW30,

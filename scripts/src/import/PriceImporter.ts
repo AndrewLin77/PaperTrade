@@ -16,7 +16,7 @@ export class PriceImporter {
   private readonly today: () => string;
   private readonly log: Pick<Console, 'log' | 'warn'>;
 
-  constructor(private readonly db: Database, private readonly massive: MassiveClient, opts: PriceImporterOptions = {}) {
+  constructor(private readonly db: Pick<Database, 'query' | 'transaction'>, private readonly massive: Pick<MassiveClient, 'grouped'>, opts: PriceImporterOptions = {}) {
     this.days = opts.days ?? 380; // a year plus margin, for 52-week high/low and 1Y return
     this.today = opts.today ?? (() => todayInNewYork());
     this.log = opts.log ?? console;

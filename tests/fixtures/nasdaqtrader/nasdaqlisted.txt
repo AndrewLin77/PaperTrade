@@ -1,0 +1,1111 @@
+Symbol|Security Name|Market Category|Test Issue|Financial Status|Round Lot Size|ETF|NextShares
+AAPL|Apple Inc. - Common Stock|Q|N|N|100|N|N
+AMGN|Amgen - Common Stock|Q|N|N|100|N|N
+AMZN|Amazon - Common Stock|Q|N|N|100|N|N
+CSCO|Cisco - Common Stock|Q|N|N|100|N|N
+MSFT|Microsoft - Common Stock|Q|N|N|100|N|N
+NVDA|Nvidia - Common Stock|Q|N|N|100|N|N
+QQQ|Invesco QQQ Trust, Series 1|G|N|N|100|Y|N
+ZXZZT|NASDAQ TEST STOCK|G|Y|N|100|N|N
+ZWZZT|NASDAQ TEST STOCK|G|Y|N|100|N|N
+NQAAA|Nasdaq Filler 0 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAAB|Nasdaq Filler 1 Inc. - Common Stock|G|N|N|100|N|N
+NQAAC|Nasdaq Filler 2 Inc. - Common Stock|S|N|N|100|N|N
+NQAAD|Nasdaq Filler 3 Inc. - Common Stock|Q|N|N|100|N|N
+NQAAE|Nasdaq Filler 4 Inc. - Common Stock|G|N|N|100|N|N
+NQAAF|Nasdaq Filler 5 Inc. - Common Stock|S|N|N|100|N|N
+NQAAG|Nasdaq Filler 6 Inc. - Common Stock|Q|N|N|100|N|N
+NQAAH|Nasdaq Filler 7 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAAI|Nasdaq Filler 8 Inc. - Common Stock|S|N|N|100|N|N
+NQAAJ|Nasdaq Filler 9 Inc. - Common Stock|Q|N|N|100|N|N
+NQAAK|Nasdaq Filler 10 Inc. - Common Stock|G|N|N|100|N|N
+NQAAL|Nasdaq Filler 11 Inc. - Common Stock|S|N|N|100|N|N
+NQAAM|Nasdaq Filler 12 Inc. - Common Stock|Q|N|N|100|N|N
+NQAAN|Nasdaq Filler 13 Inc. - Common Stock|G|N|N|100|N|N
+NQAAO|Nasdaq Filler 14 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAAP|Nasdaq Filler 15 Inc. - Common Stock|Q|N|N|100|N|N
+NQAAQ|Nasdaq Filler 16 Inc. - Common Stock|G|N|N|100|N|N
+NQAAR|Nasdaq Filler 17 Inc. - Common Stock|S|N|N|100|N|N
+NQAAS|Nasdaq Filler 18 Inc. - Common Stock|Q|N|N|100|N|N
+NQAAT|Nasdaq Filler 19 Inc. - Common Stock|G|N|N|100|N|N
+NQAAU|Nasdaq Filler 20 Inc. - Common Stock|S|N|N|100|N|N
+NQAAV|Nasdaq Filler 21 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAAW|Nasdaq Filler 22 Inc. - Common Stock|G|N|N|100|N|N
+NQAAX|Nasdaq Filler 23 Inc. - Common Stock|S|N|N|100|N|N
+NQAAY|Nasdaq Filler 24 Inc. - Common Stock|Q|N|N|100|N|N
+NQAAZ|Nasdaq Filler 25 Inc. - Common Stock|G|N|N|100|N|N
+NQABA|Nasdaq Filler 26 Inc. - Common Stock|S|N|N|100|N|N
+NQABB|Nasdaq Filler 27 Inc. - Common Stock|Q|N|N|100|N|N
+NQABC|Nasdaq Filler 28 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQABD|Nasdaq Filler 29 Inc. - Common Stock|S|N|N|100|N|N
+NQABE|Nasdaq Filler 30 Inc. - Common Stock|Q|N|N|100|N|N
+NQABF|Nasdaq Filler 31 Inc. - Common Stock|G|N|N|100|N|N
+NQABG|Nasdaq Filler 32 Inc. - Common Stock|S|N|N|100|N|N
+NQABH|Nasdaq Filler 33 Inc. - Common Stock|Q|N|N|100|N|N
+NQABI|Nasdaq Filler 34 Inc. - Common Stock|G|N|N|100|N|N
+NQABJ|Nasdaq Filler 35 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQABK|Nasdaq Filler 36 Inc. - Common Stock|Q|N|N|100|N|N
+NQABL|Nasdaq Filler 37 Inc. - Common Stock|G|N|N|100|N|N
+NQABM|Nasdaq Filler 38 Inc. - Common Stock|S|N|N|100|N|N
+NQABN|Nasdaq Filler 39 Inc. - Common Stock|Q|N|N|100|N|N
+NQABO|Nasdaq Filler 40 Inc. - Common Stock|G|N|N|100|N|N
+NQABP|Nasdaq Filler 41 Inc. - Common Stock|S|N|N|100|N|N
+NQABQ|Nasdaq Filler 42 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQABR|Nasdaq Filler 43 Inc. - Common Stock|G|N|N|100|N|N
+NQABS|Nasdaq Filler 44 Inc. - Common Stock|S|N|N|100|N|N
+NQABT|Nasdaq Filler 45 Inc. - Common Stock|Q|N|N|100|N|N
+NQABU|Nasdaq Filler 46 Inc. - Common Stock|G|N|N|100|N|N
+NQABV|Nasdaq Filler 47 Inc. - Common Stock|S|N|N|100|N|N
+NQABW|Nasdaq Filler 48 Inc. - Common Stock|Q|N|N|100|N|N
+NQABX|Nasdaq Filler 49 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQABY|Nasdaq Filler 50 Inc. - Common Stock|S|N|N|100|N|N
+NQABZ|Nasdaq Filler 51 Inc. - Common Stock|Q|N|N|100|N|N
+NQACA|Nasdaq Filler 52 Inc. - Common Stock|G|N|N|100|N|N
+NQACB|Nasdaq Filler 53 Inc. - Common Stock|S|N|N|100|N|N
+NQACC|Nasdaq Filler 54 Inc. - Common Stock|Q|N|N|100|N|N
+NQACD|Nasdaq Filler 55 Inc. - Common Stock|G|N|N|100|N|N
+NQACE|Nasdaq Filler 56 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQACF|Nasdaq Filler 57 Inc. - Common Stock|Q|N|N|100|N|N
+NQACG|Nasdaq Filler 58 Inc. - Common Stock|G|N|N|100|N|N
+NQACH|Nasdaq Filler 59 Inc. - Common Stock|S|N|N|100|N|N
+NQACI|Nasdaq Filler 60 Inc. - Common Stock|Q|N|N|100|N|N
+NQACJ|Nasdaq Filler 61 Inc. - Common Stock|G|N|N|100|N|N
+NQACK|Nasdaq Filler 62 Inc. - Common Stock|S|N|N|100|N|N
+NQACL|Nasdaq Filler 63 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQACM|Nasdaq Filler 64 Inc. - Common Stock|G|N|N|100|N|N
+NQACN|Nasdaq Filler 65 Inc. - Common Stock|S|N|N|100|N|N
+NQACO|Nasdaq Filler 66 Inc. - Common Stock|Q|N|N|100|N|N
+NQACP|Nasdaq Filler 67 Inc. - Common Stock|G|N|N|100|N|N
+NQACQ|Nasdaq Filler 68 Inc. - Common Stock|S|N|N|100|N|N
+NQACR|Nasdaq Filler 69 Inc. - Common Stock|Q|N|N|100|N|N
+NQACS|Nasdaq Filler 70 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQACT|Nasdaq Filler 71 Inc. - Common Stock|S|N|N|100|N|N
+NQACU|Nasdaq Filler 72 Inc. - Common Stock|Q|N|N|100|N|N
+NQACV|Nasdaq Filler 73 Inc. - Common Stock|G|N|N|100|N|N
+NQACW|Nasdaq Filler 74 Inc. - Common Stock|S|N|N|100|N|N
+NQACX|Nasdaq Filler 75 Inc. - Common Stock|Q|N|N|100|N|N
+NQACY|Nasdaq Filler 76 Inc. - Common Stock|G|N|N|100|N|N
+NQACZ|Nasdaq Filler 77 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQADA|Nasdaq Filler 78 Inc. - Common Stock|Q|N|N|100|N|N
+NQADB|Nasdaq Filler 79 Inc. - Common Stock|G|N|N|100|N|N
+NQADC|Nasdaq Filler 80 Inc. - Common Stock|S|N|N|100|N|N
+NQADD|Nasdaq Filler 81 Inc. - Common Stock|Q|N|N|100|N|N
+NQADE|Nasdaq Filler 82 Inc. - Common Stock|G|N|N|100|N|N
+NQADF|Nasdaq Filler 83 Inc. - Common Stock|S|N|N|100|N|N
+NQADG|Nasdaq Filler 84 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQADH|Nasdaq Filler 85 Inc. - Common Stock|G|N|N|100|N|N
+NQADI|Nasdaq Filler 86 Inc. - Common Stock|S|N|N|100|N|N
+NQADJ|Nasdaq Filler 87 Inc. - Common Stock|Q|N|N|100|N|N
+NQADK|Nasdaq Filler 88 Inc. - Common Stock|G|N|N|100|N|N
+NQADL|Nasdaq Filler 89 Inc. - Common Stock|S|N|N|100|N|N
+NQADM|Nasdaq Filler 90 Inc. - Common Stock|Q|N|N|100|N|N
+NQADN|Nasdaq Filler 91 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQADO|Nasdaq Filler 92 Inc. - Common Stock|S|N|N|100|N|N
+NQADP|Nasdaq Filler 93 Inc. - Common Stock|Q|N|N|100|N|N
+NQADQ|Nasdaq Filler 94 Inc. - Common Stock|G|N|N|100|N|N
+NQADR|Nasdaq Filler 95 Inc. - Common Stock|S|N|N|100|N|N
+NQADS|Nasdaq Filler 96 Inc. - Common Stock|Q|N|N|100|N|N
+NQADT|Nasdaq Filler 97 Inc. - Common Stock|G|N|N|100|N|N
+NQADU|Nasdaq Filler 98 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQADV|Nasdaq Filler 99 Inc. - Common Stock|Q|N|N|100|N|N
+NQADW|Nasdaq Filler 100 Inc. - Common Stock|G|N|N|100|N|N
+NQADX|Nasdaq Filler 101 Inc. - Common Stock|S|N|N|100|N|N
+NQADY|Nasdaq Filler 102 Inc. - Common Stock|Q|N|N|100|N|N
+NQADZ|Nasdaq Filler 103 Inc. - Common Stock|G|N|N|100|N|N
+NQAEA|Nasdaq Filler 104 Inc. - Common Stock|S|N|N|100|N|N
+NQAEB|Nasdaq Filler 105 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAEC|Nasdaq Filler 106 Inc. - Common Stock|G|N|N|100|N|N
+NQAED|Nasdaq Filler 107 Inc. - Common Stock|S|N|N|100|N|N
+NQAEE|Nasdaq Filler 108 Inc. - Common Stock|Q|N|N|100|N|N
+NQAEF|Nasdaq Filler 109 Inc. - Common Stock|G|N|N|100|N|N
+NQAEG|Nasdaq Filler 110 Inc. - Common Stock|S|N|N|100|N|N
+NQAEH|Nasdaq Filler 111 Inc. - Common Stock|Q|N|N|100|N|N
+NQAEI|Nasdaq Filler 112 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAEJ|Nasdaq Filler 113 Inc. - Common Stock|S|N|N|100|N|N
+NQAEK|Nasdaq Filler 114 Inc. - Common Stock|Q|N|N|100|N|N
+NQAEL|Nasdaq Filler 115 Inc. - Common Stock|G|N|N|100|N|N
+NQAEM|Nasdaq Filler 116 Inc. - Common Stock|S|N|N|100|N|N
+NQAEN|Nasdaq Filler 117 Inc. - Common Stock|Q|N|N|100|N|N
+NQAEO|Nasdaq Filler 118 Inc. - Common Stock|G|N|N|100|N|N
+NQAEP|Nasdaq Filler 119 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAEQ|Nasdaq Filler 120 Inc. - Common Stock|Q|N|N|100|N|N
+NQAER|Nasdaq Filler 121 Inc. - Common Stock|G|N|N|100|N|N
+NQAES|Nasdaq Filler 122 Inc. - Common Stock|S|N|N|100|N|N
+NQAET|Nasdaq Filler 123 Inc. - Common Stock|Q|N|N|100|N|N
+NQAEU|Nasdaq Filler 124 Inc. - Common Stock|G|N|N|100|N|N
+NQAEV|Nasdaq Filler 125 Inc. - Common Stock|S|N|N|100|N|N
+NQAEW|Nasdaq Filler 126 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAEX|Nasdaq Filler 127 Inc. - Common Stock|G|N|N|100|N|N
+NQAEY|Nasdaq Filler 128 Inc. - Common Stock|S|N|N|100|N|N
+NQAEZ|Nasdaq Filler 129 Inc. - Common Stock|Q|N|N|100|N|N
+NQAFA|Nasdaq Filler 130 Inc. - Common Stock|G|N|N|100|N|N
+NQAFB|Nasdaq Filler 131 Inc. - Common Stock|S|N|N|100|N|N
+NQAFC|Nasdaq Filler 132 Inc. - Common Stock|Q|N|N|100|N|N
+NQAFD|Nasdaq Filler 133 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAFE|Nasdaq Filler 134 Inc. - Common Stock|S|N|N|100|N|N
+NQAFF|Nasdaq Filler 135 Inc. - Common Stock|Q|N|N|100|N|N
+NQAFG|Nasdaq Filler 136 Inc. - Common Stock|G|N|N|100|N|N
+NQAFH|Nasdaq Filler 137 Inc. - Common Stock|S|N|N|100|N|N
+NQAFI|Nasdaq Filler 138 Inc. - Common Stock|Q|N|N|100|N|N
+NQAFJ|Nasdaq Filler 139 Inc. - Common Stock|G|N|N|100|N|N
+NQAFK|Nasdaq Filler 140 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAFL|Nasdaq Filler 141 Inc. - Common Stock|Q|N|N|100|N|N
+NQAFM|Nasdaq Filler 142 Inc. - Common Stock|G|N|N|100|N|N
+NQAFN|Nasdaq Filler 143 Inc. - Common Stock|S|N|N|100|N|N
+NQAFO|Nasdaq Filler 144 Inc. - Common Stock|Q|N|N|100|N|N
+NQAFP|Nasdaq Filler 145 Inc. - Common Stock|G|N|N|100|N|N
+NQAFQ|Nasdaq Filler 146 Inc. - Common Stock|S|N|N|100|N|N
+NQAFR|Nasdaq Filler 147 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAFS|Nasdaq Filler 148 Inc. - Common Stock|G|N|N|100|N|N
+NQAFT|Nasdaq Filler 149 Inc. - Common Stock|S|N|N|100|N|N
+NQAFU|Nasdaq Filler 150 Inc. - Common Stock|Q|N|N|100|N|N
+NQAFV|Nasdaq Filler 151 Inc. - Common Stock|G|N|N|100|N|N
+NQAFW|Nasdaq Filler 152 Inc. - Common Stock|S|N|N|100|N|N
+NQAFX|Nasdaq Filler 153 Inc. - Common Stock|Q|N|N|100|N|N
+NQAFY|Nasdaq Filler 154 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAFZ|Nasdaq Filler 155 Inc. - Common Stock|S|N|N|100|N|N
+NQAGA|Nasdaq Filler 156 Inc. - Common Stock|Q|N|N|100|N|N
+NQAGB|Nasdaq Filler 157 Inc. - Common Stock|G|N|N|100|N|N
+NQAGC|Nasdaq Filler 158 Inc. - Common Stock|S|N|N|100|N|N
+NQAGD|Nasdaq Filler 159 Inc. - Common Stock|Q|N|N|100|N|N
+NQAGE|Nasdaq Filler 160 Inc. - Common Stock|G|N|N|100|N|N
+NQAGF|Nasdaq Filler 161 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAGG|Nasdaq Filler 162 Inc. - Common Stock|Q|N|N|100|N|N
+NQAGH|Nasdaq Filler 163 Inc. - Common Stock|G|N|N|100|N|N
+NQAGI|Nasdaq Filler 164 Inc. - Common Stock|S|N|N|100|N|N
+NQAGJ|Nasdaq Filler 165 Inc. - Common Stock|Q|N|N|100|N|N
+NQAGK|Nasdaq Filler 166 Inc. - Common Stock|G|N|N|100|N|N
+NQAGL|Nasdaq Filler 167 Inc. - Common Stock|S|N|N|100|N|N
+NQAGM|Nasdaq Filler 168 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAGN|Nasdaq Filler 169 Inc. - Common Stock|G|N|N|100|N|N
+NQAGO|Nasdaq Filler 170 Inc. - Common Stock|S|N|N|100|N|N
+NQAGP|Nasdaq Filler 171 Inc. - Common Stock|Q|N|N|100|N|N
+NQAGQ|Nasdaq Filler 172 Inc. - Common Stock|G|N|N|100|N|N
+NQAGR|Nasdaq Filler 173 Inc. - Common Stock|S|N|N|100|N|N
+NQAGS|Nasdaq Filler 174 Inc. - Common Stock|Q|N|N|100|N|N
+NQAGT|Nasdaq Filler 175 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAGU|Nasdaq Filler 176 Inc. - Common Stock|S|N|N|100|N|N
+NQAGV|Nasdaq Filler 177 Inc. - Common Stock|Q|N|N|100|N|N
+NQAGW|Nasdaq Filler 178 Inc. - Common Stock|G|N|N|100|N|N
+NQAGX|Nasdaq Filler 179 Inc. - Common Stock|S|N|N|100|N|N
+NQAGY|Nasdaq Filler 180 Inc. - Common Stock|Q|N|N|100|N|N
+NQAGZ|Nasdaq Filler 181 Inc. - Common Stock|G|N|N|100|N|N
+NQAHA|Nasdaq Filler 182 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAHB|Nasdaq Filler 183 Inc. - Common Stock|Q|N|N|100|N|N
+NQAHC|Nasdaq Filler 184 Inc. - Common Stock|G|N|N|100|N|N
+NQAHD|Nasdaq Filler 185 Inc. - Common Stock|S|N|N|100|N|N
+NQAHE|Nasdaq Filler 186 Inc. - Common Stock|Q|N|N|100|N|N
+NQAHF|Nasdaq Filler 187 Inc. - Common Stock|G|N|N|100|N|N
+NQAHG|Nasdaq Filler 188 Inc. - Common Stock|S|N|N|100|N|N
+NQAHH|Nasdaq Filler 189 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAHI|Nasdaq Filler 190 Inc. - Common Stock|G|N|N|100|N|N
+NQAHJ|Nasdaq Filler 191 Inc. - Common Stock|S|N|N|100|N|N
+NQAHK|Nasdaq Filler 192 Inc. - Common Stock|Q|N|N|100|N|N
+NQAHL|Nasdaq Filler 193 Inc. - Common Stock|G|N|N|100|N|N
+NQAHM|Nasdaq Filler 194 Inc. - Common Stock|S|N|N|100|N|N
+NQAHN|Nasdaq Filler 195 Inc. - Common Stock|Q|N|N|100|N|N
+NQAHO|Nasdaq Filler 196 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAHP|Nasdaq Filler 197 Inc. - Common Stock|S|N|N|100|N|N
+NQAHQ|Nasdaq Filler 198 Inc. - Common Stock|Q|N|N|100|N|N
+NQAHR|Nasdaq Filler 199 Inc. - Common Stock|G|N|N|100|N|N
+NQAHS|Nasdaq Filler 200 Inc. - Common Stock|S|N|N|100|N|N
+NQAHT|Nasdaq Filler 201 Inc. - Common Stock|Q|N|N|100|N|N
+NQAHU|Nasdaq Filler 202 Inc. - Common Stock|G|N|N|100|N|N
+NQAHV|Nasdaq Filler 203 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAHW|Nasdaq Filler 204 Inc. - Common Stock|Q|N|N|100|N|N
+NQAHX|Nasdaq Filler 205 Inc. - Common Stock|G|N|N|100|N|N
+NQAHY|Nasdaq Filler 206 Inc. - Common Stock|S|N|N|100|N|N
+NQAHZ|Nasdaq Filler 207 Inc. - Common Stock|Q|N|N|100|N|N
+NQAIA|Nasdaq Filler 208 Inc. - Common Stock|G|N|N|100|N|N
+NQAIB|Nasdaq Filler 209 Inc. - Common Stock|S|N|N|100|N|N
+NQAIC|Nasdaq Filler 210 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAID|Nasdaq Filler 211 Inc. - Common Stock|G|N|N|100|N|N
+NQAIE|Nasdaq Filler 212 Inc. - Common Stock|S|N|N|100|N|N
+NQAIF|Nasdaq Filler 213 Inc. - Common Stock|Q|N|N|100|N|N
+NQAIG|Nasdaq Filler 214 Inc. - Common Stock|G|N|N|100|N|N
+NQAIH|Nasdaq Filler 215 Inc. - Common Stock|S|N|N|100|N|N
+NQAII|Nasdaq Filler 216 Inc. - Common Stock|Q|N|N|100|N|N
+NQAIJ|Nasdaq Filler 217 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAIK|Nasdaq Filler 218 Inc. - Common Stock|S|N|N|100|N|N
+NQAIL|Nasdaq Filler 219 Inc. - Common Stock|Q|N|N|100|N|N
+NQAIM|Nasdaq Filler 220 Inc. - Common Stock|G|N|N|100|N|N
+NQAIN|Nasdaq Filler 221 Inc. - Common Stock|S|N|N|100|N|N
+NQAIO|Nasdaq Filler 222 Inc. - Common Stock|Q|N|N|100|N|N
+NQAIP|Nasdaq Filler 223 Inc. - Common Stock|G|N|N|100|N|N
+NQAIQ|Nasdaq Filler 224 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAIR|Nasdaq Filler 225 Inc. - Common Stock|Q|N|N|100|N|N
+NQAIS|Nasdaq Filler 226 Inc. - Common Stock|G|N|N|100|N|N
+NQAIT|Nasdaq Filler 227 Inc. - Common Stock|S|N|N|100|N|N
+NQAIU|Nasdaq Filler 228 Inc. - Common Stock|Q|N|N|100|N|N
+NQAIV|Nasdaq Filler 229 Inc. - Common Stock|G|N|N|100|N|N
+NQAIW|Nasdaq Filler 230 Inc. - Common Stock|S|N|N|100|N|N
+NQAIX|Nasdaq Filler 231 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAIY|Nasdaq Filler 232 Inc. - Common Stock|G|N|N|100|N|N
+NQAIZ|Nasdaq Filler 233 Inc. - Common Stock|S|N|N|100|N|N
+NQAJA|Nasdaq Filler 234 Inc. - Common Stock|Q|N|N|100|N|N
+NQAJB|Nasdaq Filler 235 Inc. - Common Stock|G|N|N|100|N|N
+NQAJC|Nasdaq Filler 236 Inc. - Common Stock|S|N|N|100|N|N
+NQAJD|Nasdaq Filler 237 Inc. - Common Stock|Q|N|N|100|N|N
+NQAJE|Nasdaq Filler 238 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAJF|Nasdaq Filler 239 Inc. - Common Stock|S|N|N|100|N|N
+NQAJG|Nasdaq Filler 240 Inc. - Common Stock|Q|N|N|100|N|N
+NQAJH|Nasdaq Filler 241 Inc. - Common Stock|G|N|N|100|N|N
+NQAJI|Nasdaq Filler 242 Inc. - Common Stock|S|N|N|100|N|N
+NQAJJ|Nasdaq Filler 243 Inc. - Common Stock|Q|N|N|100|N|N
+NQAJK|Nasdaq Filler 244 Inc. - Common Stock|G|N|N|100|N|N
+NQAJL|Nasdaq Filler 245 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAJM|Nasdaq Filler 246 Inc. - Common Stock|Q|N|N|100|N|N
+NQAJN|Nasdaq Filler 247 Inc. - Common Stock|G|N|N|100|N|N
+NQAJO|Nasdaq Filler 248 Inc. - Common Stock|S|N|N|100|N|N
+NQAJP|Nasdaq Filler 249 Inc. - Common Stock|Q|N|N|100|N|N
+NQAJQ|Nasdaq Filler 250 Inc. - Common Stock|G|N|N|100|N|N
+NQAJR|Nasdaq Filler 251 Inc. - Common Stock|S|N|N|100|N|N
+NQAJS|Nasdaq Filler 252 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAJT|Nasdaq Filler 253 Inc. - Common Stock|G|N|N|100|N|N
+NQAJU|Nasdaq Filler 254 Inc. - Common Stock|S|N|N|100|N|N
+NQAJV|Nasdaq Filler 255 Inc. - Common Stock|Q|N|N|100|N|N
+NQAJW|Nasdaq Filler 256 Inc. - Common Stock|G|N|N|100|N|N
+NQAJX|Nasdaq Filler 257 Inc. - Common Stock|S|N|N|100|N|N
+NQAJY|Nasdaq Filler 258 Inc. - Common Stock|Q|N|N|100|N|N
+NQAJZ|Nasdaq Filler 259 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAKA|Nasdaq Filler 260 Inc. - Common Stock|S|N|N|100|N|N
+NQAKB|Nasdaq Filler 261 Inc. - Common Stock|Q|N|N|100|N|N
+NQAKC|Nasdaq Filler 262 Inc. - Common Stock|G|N|N|100|N|N
+NQAKD|Nasdaq Filler 263 Inc. - Common Stock|S|N|N|100|N|N
+NQAKE|Nasdaq Filler 264 Inc. - Common Stock|Q|N|N|100|N|N
+NQAKF|Nasdaq Filler 265 Inc. - Common Stock|G|N|N|100|N|N
+NQAKG|Nasdaq Filler 266 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAKH|Nasdaq Filler 267 Inc. - Common Stock|Q|N|N|100|N|N
+NQAKI|Nasdaq Filler 268 Inc. - Common Stock|G|N|N|100|N|N
+NQAKJ|Nasdaq Filler 269 Inc. - Common Stock|S|N|N|100|N|N
+NQAKK|Nasdaq Filler 270 Inc. - Common Stock|Q|N|N|100|N|N
+NQAKL|Nasdaq Filler 271 Inc. - Common Stock|G|N|N|100|N|N
+NQAKM|Nasdaq Filler 272 Inc. - Common Stock|S|N|N|100|N|N
+NQAKN|Nasdaq Filler 273 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAKO|Nasdaq Filler 274 Inc. - Common Stock|G|N|N|100|N|N
+NQAKP|Nasdaq Filler 275 Inc. - Common Stock|S|N|N|100|N|N
+NQAKQ|Nasdaq Filler 276 Inc. - Common Stock|Q|N|N|100|N|N
+NQAKR|Nasdaq Filler 277 Inc. - Common Stock|G|N|N|100|N|N
+NQAKS|Nasdaq Filler 278 Inc. - Common Stock|S|N|N|100|N|N
+NQAKT|Nasdaq Filler 279 Inc. - Common Stock|Q|N|N|100|N|N
+NQAKU|Nasdaq Filler 280 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAKV|Nasdaq Filler 281 Inc. - Common Stock|S|N|N|100|N|N
+NQAKW|Nasdaq Filler 282 Inc. - Common Stock|Q|N|N|100|N|N
+NQAKX|Nasdaq Filler 283 Inc. - Common Stock|G|N|N|100|N|N
+NQAKY|Nasdaq Filler 284 Inc. - Common Stock|S|N|N|100|N|N
+NQAKZ|Nasdaq Filler 285 Inc. - Common Stock|Q|N|N|100|N|N
+NQALA|Nasdaq Filler 286 Inc. - Common Stock|G|N|N|100|N|N
+NQALB|Nasdaq Filler 287 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQALC|Nasdaq Filler 288 Inc. - Common Stock|Q|N|N|100|N|N
+NQALD|Nasdaq Filler 289 Inc. - Common Stock|G|N|N|100|N|N
+NQALE|Nasdaq Filler 290 Inc. - Common Stock|S|N|N|100|N|N
+NQALF|Nasdaq Filler 291 Inc. - Common Stock|Q|N|N|100|N|N
+NQALG|Nasdaq Filler 292 Inc. - Common Stock|G|N|N|100|N|N
+NQALH|Nasdaq Filler 293 Inc. - Common Stock|S|N|N|100|N|N
+NQALI|Nasdaq Filler 294 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQALJ|Nasdaq Filler 295 Inc. - Common Stock|G|N|N|100|N|N
+NQALK|Nasdaq Filler 296 Inc. - Common Stock|S|N|N|100|N|N
+NQALL|Nasdaq Filler 297 Inc. - Common Stock|Q|N|N|100|N|N
+NQALM|Nasdaq Filler 298 Inc. - Common Stock|G|N|N|100|N|N
+NQALN|Nasdaq Filler 299 Inc. - Common Stock|S|N|N|100|N|N
+NQALO|Nasdaq Filler 300 Inc. - Common Stock|Q|N|N|100|N|N
+NQALP|Nasdaq Filler 301 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQALQ|Nasdaq Filler 302 Inc. - Common Stock|S|N|N|100|N|N
+NQALR|Nasdaq Filler 303 Inc. - Common Stock|Q|N|N|100|N|N
+NQALS|Nasdaq Filler 304 Inc. - Common Stock|G|N|N|100|N|N
+NQALT|Nasdaq Filler 305 Inc. - Common Stock|S|N|N|100|N|N
+NQALU|Nasdaq Filler 306 Inc. - Common Stock|Q|N|N|100|N|N
+NQALV|Nasdaq Filler 307 Inc. - Common Stock|G|N|N|100|N|N
+NQALW|Nasdaq Filler 308 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQALX|Nasdaq Filler 309 Inc. - Common Stock|Q|N|N|100|N|N
+NQALY|Nasdaq Filler 310 Inc. - Common Stock|G|N|N|100|N|N
+NQALZ|Nasdaq Filler 311 Inc. - Common Stock|S|N|N|100|N|N
+NQAMA|Nasdaq Filler 312 Inc. - Common Stock|Q|N|N|100|N|N
+NQAMB|Nasdaq Filler 313 Inc. - Common Stock|G|N|N|100|N|N
+NQAMC|Nasdaq Filler 314 Inc. - Common Stock|S|N|N|100|N|N
+NQAMD|Nasdaq Filler 315 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAME|Nasdaq Filler 316 Inc. - Common Stock|G|N|N|100|N|N
+NQAMF|Nasdaq Filler 317 Inc. - Common Stock|S|N|N|100|N|N
+NQAMG|Nasdaq Filler 318 Inc. - Common Stock|Q|N|N|100|N|N
+NQAMH|Nasdaq Filler 319 Inc. - Common Stock|G|N|N|100|N|N
+NQAMI|Nasdaq Filler 320 Inc. - Common Stock|S|N|N|100|N|N
+NQAMJ|Nasdaq Filler 321 Inc. - Common Stock|Q|N|N|100|N|N
+NQAMK|Nasdaq Filler 322 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAML|Nasdaq Filler 323 Inc. - Common Stock|S|N|N|100|N|N
+NQAMM|Nasdaq Filler 324 Inc. - Common Stock|Q|N|N|100|N|N
+NQAMN|Nasdaq Filler 325 Inc. - Common Stock|G|N|N|100|N|N
+NQAMO|Nasdaq Filler 326 Inc. - Common Stock|S|N|N|100|N|N
+NQAMP|Nasdaq Filler 327 Inc. - Common Stock|Q|N|N|100|N|N
+NQAMQ|Nasdaq Filler 328 Inc. - Common Stock|G|N|N|100|N|N
+NQAMR|Nasdaq Filler 329 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAMS|Nasdaq Filler 330 Inc. - Common Stock|Q|N|N|100|N|N
+NQAMT|Nasdaq Filler 331 Inc. - Common Stock|G|N|N|100|N|N
+NQAMU|Nasdaq Filler 332 Inc. - Common Stock|S|N|N|100|N|N
+NQAMV|Nasdaq Filler 333 Inc. - Common Stock|Q|N|N|100|N|N
+NQAMW|Nasdaq Filler 334 Inc. - Common Stock|G|N|N|100|N|N
+NQAMX|Nasdaq Filler 335 Inc. - Common Stock|S|N|N|100|N|N
+NQAMY|Nasdaq Filler 336 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAMZ|Nasdaq Filler 337 Inc. - Common Stock|G|N|N|100|N|N
+NQANA|Nasdaq Filler 338 Inc. - Common Stock|S|N|N|100|N|N
+NQANB|Nasdaq Filler 339 Inc. - Common Stock|Q|N|N|100|N|N
+NQANC|Nasdaq Filler 340 Inc. - Common Stock|G|N|N|100|N|N
+NQAND|Nasdaq Filler 341 Inc. - Common Stock|S|N|N|100|N|N
+NQANE|Nasdaq Filler 342 Inc. - Common Stock|Q|N|N|100|N|N
+NQANF|Nasdaq Filler 343 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQANG|Nasdaq Filler 344 Inc. - Common Stock|S|N|N|100|N|N
+NQANH|Nasdaq Filler 345 Inc. - Common Stock|Q|N|N|100|N|N
+NQANI|Nasdaq Filler 346 Inc. - Common Stock|G|N|N|100|N|N
+NQANJ|Nasdaq Filler 347 Inc. - Common Stock|S|N|N|100|N|N
+NQANK|Nasdaq Filler 348 Inc. - Common Stock|Q|N|N|100|N|N
+NQANL|Nasdaq Filler 349 Inc. - Common Stock|G|N|N|100|N|N
+NQANM|Nasdaq Filler 350 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQANN|Nasdaq Filler 351 Inc. - Common Stock|Q|N|N|100|N|N
+NQANO|Nasdaq Filler 352 Inc. - Common Stock|G|N|N|100|N|N
+NQANP|Nasdaq Filler 353 Inc. - Common Stock|S|N|N|100|N|N
+NQANQ|Nasdaq Filler 354 Inc. - Common Stock|Q|N|N|100|N|N
+NQANR|Nasdaq Filler 355 Inc. - Common Stock|G|N|N|100|N|N
+NQANS|Nasdaq Filler 356 Inc. - Common Stock|S|N|N|100|N|N
+NQANT|Nasdaq Filler 357 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQANU|Nasdaq Filler 358 Inc. - Common Stock|G|N|N|100|N|N
+NQANV|Nasdaq Filler 359 Inc. - Common Stock|S|N|N|100|N|N
+NQANW|Nasdaq Filler 360 Inc. - Common Stock|Q|N|N|100|N|N
+NQANX|Nasdaq Filler 361 Inc. - Common Stock|G|N|N|100|N|N
+NQANY|Nasdaq Filler 362 Inc. - Common Stock|S|N|N|100|N|N
+NQANZ|Nasdaq Filler 363 Inc. - Common Stock|Q|N|N|100|N|N
+NQAOA|Nasdaq Filler 364 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAOB|Nasdaq Filler 365 Inc. - Common Stock|S|N|N|100|N|N
+NQAOC|Nasdaq Filler 366 Inc. - Common Stock|Q|N|N|100|N|N
+NQAOD|Nasdaq Filler 367 Inc. - Common Stock|G|N|N|100|N|N
+NQAOE|Nasdaq Filler 368 Inc. - Common Stock|S|N|N|100|N|N
+NQAOF|Nasdaq Filler 369 Inc. - Common Stock|Q|N|N|100|N|N
+NQAOG|Nasdaq Filler 370 Inc. - Common Stock|G|N|N|100|N|N
+NQAOH|Nasdaq Filler 371 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAOI|Nasdaq Filler 372 Inc. - Common Stock|Q|N|N|100|N|N
+NQAOJ|Nasdaq Filler 373 Inc. - Common Stock|G|N|N|100|N|N
+NQAOK|Nasdaq Filler 374 Inc. - Common Stock|S|N|N|100|N|N
+NQAOL|Nasdaq Filler 375 Inc. - Common Stock|Q|N|N|100|N|N
+NQAOM|Nasdaq Filler 376 Inc. - Common Stock|G|N|N|100|N|N
+NQAON|Nasdaq Filler 377 Inc. - Common Stock|S|N|N|100|N|N
+NQAOO|Nasdaq Filler 378 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAOP|Nasdaq Filler 379 Inc. - Common Stock|G|N|N|100|N|N
+NQAOQ|Nasdaq Filler 380 Inc. - Common Stock|S|N|N|100|N|N
+NQAOR|Nasdaq Filler 381 Inc. - Common Stock|Q|N|N|100|N|N
+NQAOS|Nasdaq Filler 382 Inc. - Common Stock|G|N|N|100|N|N
+NQAOT|Nasdaq Filler 383 Inc. - Common Stock|S|N|N|100|N|N
+NQAOU|Nasdaq Filler 384 Inc. - Common Stock|Q|N|N|100|N|N
+NQAOV|Nasdaq Filler 385 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAOW|Nasdaq Filler 386 Inc. - Common Stock|S|N|N|100|N|N
+NQAOX|Nasdaq Filler 387 Inc. - Common Stock|Q|N|N|100|N|N
+NQAOY|Nasdaq Filler 388 Inc. - Common Stock|G|N|N|100|N|N
+NQAOZ|Nasdaq Filler 389 Inc. - Common Stock|S|N|N|100|N|N
+NQAPA|Nasdaq Filler 390 Inc. - Common Stock|Q|N|N|100|N|N
+NQAPB|Nasdaq Filler 391 Inc. - Common Stock|G|N|N|100|N|N
+NQAPC|Nasdaq Filler 392 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAPD|Nasdaq Filler 393 Inc. - Common Stock|Q|N|N|100|N|N
+NQAPE|Nasdaq Filler 394 Inc. - Common Stock|G|N|N|100|N|N
+NQAPF|Nasdaq Filler 395 Inc. - Common Stock|S|N|N|100|N|N
+NQAPG|Nasdaq Filler 396 Inc. - Common Stock|Q|N|N|100|N|N
+NQAPH|Nasdaq Filler 397 Inc. - Common Stock|G|N|N|100|N|N
+NQAPI|Nasdaq Filler 398 Inc. - Common Stock|S|N|N|100|N|N
+NQAPJ|Nasdaq Filler 399 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAPK|Nasdaq Filler 400 Inc. - Common Stock|G|N|N|100|N|N
+NQAPL|Nasdaq Filler 401 Inc. - Common Stock|S|N|N|100|N|N
+NQAPM|Nasdaq Filler 402 Inc. - Common Stock|Q|N|N|100|N|N
+NQAPN|Nasdaq Filler 403 Inc. - Common Stock|G|N|N|100|N|N
+NQAPO|Nasdaq Filler 404 Inc. - Common Stock|S|N|N|100|N|N
+NQAPP|Nasdaq Filler 405 Inc. - Common Stock|Q|N|N|100|N|N
+NQAPQ|Nasdaq Filler 406 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAPR|Nasdaq Filler 407 Inc. - Common Stock|S|N|N|100|N|N
+NQAPS|Nasdaq Filler 408 Inc. - Common Stock|Q|N|N|100|N|N
+NQAPT|Nasdaq Filler 409 Inc. - Common Stock|G|N|N|100|N|N
+NQAPU|Nasdaq Filler 410 Inc. - Common Stock|S|N|N|100|N|N
+NQAPV|Nasdaq Filler 411 Inc. - Common Stock|Q|N|N|100|N|N
+NQAPW|Nasdaq Filler 412 Inc. - Common Stock|G|N|N|100|N|N
+NQAPX|Nasdaq Filler 413 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAPY|Nasdaq Filler 414 Inc. - Common Stock|Q|N|N|100|N|N
+NQAPZ|Nasdaq Filler 415 Inc. - Common Stock|G|N|N|100|N|N
+NQAQA|Nasdaq Filler 416 Inc. - Common Stock|S|N|N|100|N|N
+NQAQB|Nasdaq Filler 417 Inc. - Common Stock|Q|N|N|100|N|N
+NQAQC|Nasdaq Filler 418 Inc. - Common Stock|G|N|N|100|N|N
+NQAQD|Nasdaq Filler 419 Inc. - Common Stock|S|N|N|100|N|N
+NQAQE|Nasdaq Filler 420 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAQF|Nasdaq Filler 421 Inc. - Common Stock|G|N|N|100|N|N
+NQAQG|Nasdaq Filler 422 Inc. - Common Stock|S|N|N|100|N|N
+NQAQH|Nasdaq Filler 423 Inc. - Common Stock|Q|N|N|100|N|N
+NQAQI|Nasdaq Filler 424 Inc. - Common Stock|G|N|N|100|N|N
+NQAQJ|Nasdaq Filler 425 Inc. - Common Stock|S|N|N|100|N|N
+NQAQK|Nasdaq Filler 426 Inc. - Common Stock|Q|N|N|100|N|N
+NQAQL|Nasdaq Filler 427 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAQM|Nasdaq Filler 428 Inc. - Common Stock|S|N|N|100|N|N
+NQAQN|Nasdaq Filler 429 Inc. - Common Stock|Q|N|N|100|N|N
+NQAQO|Nasdaq Filler 430 Inc. - Common Stock|G|N|N|100|N|N
+NQAQP|Nasdaq Filler 431 Inc. - Common Stock|S|N|N|100|N|N
+NQAQQ|Nasdaq Filler 432 Inc. - Common Stock|Q|N|N|100|N|N
+NQAQR|Nasdaq Filler 433 Inc. - Common Stock|G|N|N|100|N|N
+NQAQS|Nasdaq Filler 434 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAQT|Nasdaq Filler 435 Inc. - Common Stock|Q|N|N|100|N|N
+NQAQU|Nasdaq Filler 436 Inc. - Common Stock|G|N|N|100|N|N
+NQAQV|Nasdaq Filler 437 Inc. - Common Stock|S|N|N|100|N|N
+NQAQW|Nasdaq Filler 438 Inc. - Common Stock|Q|N|N|100|N|N
+NQAQX|Nasdaq Filler 439 Inc. - Common Stock|G|N|N|100|N|N
+NQAQY|Nasdaq Filler 440 Inc. - Common Stock|S|N|N|100|N|N
+NQAQZ|Nasdaq Filler 441 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQARA|Nasdaq Filler 442 Inc. - Common Stock|G|N|N|100|N|N
+NQARB|Nasdaq Filler 443 Inc. - Common Stock|S|N|N|100|N|N
+NQARC|Nasdaq Filler 444 Inc. - Common Stock|Q|N|N|100|N|N
+NQARD|Nasdaq Filler 445 Inc. - Common Stock|G|N|N|100|N|N
+NQARE|Nasdaq Filler 446 Inc. - Common Stock|S|N|N|100|N|N
+NQARF|Nasdaq Filler 447 Inc. - Common Stock|Q|N|N|100|N|N
+NQARG|Nasdaq Filler 448 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQARH|Nasdaq Filler 449 Inc. - Common Stock|S|N|N|100|N|N
+NQARI|Nasdaq Filler 450 Inc. - Common Stock|Q|N|N|100|N|N
+NQARJ|Nasdaq Filler 451 Inc. - Common Stock|G|N|N|100|N|N
+NQARK|Nasdaq Filler 452 Inc. - Common Stock|S|N|N|100|N|N
+NQARL|Nasdaq Filler 453 Inc. - Common Stock|Q|N|N|100|N|N
+NQARM|Nasdaq Filler 454 Inc. - Common Stock|G|N|N|100|N|N
+NQARN|Nasdaq Filler 455 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQARO|Nasdaq Filler 456 Inc. - Common Stock|Q|N|N|100|N|N
+NQARP|Nasdaq Filler 457 Inc. - Common Stock|G|N|N|100|N|N
+NQARQ|Nasdaq Filler 458 Inc. - Common Stock|S|N|N|100|N|N
+NQARR|Nasdaq Filler 459 Inc. - Common Stock|Q|N|N|100|N|N
+NQARS|Nasdaq Filler 460 Inc. - Common Stock|G|N|N|100|N|N
+NQART|Nasdaq Filler 461 Inc. - Common Stock|S|N|N|100|N|N
+NQARU|Nasdaq Filler 462 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQARV|Nasdaq Filler 463 Inc. - Common Stock|G|N|N|100|N|N
+NQARW|Nasdaq Filler 464 Inc. - Common Stock|S|N|N|100|N|N
+NQARX|Nasdaq Filler 465 Inc. - Common Stock|Q|N|N|100|N|N
+NQARY|Nasdaq Filler 466 Inc. - Common Stock|G|N|N|100|N|N
+NQARZ|Nasdaq Filler 467 Inc. - Common Stock|S|N|N|100|N|N
+NQASA|Nasdaq Filler 468 Inc. - Common Stock|Q|N|N|100|N|N
+NQASB|Nasdaq Filler 469 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQASC|Nasdaq Filler 470 Inc. - Common Stock|S|N|N|100|N|N
+NQASD|Nasdaq Filler 471 Inc. - Common Stock|Q|N|N|100|N|N
+NQASE|Nasdaq Filler 472 Inc. - Common Stock|G|N|N|100|N|N
+NQASF|Nasdaq Filler 473 Inc. - Common Stock|S|N|N|100|N|N
+NQASG|Nasdaq Filler 474 Inc. - Common Stock|Q|N|N|100|N|N
+NQASH|Nasdaq Filler 475 Inc. - Common Stock|G|N|N|100|N|N
+NQASI|Nasdaq Filler 476 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQASJ|Nasdaq Filler 477 Inc. - Common Stock|Q|N|N|100|N|N
+NQASK|Nasdaq Filler 478 Inc. - Common Stock|G|N|N|100|N|N
+NQASL|Nasdaq Filler 479 Inc. - Common Stock|S|N|N|100|N|N
+NQASM|Nasdaq Filler 480 Inc. - Common Stock|Q|N|N|100|N|N
+NQASN|Nasdaq Filler 481 Inc. - Common Stock|G|N|N|100|N|N
+NQASO|Nasdaq Filler 482 Inc. - Common Stock|S|N|N|100|N|N
+NQASP|Nasdaq Filler 483 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQASQ|Nasdaq Filler 484 Inc. - Common Stock|G|N|N|100|N|N
+NQASR|Nasdaq Filler 485 Inc. - Common Stock|S|N|N|100|N|N
+NQASS|Nasdaq Filler 486 Inc. - Common Stock|Q|N|N|100|N|N
+NQAST|Nasdaq Filler 487 Inc. - Common Stock|G|N|N|100|N|N
+NQASU|Nasdaq Filler 488 Inc. - Common Stock|S|N|N|100|N|N
+NQASV|Nasdaq Filler 489 Inc. - Common Stock|Q|N|N|100|N|N
+NQASW|Nasdaq Filler 490 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQASX|Nasdaq Filler 491 Inc. - Common Stock|S|N|N|100|N|N
+NQASY|Nasdaq Filler 492 Inc. - Common Stock|Q|N|N|100|N|N
+NQASZ|Nasdaq Filler 493 Inc. - Common Stock|G|N|N|100|N|N
+NQATA|Nasdaq Filler 494 Inc. - Common Stock|S|N|N|100|N|N
+NQATB|Nasdaq Filler 495 Inc. - Common Stock|Q|N|N|100|N|N
+NQATC|Nasdaq Filler 496 Inc. - Common Stock|G|N|N|100|N|N
+NQATD|Nasdaq Filler 497 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQATE|Nasdaq Filler 498 Inc. - Common Stock|Q|N|N|100|N|N
+NQATF|Nasdaq Filler 499 Inc. - Common Stock|G|N|N|100|N|N
+NQATG|Nasdaq Filler 500 Inc. - Common Stock|S|N|N|100|N|N
+NQATH|Nasdaq Filler 501 Inc. - Common Stock|Q|N|N|100|N|N
+NQATI|Nasdaq Filler 502 Inc. - Common Stock|G|N|N|100|N|N
+NQATJ|Nasdaq Filler 503 Inc. - Common Stock|S|N|N|100|N|N
+NQATK|Nasdaq Filler 504 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQATL|Nasdaq Filler 505 Inc. - Common Stock|G|N|N|100|N|N
+NQATM|Nasdaq Filler 506 Inc. - Common Stock|S|N|N|100|N|N
+NQATN|Nasdaq Filler 507 Inc. - Common Stock|Q|N|N|100|N|N
+NQATO|Nasdaq Filler 508 Inc. - Common Stock|G|N|N|100|N|N
+NQATP|Nasdaq Filler 509 Inc. - Common Stock|S|N|N|100|N|N
+NQATQ|Nasdaq Filler 510 Inc. - Common Stock|Q|N|N|100|N|N
+NQATR|Nasdaq Filler 511 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQATS|Nasdaq Filler 512 Inc. - Common Stock|S|N|N|100|N|N
+NQATT|Nasdaq Filler 513 Inc. - Common Stock|Q|N|N|100|N|N
+NQATU|Nasdaq Filler 514 Inc. - Common Stock|G|N|N|100|N|N
+NQATV|Nasdaq Filler 515 Inc. - Common Stock|S|N|N|100|N|N
+NQATW|Nasdaq Filler 516 Inc. - Common Stock|Q|N|N|100|N|N
+NQATX|Nasdaq Filler 517 Inc. - Common Stock|G|N|N|100|N|N
+NQATY|Nasdaq Filler 518 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQATZ|Nasdaq Filler 519 Inc. - Common Stock|Q|N|N|100|N|N
+NQAUA|Nasdaq Filler 520 Inc. - Common Stock|G|N|N|100|N|N
+NQAUB|Nasdaq Filler 521 Inc. - Common Stock|S|N|N|100|N|N
+NQAUC|Nasdaq Filler 522 Inc. - Common Stock|Q|N|N|100|N|N
+NQAUD|Nasdaq Filler 523 Inc. - Common Stock|G|N|N|100|N|N
+NQAUE|Nasdaq Filler 524 Inc. - Common Stock|S|N|N|100|N|N
+NQAUF|Nasdaq Filler 525 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAUG|Nasdaq Filler 526 Inc. - Common Stock|G|N|N|100|N|N
+NQAUH|Nasdaq Filler 527 Inc. - Common Stock|S|N|N|100|N|N
+NQAUI|Nasdaq Filler 528 Inc. - Common Stock|Q|N|N|100|N|N
+NQAUJ|Nasdaq Filler 529 Inc. - Common Stock|G|N|N|100|N|N
+NQAUK|Nasdaq Filler 530 Inc. - Common Stock|S|N|N|100|N|N
+NQAUL|Nasdaq Filler 531 Inc. - Common Stock|Q|N|N|100|N|N
+NQAUM|Nasdaq Filler 532 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAUN|Nasdaq Filler 533 Inc. - Common Stock|S|N|N|100|N|N
+NQAUO|Nasdaq Filler 534 Inc. - Common Stock|Q|N|N|100|N|N
+NQAUP|Nasdaq Filler 535 Inc. - Common Stock|G|N|N|100|N|N
+NQAUQ|Nasdaq Filler 536 Inc. - Common Stock|S|N|N|100|N|N
+NQAUR|Nasdaq Filler 537 Inc. - Common Stock|Q|N|N|100|N|N
+NQAUS|Nasdaq Filler 538 Inc. - Common Stock|G|N|N|100|N|N
+NQAUT|Nasdaq Filler 539 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAUU|Nasdaq Filler 540 Inc. - Common Stock|Q|N|N|100|N|N
+NQAUV|Nasdaq Filler 541 Inc. - Common Stock|G|N|N|100|N|N
+NQAUW|Nasdaq Filler 542 Inc. - Common Stock|S|N|N|100|N|N
+NQAUX|Nasdaq Filler 543 Inc. - Common Stock|Q|N|N|100|N|N
+NQAUY|Nasdaq Filler 544 Inc. - Common Stock|G|N|N|100|N|N
+NQAUZ|Nasdaq Filler 545 Inc. - Common Stock|S|N|N|100|N|N
+NQAVA|Nasdaq Filler 546 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAVB|Nasdaq Filler 547 Inc. - Common Stock|G|N|N|100|N|N
+NQAVC|Nasdaq Filler 548 Inc. - Common Stock|S|N|N|100|N|N
+NQAVD|Nasdaq Filler 549 Inc. - Common Stock|Q|N|N|100|N|N
+NQAVE|Nasdaq Filler 550 Inc. - Common Stock|G|N|N|100|N|N
+NQAVF|Nasdaq Filler 551 Inc. - Common Stock|S|N|N|100|N|N
+NQAVG|Nasdaq Filler 552 Inc. - Common Stock|Q|N|N|100|N|N
+NQAVH|Nasdaq Filler 553 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAVI|Nasdaq Filler 554 Inc. - Common Stock|S|N|N|100|N|N
+NQAVJ|Nasdaq Filler 555 Inc. - Common Stock|Q|N|N|100|N|N
+NQAVK|Nasdaq Filler 556 Inc. - Common Stock|G|N|N|100|N|N
+NQAVL|Nasdaq Filler 557 Inc. - Common Stock|S|N|N|100|N|N
+NQAVM|Nasdaq Filler 558 Inc. - Common Stock|Q|N|N|100|N|N
+NQAVN|Nasdaq Filler 559 Inc. - Common Stock|G|N|N|100|N|N
+NQAVO|Nasdaq Filler 560 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAVP|Nasdaq Filler 561 Inc. - Common Stock|Q|N|N|100|N|N
+NQAVQ|Nasdaq Filler 562 Inc. - Common Stock|G|N|N|100|N|N
+NQAVR|Nasdaq Filler 563 Inc. - Common Stock|S|N|N|100|N|N
+NQAVS|Nasdaq Filler 564 Inc. - Common Stock|Q|N|N|100|N|N
+NQAVT|Nasdaq Filler 565 Inc. - Common Stock|G|N|N|100|N|N
+NQAVU|Nasdaq Filler 566 Inc. - Common Stock|S|N|N|100|N|N
+NQAVV|Nasdaq Filler 567 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAVW|Nasdaq Filler 568 Inc. - Common Stock|G|N|N|100|N|N
+NQAVX|Nasdaq Filler 569 Inc. - Common Stock|S|N|N|100|N|N
+NQAVY|Nasdaq Filler 570 Inc. - Common Stock|Q|N|N|100|N|N
+NQAVZ|Nasdaq Filler 571 Inc. - Common Stock|G|N|N|100|N|N
+NQAWA|Nasdaq Filler 572 Inc. - Common Stock|S|N|N|100|N|N
+NQAWB|Nasdaq Filler 573 Inc. - Common Stock|Q|N|N|100|N|N
+NQAWC|Nasdaq Filler 574 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAWD|Nasdaq Filler 575 Inc. - Common Stock|S|N|N|100|N|N
+NQAWE|Nasdaq Filler 576 Inc. - Common Stock|Q|N|N|100|N|N
+NQAWF|Nasdaq Filler 577 Inc. - Common Stock|G|N|N|100|N|N
+NQAWG|Nasdaq Filler 578 Inc. - Common Stock|S|N|N|100|N|N
+NQAWH|Nasdaq Filler 579 Inc. - Common Stock|Q|N|N|100|N|N
+NQAWI|Nasdaq Filler 580 Inc. - Common Stock|G|N|N|100|N|N
+NQAWJ|Nasdaq Filler 581 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAWK|Nasdaq Filler 582 Inc. - Common Stock|Q|N|N|100|N|N
+NQAWL|Nasdaq Filler 583 Inc. - Common Stock|G|N|N|100|N|N
+NQAWM|Nasdaq Filler 584 Inc. - Common Stock|S|N|N|100|N|N
+NQAWN|Nasdaq Filler 585 Inc. - Common Stock|Q|N|N|100|N|N
+NQAWO|Nasdaq Filler 586 Inc. - Common Stock|G|N|N|100|N|N
+NQAWP|Nasdaq Filler 587 Inc. - Common Stock|S|N|N|100|N|N
+NQAWQ|Nasdaq Filler 588 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAWR|Nasdaq Filler 589 Inc. - Common Stock|G|N|N|100|N|N
+NQAWS|Nasdaq Filler 590 Inc. - Common Stock|S|N|N|100|N|N
+NQAWT|Nasdaq Filler 591 Inc. - Common Stock|Q|N|N|100|N|N
+NQAWU|Nasdaq Filler 592 Inc. - Common Stock|G|N|N|100|N|N
+NQAWV|Nasdaq Filler 593 Inc. - Common Stock|S|N|N|100|N|N
+NQAWW|Nasdaq Filler 594 Inc. - Common Stock|Q|N|N|100|N|N
+NQAWX|Nasdaq Filler 595 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAWY|Nasdaq Filler 596 Inc. - Common Stock|S|N|N|100|N|N
+NQAWZ|Nasdaq Filler 597 Inc. - Common Stock|Q|N|N|100|N|N
+NQAXA|Nasdaq Filler 598 Inc. - Common Stock|G|N|N|100|N|N
+NQAXB|Nasdaq Filler 599 Inc. - Common Stock|S|N|N|100|N|N
+NQAXC|Nasdaq Filler 600 Inc. - Common Stock|Q|N|N|100|N|N
+NQAXD|Nasdaq Filler 601 Inc. - Common Stock|G|N|N|100|N|N
+NQAXE|Nasdaq Filler 602 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAXF|Nasdaq Filler 603 Inc. - Common Stock|Q|N|N|100|N|N
+NQAXG|Nasdaq Filler 604 Inc. - Common Stock|G|N|N|100|N|N
+NQAXH|Nasdaq Filler 605 Inc. - Common Stock|S|N|N|100|N|N
+NQAXI|Nasdaq Filler 606 Inc. - Common Stock|Q|N|N|100|N|N
+NQAXJ|Nasdaq Filler 607 Inc. - Common Stock|G|N|N|100|N|N
+NQAXK|Nasdaq Filler 608 Inc. - Common Stock|S|N|N|100|N|N
+NQAXL|Nasdaq Filler 609 Inc. - Class A Common Stock|Q|N|N|100|Y|N
+NQAXM|Nasdaq Filler 610 Inc. - Common Stock|G|N|N|100|N|N
+NQAXN|Nasdaq Filler 611 Inc. - Common Stock|S|N|N|100|N|N
+NQAXO|Nasdaq Filler 612 Inc. - Common Stock|Q|N|N|100|N|N
+NQAXP|Nasdaq Filler 613 Inc. - Common Stock|G|N|N|100|N|N
+NQAXQ|Nasdaq Filler 614 Inc. - Common Stock|S|N|N|100|N|N
+NQAXR|Nasdaq Filler 615 Inc. - Common Stock|Q|N|N|100|N|N
+NQAXS|Nasdaq Filler 616 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAXT|Nasdaq Filler 617 Inc. - Common Stock|S|N|N|100|N|N
+NQAXU|Nasdaq Filler 618 Inc. - Common Stock|Q|N|N|100|N|N
+NQAXV|Nasdaq Filler 619 Inc. - Common Stock|G|N|N|100|Y|N
+NQAXW|Nasdaq Filler 620 Inc. - Common Stock|S|N|N|100|N|N
+NQAXX|Nasdaq Filler 621 Inc. - Common Stock|Q|N|N|100|N|N
+NQAXY|Nasdaq Filler 622 Inc. - Common Stock|G|N|N|100|N|N
+NQAXZ|Nasdaq Filler 623 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAYA|Nasdaq Filler 624 Inc. - Common Stock|Q|N|N|100|N|N
+NQAYB|Nasdaq Filler 625 Inc. - Common Stock|G|N|N|100|N|N
+NQAYC|Nasdaq Filler 626 Inc. - Common Stock|S|N|N|100|N|N
+NQAYD|Nasdaq Filler 627 Inc. - Common Stock|Q|N|N|100|N|N
+NQAYE|Nasdaq Filler 628 Inc. - Common Stock|G|N|N|100|N|N
+NQAYF|Nasdaq Filler 629 Inc. - Common Stock|S|N|N|100|Y|N
+NQAYG|Nasdaq Filler 630 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAYH|Nasdaq Filler 631 Inc. - Common Stock|G|N|N|100|N|N
+NQAYI|Nasdaq Filler 632 Inc. - Common Stock|S|N|N|100|N|N
+NQAYJ|Nasdaq Filler 633 Inc. - Common Stock|Q|N|N|100|N|N
+NQAYK|Nasdaq Filler 634 Inc. - Common Stock|G|N|N|100|N|N
+NQAYL|Nasdaq Filler 635 Inc. - Common Stock|S|N|N|100|N|N
+NQAYM|Nasdaq Filler 636 Inc. - Common Stock|Q|N|N|100|N|N
+NQAYN|Nasdaq Filler 637 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAYO|Nasdaq Filler 638 Inc. - Common Stock|S|N|N|100|N|N
+NQAYP|Nasdaq Filler 639 Inc. - Common Stock|Q|N|N|100|Y|N
+NQAYQ|Nasdaq Filler 640 Inc. - Common Stock|G|N|N|100|N|N
+NQAYR|Nasdaq Filler 641 Inc. - Common Stock|S|N|N|100|N|N
+NQAYS|Nasdaq Filler 642 Inc. - Common Stock|Q|N|N|100|N|N
+NQAYT|Nasdaq Filler 643 Inc. - Common Stock|G|N|N|100|N|N
+NQAYU|Nasdaq Filler 644 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAYV|Nasdaq Filler 645 Inc. - Common Stock|Q|N|N|100|N|N
+NQAYW|Nasdaq Filler 646 Inc. - Common Stock|G|N|N|100|N|N
+NQAYX|Nasdaq Filler 647 Inc. - Common Stock|S|N|N|100|N|N
+NQAYY|Nasdaq Filler 648 Inc. - Common Stock|Q|N|N|100|N|N
+NQAYZ|Nasdaq Filler 649 Inc. - Common Stock|G|N|N|100|Y|N
+NQAZA|Nasdaq Filler 650 Inc. - Common Stock|S|Y|N|100|N|N
+NQAZB|Nasdaq Filler 651 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAZC|Nasdaq Filler 652 Inc. - Common Stock|G|N|N|100|N|N
+NQAZD|Nasdaq Filler 653 Inc. - Common Stock|S|N|N|100|N|N
+NQAZE|Nasdaq Filler 654 Inc. - Common Stock|Q|N|N|100|N|N
+NQAZF|Nasdaq Filler 655 Inc. - Common Stock|G|N|N|100|N|N
+NQAZG|Nasdaq Filler 656 Inc. - Common Stock|S|N|N|100|N|N
+NQAZH|Nasdaq Filler 657 Inc. - Common Stock|Q|N|N|100|N|N
+NQAZI|Nasdaq Filler 658 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQAZJ|Nasdaq Filler 659 Inc. - Common Stock|S|N|N|100|Y|N
+NQAZK|Nasdaq Filler 660 Inc. - Common Stock|Q|N|N|100|N|N
+NQAZL|Nasdaq Filler 661 Inc. - Common Stock|G|N|N|100|N|N
+NQAZM|Nasdaq Filler 662 Inc. - Common Stock|S|N|N|100|N|N
+NQAZN|Nasdaq Filler 663 Inc. - Common Stock|Q|N|N|100|N|N
+NQAZO|Nasdaq Filler 664 Inc. - Common Stock|G|N|N|100|N|N
+NQAZP|Nasdaq Filler 665 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQAZQ|Nasdaq Filler 666 Inc. - Common Stock|Q|N|N|100|N|N
+NQAZR|Nasdaq Filler 667 Inc. - Common Stock|G|N|N|100|N|N
+NQAZS|Nasdaq Filler 668 Inc. - Common Stock|S|N|N|100|N|N
+NQAZT|Nasdaq Filler 669 Inc. - Common Stock|Q|N|N|100|Y|N
+NQAZU|Nasdaq Filler 670 Inc. - Common Stock|G|N|N|100|N|N
+NQAZV|Nasdaq Filler 671 Inc. - Common Stock|S|N|N|100|N|N
+NQAZW|Nasdaq Filler 672 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQAZX|Nasdaq Filler 673 Inc. - Common Stock|G|N|N|100|N|N
+NQAZY|Nasdaq Filler 674 Inc. - Common Stock|S|N|N|100|N|N
+NQAZZ|Nasdaq Filler 675 Inc. - Common Stock|Q|N|N|100|N|N
+NQBAA|Nasdaq Filler 676 Inc. - Common Stock|G|N|N|100|N|N
+NQBAB|Nasdaq Filler 677 Inc. - Common Stock|S|N|N|100|N|N
+NQBAC|Nasdaq Filler 678 Inc. - Common Stock|Q|N|N|100|N|N
+NQBAD|Nasdaq Filler 679 Inc. - Class A Common Stock|G|N|N|100|Y|N
+NQBAE|Nasdaq Filler 680 Inc. - Common Stock|S|N|N|100|N|N
+NQBAF|Nasdaq Filler 681 Inc. - Common Stock|Q|N|N|100|N|N
+NQBAG|Nasdaq Filler 682 Inc. - Common Stock|G|N|N|100|N|N
+NQBAH|Nasdaq Filler 683 Inc. - Common Stock|S|N|N|100|N|N
+NQBAI|Nasdaq Filler 684 Inc. - Common Stock|Q|N|N|100|N|N
+NQBAJ|Nasdaq Filler 685 Inc. - Common Stock|G|N|N|100|N|N
+NQBAK|Nasdaq Filler 686 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBAL|Nasdaq Filler 687 Inc. - Common Stock|Q|N|N|100|N|N
+NQBAM|Nasdaq Filler 688 Inc. - Common Stock|G|N|N|100|N|N
+NQBAN|Nasdaq Filler 689 Inc. - Common Stock|S|N|N|100|Y|N
+NQBAO|Nasdaq Filler 690 Inc. - Common Stock|Q|N|N|100|N|N
+NQBAP|Nasdaq Filler 691 Inc. - Common Stock|G|N|N|100|N|N
+NQBAQ|Nasdaq Filler 692 Inc. - Common Stock|S|N|N|100|N|N
+NQBAR|Nasdaq Filler 693 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBAS|Nasdaq Filler 694 Inc. - Common Stock|G|N|N|100|N|N
+NQBAT|Nasdaq Filler 695 Inc. - Common Stock|S|N|N|100|N|N
+NQBAU|Nasdaq Filler 696 Inc. - Common Stock|Q|N|N|100|N|N
+NQBAV|Nasdaq Filler 697 Inc. - Common Stock|G|N|N|100|N|N
+NQBAW|Nasdaq Filler 698 Inc. - Common Stock|S|N|N|100|N|N
+NQBAX|Nasdaq Filler 699 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBAY|Nasdaq Filler 700 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBAZ|Nasdaq Filler 701 Inc. - Common Stock|S|N|N|100|N|N
+NQBBA|Nasdaq Filler 702 Inc. - Common Stock|Q|N|N|100|N|N
+NQBBB|Nasdaq Filler 703 Inc. - Common Stock|G|N|N|100|N|N
+NQBBC|Nasdaq Filler 704 Inc. - Common Stock|S|N|N|100|N|N
+NQBBD|Nasdaq Filler 705 Inc. - Common Stock|Q|N|N|100|N|N
+NQBBE|Nasdaq Filler 706 Inc. - Common Stock|G|N|N|100|N|N
+NQBBF|Nasdaq Filler 707 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBBG|Nasdaq Filler 708 Inc. - Common Stock|Q|N|N|100|N|N
+NQBBH|Nasdaq Filler 709 Inc. - Common Stock|G|N|N|100|Y|N
+NQBBI|Nasdaq Filler 710 Inc. - Common Stock|S|N|N|100|N|N
+NQBBJ|Nasdaq Filler 711 Inc. - Common Stock|Q|N|N|100|N|N
+NQBBK|Nasdaq Filler 712 Inc. - Common Stock|G|N|N|100|N|N
+NQBBL|Nasdaq Filler 713 Inc. - Common Stock|S|N|N|100|N|N
+NQBBM|Nasdaq Filler 714 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBBN|Nasdaq Filler 715 Inc. - Common Stock|G|N|N|100|N|N
+NQBBO|Nasdaq Filler 716 Inc. - Common Stock|S|N|N|100|N|N
+NQBBP|Nasdaq Filler 717 Inc. - Common Stock|Q|N|N|100|N|N
+NQBBQ|Nasdaq Filler 718 Inc. - Common Stock|G|N|N|100|N|N
+NQBBR|Nasdaq Filler 719 Inc. - Common Stock|S|N|N|100|Y|N
+NQBBS|Nasdaq Filler 720 Inc. - Common Stock|Q|N|N|100|N|N
+NQBBT|Nasdaq Filler 721 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBBU|Nasdaq Filler 722 Inc. - Common Stock|S|N|N|100|N|N
+NQBBV|Nasdaq Filler 723 Inc. - Common Stock|Q|N|N|100|N|N
+NQBBW|Nasdaq Filler 724 Inc. - Common Stock|G|N|N|100|N|N
+NQBBX|Nasdaq Filler 725 Inc. - Common Stock|S|N|N|100|N|N
+NQBBY|Nasdaq Filler 726 Inc. - Common Stock|Q|N|N|100|N|N
+NQBBZ|Nasdaq Filler 727 Inc. - Common Stock|G|N|N|100|N|N
+NQBCA|Nasdaq Filler 728 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBCB|Nasdaq Filler 729 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBCC|Nasdaq Filler 730 Inc. - Common Stock|G|N|N|100|N|N
+NQBCD|Nasdaq Filler 731 Inc. - Common Stock|S|N|N|100|N|N
+NQBCE|Nasdaq Filler 732 Inc. - Common Stock|Q|N|N|100|N|N
+NQBCF|Nasdaq Filler 733 Inc. - Common Stock|G|N|N|100|N|N
+NQBCG|Nasdaq Filler 734 Inc. - Common Stock|S|N|N|100|N|N
+NQBCH|Nasdaq Filler 735 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBCI|Nasdaq Filler 736 Inc. - Common Stock|G|N|N|100|N|N
+NQBCJ|Nasdaq Filler 737 Inc. - Common Stock|S|N|N|100|N|N
+NQBCK|Nasdaq Filler 738 Inc. - Common Stock|Q|N|N|100|N|N
+NQBCL|Nasdaq Filler 739 Inc. - Common Stock|G|N|N|100|Y|N
+NQBCM|Nasdaq Filler 740 Inc. - Common Stock|S|N|N|100|N|N
+NQBCN|Nasdaq Filler 741 Inc. - Common Stock|Q|N|N|100|N|N
+NQBCO|Nasdaq Filler 742 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBCP|Nasdaq Filler 743 Inc. - Common Stock|S|N|N|100|N|N
+NQBCQ|Nasdaq Filler 744 Inc. - Common Stock|Q|N|N|100|N|N
+NQBCR|Nasdaq Filler 745 Inc. - Common Stock|G|N|N|100|N|N
+NQBCS|Nasdaq Filler 746 Inc. - Common Stock|S|N|N|100|N|N
+NQBCT|Nasdaq Filler 747 Inc. - Common Stock|Q|N|N|100|N|N
+NQBCU|Nasdaq Filler 748 Inc. - Common Stock|G|N|N|100|N|N
+NQBCV|Nasdaq Filler 749 Inc. - Class A Common Stock|S|N|N|100|Y|N
+NQBCW|Nasdaq Filler 750 Inc. - Common Stock|Q|Y|N|100|N|N
+NQBCX|Nasdaq Filler 751 Inc. - Common Stock|G|N|N|100|N|N
+NQBCY|Nasdaq Filler 752 Inc. - Common Stock|S|N|N|100|N|N
+NQBCZ|Nasdaq Filler 753 Inc. - Common Stock|Q|N|N|100|N|N
+NQBDA|Nasdaq Filler 754 Inc. - Common Stock|G|N|N|100|N|N
+NQBDB|Nasdaq Filler 755 Inc. - Common Stock|S|N|N|100|N|N
+NQBDC|Nasdaq Filler 756 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBDD|Nasdaq Filler 757 Inc. - Common Stock|G|N|N|100|N|N
+NQBDE|Nasdaq Filler 758 Inc. - Common Stock|S|N|N|100|N|N
+NQBDF|Nasdaq Filler 759 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBDG|Nasdaq Filler 760 Inc. - Common Stock|G|N|N|100|N|N
+NQBDH|Nasdaq Filler 761 Inc. - Common Stock|S|N|N|100|N|N
+NQBDI|Nasdaq Filler 762 Inc. - Common Stock|Q|N|N|100|N|N
+NQBDJ|Nasdaq Filler 763 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBDK|Nasdaq Filler 764 Inc. - Common Stock|S|N|N|100|N|N
+NQBDL|Nasdaq Filler 765 Inc. - Common Stock|Q|N|N|100|N|N
+NQBDM|Nasdaq Filler 766 Inc. - Common Stock|G|N|N|100|N|N
+NQBDN|Nasdaq Filler 767 Inc. - Common Stock|S|N|N|100|N|N
+NQBDO|Nasdaq Filler 768 Inc. - Common Stock|Q|N|N|100|N|N
+NQBDP|Nasdaq Filler 769 Inc. - Common Stock|G|N|N|100|Y|N
+NQBDQ|Nasdaq Filler 770 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBDR|Nasdaq Filler 771 Inc. - Common Stock|Q|N|N|100|N|N
+NQBDS|Nasdaq Filler 772 Inc. - Common Stock|G|N|N|100|N|N
+NQBDT|Nasdaq Filler 773 Inc. - Common Stock|S|N|N|100|N|N
+NQBDU|Nasdaq Filler 774 Inc. - Common Stock|Q|N|N|100|N|N
+NQBDV|Nasdaq Filler 775 Inc. - Common Stock|G|N|N|100|N|N
+NQBDW|Nasdaq Filler 776 Inc. - Common Stock|S|N|N|100|N|N
+NQBDX|Nasdaq Filler 777 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBDY|Nasdaq Filler 778 Inc. - Common Stock|G|N|N|100|N|N
+NQBDZ|Nasdaq Filler 779 Inc. - Common Stock|S|N|N|100|Y|N
+NQBEA|Nasdaq Filler 780 Inc. - Common Stock|Q|N|N|100|N|N
+NQBEB|Nasdaq Filler 781 Inc. - Common Stock|G|N|N|100|N|N
+NQBEC|Nasdaq Filler 782 Inc. - Common Stock|S|N|N|100|N|N
+NQBED|Nasdaq Filler 783 Inc. - Common Stock|Q|N|N|100|N|N
+NQBEE|Nasdaq Filler 784 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBEF|Nasdaq Filler 785 Inc. - Common Stock|S|N|N|100|N|N
+NQBEG|Nasdaq Filler 786 Inc. - Common Stock|Q|N|N|100|N|N
+NQBEH|Nasdaq Filler 787 Inc. - Common Stock|G|N|N|100|N|N
+NQBEI|Nasdaq Filler 788 Inc. - Common Stock|S|N|N|100|N|N
+NQBEJ|Nasdaq Filler 789 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBEK|Nasdaq Filler 790 Inc. - Common Stock|G|N|N|100|N|N
+NQBEL|Nasdaq Filler 791 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBEM|Nasdaq Filler 792 Inc. - Common Stock|Q|N|N|100|N|N
+NQBEN|Nasdaq Filler 793 Inc. - Common Stock|G|N|N|100|N|N
+NQBEO|Nasdaq Filler 794 Inc. - Common Stock|S|N|N|100|N|N
+NQBEP|Nasdaq Filler 795 Inc. - Common Stock|Q|N|N|100|N|N
+NQBEQ|Nasdaq Filler 796 Inc. - Common Stock|G|N|N|100|N|N
+NQBER|Nasdaq Filler 797 Inc. - Common Stock|S|N|N|100|N|N
+NQBES|Nasdaq Filler 798 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBET|Nasdaq Filler 799 Inc. - Common Stock|G|N|N|100|Y|N
+NQBEU|Nasdaq Filler 800 Inc. - Common Stock|S|N|N|100|N|N
+NQBEV|Nasdaq Filler 801 Inc. - Common Stock|Q|N|N|100|N|N
+NQBEW|Nasdaq Filler 802 Inc. - Common Stock|G|N|N|100|N|N
+NQBEX|Nasdaq Filler 803 Inc. - Common Stock|S|N|N|100|N|N
+NQBEY|Nasdaq Filler 804 Inc. - Common Stock|Q|N|N|100|N|N
+NQBEZ|Nasdaq Filler 805 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBFA|Nasdaq Filler 806 Inc. - Common Stock|S|N|N|100|N|N
+NQBFB|Nasdaq Filler 807 Inc. - Common Stock|Q|N|N|100|N|N
+NQBFC|Nasdaq Filler 808 Inc. - Common Stock|G|N|N|100|N|N
+NQBFD|Nasdaq Filler 809 Inc. - Common Stock|S|N|N|100|Y|N
+NQBFE|Nasdaq Filler 810 Inc. - Common Stock|Q|N|N|100|N|N
+NQBFF|Nasdaq Filler 811 Inc. - Common Stock|G|N|N|100|N|N
+NQBFG|Nasdaq Filler 812 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBFH|Nasdaq Filler 813 Inc. - Common Stock|Q|N|N|100|N|N
+NQBFI|Nasdaq Filler 814 Inc. - Common Stock|G|N|N|100|N|N
+NQBFJ|Nasdaq Filler 815 Inc. - Common Stock|S|N|N|100|N|N
+NQBFK|Nasdaq Filler 816 Inc. - Common Stock|Q|N|N|100|N|N
+NQBFL|Nasdaq Filler 817 Inc. - Common Stock|G|N|N|100|N|N
+NQBFM|Nasdaq Filler 818 Inc. - Common Stock|S|N|N|100|N|N
+NQBFN|Nasdaq Filler 819 Inc. - Class A Common Stock|Q|N|N|100|Y|N
+NQBFO|Nasdaq Filler 820 Inc. - Common Stock|G|N|N|100|N|N
+NQBFP|Nasdaq Filler 821 Inc. - Common Stock|S|N|N|100|N|N
+NQBFQ|Nasdaq Filler 822 Inc. - Common Stock|Q|N|N|100|N|N
+NQBFR|Nasdaq Filler 823 Inc. - Common Stock|G|N|N|100|N|N
+NQBFS|Nasdaq Filler 824 Inc. - Common Stock|S|N|N|100|N|N
+NQBFT|Nasdaq Filler 825 Inc. - Common Stock|Q|N|N|100|N|N
+NQBFU|Nasdaq Filler 826 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBFV|Nasdaq Filler 827 Inc. - Common Stock|S|N|N|100|N|N
+NQBFW|Nasdaq Filler 828 Inc. - Common Stock|Q|N|N|100|N|N
+NQBFX|Nasdaq Filler 829 Inc. - Common Stock|G|N|N|100|Y|N
+NQBFY|Nasdaq Filler 830 Inc. - Common Stock|S|N|N|100|N|N
+NQBFZ|Nasdaq Filler 831 Inc. - Common Stock|Q|N|N|100|N|N
+NQBGA|Nasdaq Filler 832 Inc. - Common Stock|G|N|N|100|N|N
+NQBGB|Nasdaq Filler 833 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBGC|Nasdaq Filler 834 Inc. - Common Stock|Q|N|N|100|N|N
+NQBGD|Nasdaq Filler 835 Inc. - Common Stock|G|N|N|100|N|N
+NQBGE|Nasdaq Filler 836 Inc. - Common Stock|S|N|N|100|N|N
+NQBGF|Nasdaq Filler 837 Inc. - Common Stock|Q|N|N|100|N|N
+NQBGG|Nasdaq Filler 838 Inc. - Common Stock|G|N|N|100|N|N
+NQBGH|Nasdaq Filler 839 Inc. - Common Stock|S|N|N|100|Y|N
+NQBGI|Nasdaq Filler 840 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBGJ|Nasdaq Filler 841 Inc. - Common Stock|G|N|N|100|N|N
+NQBGK|Nasdaq Filler 842 Inc. - Common Stock|S|N|N|100|N|N
+NQBGL|Nasdaq Filler 843 Inc. - Common Stock|Q|N|N|100|N|N
+NQBGM|Nasdaq Filler 844 Inc. - Common Stock|G|N|N|100|N|N
+NQBGN|Nasdaq Filler 845 Inc. - Common Stock|S|N|N|100|N|N
+NQBGO|Nasdaq Filler 846 Inc. - Common Stock|Q|N|N|100|N|N
+NQBGP|Nasdaq Filler 847 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBGQ|Nasdaq Filler 848 Inc. - Common Stock|S|N|N|100|N|N
+NQBGR|Nasdaq Filler 849 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBGS|Nasdaq Filler 850 Inc. - Common Stock|G|Y|N|100|N|N
+NQBGT|Nasdaq Filler 851 Inc. - Common Stock|S|N|N|100|N|N
+NQBGU|Nasdaq Filler 852 Inc. - Common Stock|Q|N|N|100|N|N
+NQBGV|Nasdaq Filler 853 Inc. - Common Stock|G|N|N|100|N|N
+NQBGW|Nasdaq Filler 854 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBGX|Nasdaq Filler 855 Inc. - Common Stock|Q|N|N|100|N|N
+NQBGY|Nasdaq Filler 856 Inc. - Common Stock|G|N|N|100|N|N
+NQBGZ|Nasdaq Filler 857 Inc. - Common Stock|S|N|N|100|N|N
+NQBHA|Nasdaq Filler 858 Inc. - Common Stock|Q|N|N|100|N|N
+NQBHB|Nasdaq Filler 859 Inc. - Common Stock|G|N|N|100|Y|N
+NQBHC|Nasdaq Filler 860 Inc. - Common Stock|S|N|N|100|N|N
+NQBHD|Nasdaq Filler 861 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBHE|Nasdaq Filler 862 Inc. - Common Stock|G|N|N|100|N|N
+NQBHF|Nasdaq Filler 863 Inc. - Common Stock|S|N|N|100|N|N
+NQBHG|Nasdaq Filler 864 Inc. - Common Stock|Q|N|N|100|N|N
+NQBHH|Nasdaq Filler 865 Inc. - Common Stock|G|N|N|100|N|N
+NQBHI|Nasdaq Filler 866 Inc. - Common Stock|S|N|N|100|N|N
+NQBHJ|Nasdaq Filler 867 Inc. - Common Stock|Q|N|N|100|N|N
+NQBHK|Nasdaq Filler 868 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBHL|Nasdaq Filler 869 Inc. - Common Stock|S|N|N|100|Y|N
+NQBHM|Nasdaq Filler 870 Inc. - Common Stock|Q|N|N|100|N|N
+NQBHN|Nasdaq Filler 871 Inc. - Common Stock|G|N|N|100|N|N
+NQBHO|Nasdaq Filler 872 Inc. - Common Stock|S|N|N|100|N|N
+NQBHP|Nasdaq Filler 873 Inc. - Common Stock|Q|N|N|100|N|N
+NQBHQ|Nasdaq Filler 874 Inc. - Common Stock|G|N|N|100|N|N
+NQBHR|Nasdaq Filler 875 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBHS|Nasdaq Filler 876 Inc. - Common Stock|Q|N|N|100|N|N
+NQBHT|Nasdaq Filler 877 Inc. - Common Stock|G|N|N|100|N|N
+NQBHU|Nasdaq Filler 878 Inc. - Common Stock|S|N|N|100|N|N
+NQBHV|Nasdaq Filler 879 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBHW|Nasdaq Filler 880 Inc. - Common Stock|G|N|N|100|N|N
+NQBHX|Nasdaq Filler 881 Inc. - Common Stock|S|N|N|100|N|N
+NQBHY|Nasdaq Filler 882 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBHZ|Nasdaq Filler 883 Inc. - Common Stock|G|N|N|100|N|N
+NQBIA|Nasdaq Filler 884 Inc. - Common Stock|S|N|N|100|N|N
+NQBIB|Nasdaq Filler 885 Inc. - Common Stock|Q|N|N|100|N|N
+NQBIC|Nasdaq Filler 886 Inc. - Common Stock|G|N|N|100|N|N
+NQBID|Nasdaq Filler 887 Inc. - Common Stock|S|N|N|100|N|N
+NQBIE|Nasdaq Filler 888 Inc. - Common Stock|Q|N|N|100|N|N
+NQBIF|Nasdaq Filler 889 Inc. - Class A Common Stock|G|N|N|100|Y|N
+NQBIG|Nasdaq Filler 890 Inc. - Common Stock|S|N|N|100|N|N
+NQBIH|Nasdaq Filler 891 Inc. - Common Stock|Q|N|N|100|N|N
+NQBII|Nasdaq Filler 892 Inc. - Common Stock|G|N|N|100|N|N
+NQBIJ|Nasdaq Filler 893 Inc. - Common Stock|S|N|N|100|N|N
+NQBIK|Nasdaq Filler 894 Inc. - Common Stock|Q|N|N|100|N|N
+NQBIL|Nasdaq Filler 895 Inc. - Common Stock|G|N|N|100|N|N
+NQBIM|Nasdaq Filler 896 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBIN|Nasdaq Filler 897 Inc. - Common Stock|Q|N|N|100|N|N
+NQBIO|Nasdaq Filler 898 Inc. - Common Stock|G|N|N|100|N|N
+NQBIP|Nasdaq Filler 899 Inc. - Common Stock|S|N|N|100|Y|N
+NQBIQ|Nasdaq Filler 900 Inc. - Common Stock|Q|N|N|100|N|N
+NQBIR|Nasdaq Filler 901 Inc. - Common Stock|G|N|N|100|N|N
+NQBIS|Nasdaq Filler 902 Inc. - Common Stock|S|N|N|100|N|N
+NQBIT|Nasdaq Filler 903 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBIU|Nasdaq Filler 904 Inc. - Common Stock|G|N|N|100|N|N
+NQBIV|Nasdaq Filler 905 Inc. - Common Stock|S|N|N|100|N|N
+NQBIW|Nasdaq Filler 906 Inc. - Common Stock|Q|N|N|100|N|N
+NQBIX|Nasdaq Filler 907 Inc. - Common Stock|G|N|N|100|N|N
+NQBIY|Nasdaq Filler 908 Inc. - Common Stock|S|N|N|100|N|N
+NQBIZ|Nasdaq Filler 909 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBJA|Nasdaq Filler 910 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBJB|Nasdaq Filler 911 Inc. - Common Stock|S|N|N|100|N|N
+NQBJC|Nasdaq Filler 912 Inc. - Common Stock|Q|N|N|100|N|N
+NQBJD|Nasdaq Filler 913 Inc. - Common Stock|G|N|N|100|N|N
+NQBJE|Nasdaq Filler 914 Inc. - Common Stock|S|N|N|100|N|N
+NQBJF|Nasdaq Filler 915 Inc. - Common Stock|Q|N|N|100|N|N
+NQBJG|Nasdaq Filler 916 Inc. - Common Stock|G|N|N|100|N|N
+NQBJH|Nasdaq Filler 917 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBJI|Nasdaq Filler 918 Inc. - Common Stock|Q|N|N|100|N|N
+NQBJJ|Nasdaq Filler 919 Inc. - Common Stock|G|N|N|100|Y|N
+NQBJK|Nasdaq Filler 920 Inc. - Common Stock|S|N|N|100|N|N
+NQBJL|Nasdaq Filler 921 Inc. - Common Stock|Q|N|N|100|N|N
+NQBJM|Nasdaq Filler 922 Inc. - Common Stock|G|N|N|100|N|N
+NQBJN|Nasdaq Filler 923 Inc. - Common Stock|S|N|N|100|N|N
+NQBJO|Nasdaq Filler 924 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBJP|Nasdaq Filler 925 Inc. - Common Stock|G|N|N|100|N|N
+NQBJQ|Nasdaq Filler 926 Inc. - Common Stock|S|N|N|100|N|N
+NQBJR|Nasdaq Filler 927 Inc. - Common Stock|Q|N|N|100|N|N
+NQBJS|Nasdaq Filler 928 Inc. - Common Stock|G|N|N|100|N|N
+NQBJT|Nasdaq Filler 929 Inc. - Common Stock|S|N|N|100|Y|N
+NQBJU|Nasdaq Filler 930 Inc. - Common Stock|Q|N|N|100|N|N
+NQBJV|Nasdaq Filler 931 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBJW|Nasdaq Filler 932 Inc. - Common Stock|S|N|N|100|N|N
+NQBJX|Nasdaq Filler 933 Inc. - Common Stock|Q|N|N|100|N|N
+NQBJY|Nasdaq Filler 934 Inc. - Common Stock|G|N|N|100|N|N
+NQBJZ|Nasdaq Filler 935 Inc. - Common Stock|S|N|N|100|N|N
+NQBKA|Nasdaq Filler 936 Inc. - Common Stock|Q|N|N|100|N|N
+NQBKB|Nasdaq Filler 937 Inc. - Common Stock|G|N|N|100|N|N
+NQBKC|Nasdaq Filler 938 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBKD|Nasdaq Filler 939 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBKE|Nasdaq Filler 940 Inc. - Common Stock|G|N|N|100|N|N
+NQBKF|Nasdaq Filler 941 Inc. - Common Stock|S|N|N|100|N|N
+NQBKG|Nasdaq Filler 942 Inc. - Common Stock|Q|N|N|100|N|N
+NQBKH|Nasdaq Filler 943 Inc. - Common Stock|G|N|N|100|N|N
+NQBKI|Nasdaq Filler 944 Inc. - Common Stock|S|N|N|100|N|N
+NQBKJ|Nasdaq Filler 945 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBKK|Nasdaq Filler 946 Inc. - Common Stock|G|N|N|100|N|N
+NQBKL|Nasdaq Filler 947 Inc. - Common Stock|S|N|N|100|N|N
+NQBKM|Nasdaq Filler 948 Inc. - Common Stock|Q|N|N|100|N|N
+NQBKN|Nasdaq Filler 949 Inc. - Common Stock|G|N|N|100|Y|N
+NQBKO|Nasdaq Filler 950 Inc. - Common Stock|S|Y|N|100|N|N
+NQBKP|Nasdaq Filler 951 Inc. - Common Stock|Q|N|N|100|N|N
+NQBKQ|Nasdaq Filler 952 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBKR|Nasdaq Filler 953 Inc. - Common Stock|S|N|N|100|N|N
+NQBKS|Nasdaq Filler 954 Inc. - Common Stock|Q|N|N|100|N|N
+NQBKT|Nasdaq Filler 955 Inc. - Common Stock|G|N|N|100|N|N
+NQBKU|Nasdaq Filler 956 Inc. - Common Stock|S|N|N|100|N|N
+NQBKV|Nasdaq Filler 957 Inc. - Common Stock|Q|N|N|100|N|N
+NQBKW|Nasdaq Filler 958 Inc. - Common Stock|G|N|N|100|N|N
+NQBKX|Nasdaq Filler 959 Inc. - Class A Common Stock|S|N|N|100|Y|N
+NQBKY|Nasdaq Filler 960 Inc. - Common Stock|Q|N|N|100|N|N
+NQBKZ|Nasdaq Filler 961 Inc. - Common Stock|G|N|N|100|N|N
+NQBLA|Nasdaq Filler 962 Inc. - Common Stock|S|N|N|100|N|N
+NQBLB|Nasdaq Filler 963 Inc. - Common Stock|Q|N|N|100|N|N
+NQBLC|Nasdaq Filler 964 Inc. - Common Stock|G|N|N|100|N|N
+NQBLD|Nasdaq Filler 965 Inc. - Common Stock|S|N|N|100|N|N
+NQBLE|Nasdaq Filler 966 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBLF|Nasdaq Filler 967 Inc. - Common Stock|G|N|N|100|N|N
+NQBLG|Nasdaq Filler 968 Inc. - Common Stock|S|N|N|100|N|N
+NQBLH|Nasdaq Filler 969 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBLI|Nasdaq Filler 970 Inc. - Common Stock|G|N|N|100|N|N
+NQBLJ|Nasdaq Filler 971 Inc. - Common Stock|S|N|N|100|N|N
+NQBLK|Nasdaq Filler 972 Inc. - Common Stock|Q|N|N|100|N|N
+NQBLL|Nasdaq Filler 973 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBLM|Nasdaq Filler 974 Inc. - Common Stock|S|N|N|100|N|N
+NQBLN|Nasdaq Filler 975 Inc. - Common Stock|Q|N|N|100|N|N
+NQBLO|Nasdaq Filler 976 Inc. - Common Stock|G|N|N|100|N|N
+NQBLP|Nasdaq Filler 977 Inc. - Common Stock|S|N|N|100|N|N
+NQBLQ|Nasdaq Filler 978 Inc. - Common Stock|Q|N|N|100|N|N
+NQBLR|Nasdaq Filler 979 Inc. - Common Stock|G|N|N|100|Y|N
+NQBLS|Nasdaq Filler 980 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBLT|Nasdaq Filler 981 Inc. - Common Stock|Q|N|N|100|N|N
+NQBLU|Nasdaq Filler 982 Inc. - Common Stock|G|N|N|100|N|N
+NQBLV|Nasdaq Filler 983 Inc. - Common Stock|S|N|N|100|N|N
+NQBLW|Nasdaq Filler 984 Inc. - Common Stock|Q|N|N|100|N|N
+NQBLX|Nasdaq Filler 985 Inc. - Common Stock|G|N|N|100|N|N
+NQBLY|Nasdaq Filler 986 Inc. - Common Stock|S|N|N|100|N|N
+NQBLZ|Nasdaq Filler 987 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBMA|Nasdaq Filler 988 Inc. - Common Stock|G|N|N|100|N|N
+NQBMB|Nasdaq Filler 989 Inc. - Common Stock|S|N|N|100|Y|N
+NQBMC|Nasdaq Filler 990 Inc. - Common Stock|Q|N|N|100|N|N
+NQBMD|Nasdaq Filler 991 Inc. - Common Stock|G|N|N|100|N|N
+NQBME|Nasdaq Filler 992 Inc. - Common Stock|S|N|N|100|N|N
+NQBMF|Nasdaq Filler 993 Inc. - Common Stock|Q|N|N|100|N|N
+NQBMG|Nasdaq Filler 994 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBMH|Nasdaq Filler 995 Inc. - Common Stock|S|N|N|100|N|N
+NQBMI|Nasdaq Filler 996 Inc. - Common Stock|Q|N|N|100|N|N
+NQBMJ|Nasdaq Filler 997 Inc. - Common Stock|G|N|N|100|N|N
+NQBMK|Nasdaq Filler 998 Inc. - Common Stock|S|N|N|100|N|N
+NQBML|Nasdaq Filler 999 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBMM|Nasdaq Filler 1000 Inc. - Common Stock|G|N|N|100|N|N
+NQBMN|Nasdaq Filler 1001 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBMO|Nasdaq Filler 1002 Inc. - Common Stock|Q|N|N|100|N|N
+NQBMP|Nasdaq Filler 1003 Inc. - Common Stock|G|N|N|100|N|N
+NQBMQ|Nasdaq Filler 1004 Inc. - Common Stock|S|N|N|100|N|N
+NQBMR|Nasdaq Filler 1005 Inc. - Common Stock|Q|N|N|100|N|N
+NQBMS|Nasdaq Filler 1006 Inc. - Common Stock|G|N|N|100|N|N
+NQBMT|Nasdaq Filler 1007 Inc. - Common Stock|S|N|N|100|N|N
+NQBMU|Nasdaq Filler 1008 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBMV|Nasdaq Filler 1009 Inc. - Common Stock|G|N|N|100|Y|N
+NQBMW|Nasdaq Filler 1010 Inc. - Common Stock|S|N|N|100|N|N
+NQBMX|Nasdaq Filler 1011 Inc. - Common Stock|Q|N|N|100|N|N
+NQBMY|Nasdaq Filler 1012 Inc. - Common Stock|G|N|N|100|N|N
+NQBMZ|Nasdaq Filler 1013 Inc. - Common Stock|S|N|N|100|N|N
+NQBNA|Nasdaq Filler 1014 Inc. - Common Stock|Q|N|N|100|N|N
+NQBNB|Nasdaq Filler 1015 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBNC|Nasdaq Filler 1016 Inc. - Common Stock|S|N|N|100|N|N
+NQBND|Nasdaq Filler 1017 Inc. - Common Stock|Q|N|N|100|N|N
+NQBNE|Nasdaq Filler 1018 Inc. - Common Stock|G|N|N|100|N|N
+NQBNF|Nasdaq Filler 1019 Inc. - Common Stock|S|N|N|100|Y|N
+NQBNG|Nasdaq Filler 1020 Inc. - Common Stock|Q|N|N|100|N|N
+NQBNH|Nasdaq Filler 1021 Inc. - Common Stock|G|N|N|100|N|N
+NQBNI|Nasdaq Filler 1022 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBNJ|Nasdaq Filler 1023 Inc. - Common Stock|Q|N|N|100|N|N
+NQBNK|Nasdaq Filler 1024 Inc. - Common Stock|G|N|N|100|N|N
+NQBNL|Nasdaq Filler 1025 Inc. - Common Stock|S|N|N|100|N|N
+NQBNM|Nasdaq Filler 1026 Inc. - Common Stock|Q|N|N|100|N|N
+NQBNN|Nasdaq Filler 1027 Inc. - Common Stock|G|N|N|100|N|N
+NQBNO|Nasdaq Filler 1028 Inc. - Common Stock|S|N|N|100|N|N
+NQBNP|Nasdaq Filler 1029 Inc. - Class A Common Stock|Q|N|N|100|Y|N
+NQBNQ|Nasdaq Filler 1030 Inc. - Common Stock|G|N|N|100|N|N
+NQBNR|Nasdaq Filler 1031 Inc. - Common Stock|S|N|N|100|N|N
+NQBNS|Nasdaq Filler 1032 Inc. - Common Stock|Q|N|N|100|N|N
+NQBNT|Nasdaq Filler 1033 Inc. - Common Stock|G|N|N|100|N|N
+NQBNU|Nasdaq Filler 1034 Inc. - Common Stock|S|N|N|100|N|N
+NQBNV|Nasdaq Filler 1035 Inc. - Common Stock|Q|N|N|100|N|N
+NQBNW|Nasdaq Filler 1036 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBNX|Nasdaq Filler 1037 Inc. - Common Stock|S|N|N|100|N|N
+NQBNY|Nasdaq Filler 1038 Inc. - Common Stock|Q|N|N|100|N|N
+NQBNZ|Nasdaq Filler 1039 Inc. - Common Stock|G|N|N|100|Y|N
+NQBOA|Nasdaq Filler 1040 Inc. - Common Stock|S|N|N|100|N|N
+NQBOB|Nasdaq Filler 1041 Inc. - Common Stock|Q|N|N|100|N|N
+NQBOC|Nasdaq Filler 1042 Inc. - Common Stock|G|N|N|100|N|N
+NQBOD|Nasdaq Filler 1043 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBOE|Nasdaq Filler 1044 Inc. - Common Stock|Q|N|N|100|N|N
+NQBOF|Nasdaq Filler 1045 Inc. - Common Stock|G|N|N|100|N|N
+NQBOG|Nasdaq Filler 1046 Inc. - Common Stock|S|N|N|100|N|N
+NQBOH|Nasdaq Filler 1047 Inc. - Common Stock|Q|N|N|100|N|N
+NQBOI|Nasdaq Filler 1048 Inc. - Common Stock|G|N|N|100|N|N
+NQBOJ|Nasdaq Filler 1049 Inc. - Common Stock|S|N|N|100|Y|N
+NQBOK|Nasdaq Filler 1050 Inc. - Class A Common Stock|Q|Y|N|100|N|N
+NQBOL|Nasdaq Filler 1051 Inc. - Common Stock|G|N|N|100|N|N
+NQBOM|Nasdaq Filler 1052 Inc. - Common Stock|S|N|N|100|N|N
+NQBON|Nasdaq Filler 1053 Inc. - Common Stock|Q|N|N|100|N|N
+NQBOO|Nasdaq Filler 1054 Inc. - Common Stock|G|N|N|100|N|N
+NQBOP|Nasdaq Filler 1055 Inc. - Common Stock|S|N|N|100|N|N
+NQBOQ|Nasdaq Filler 1056 Inc. - Common Stock|Q|N|N|100|N|N
+NQBOR|Nasdaq Filler 1057 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBOS|Nasdaq Filler 1058 Inc. - Common Stock|S|N|N|100|N|N
+NQBOT|Nasdaq Filler 1059 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBOU|Nasdaq Filler 1060 Inc. - Common Stock|G|N|N|100|N|N
+NQBOV|Nasdaq Filler 1061 Inc. - Common Stock|S|N|N|100|N|N
+NQBOW|Nasdaq Filler 1062 Inc. - Common Stock|Q|N|N|100|N|N
+NQBOX|Nasdaq Filler 1063 Inc. - Common Stock|G|N|N|100|N|N
+NQBOY|Nasdaq Filler 1064 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBOZ|Nasdaq Filler 1065 Inc. - Common Stock|Q|N|N|100|N|N
+NQBPA|Nasdaq Filler 1066 Inc. - Common Stock|G|N|N|100|N|N
+NQBPB|Nasdaq Filler 1067 Inc. - Common Stock|S|N|N|100|N|N
+NQBPC|Nasdaq Filler 1068 Inc. - Common Stock|Q|N|N|100|N|N
+NQBPD|Nasdaq Filler 1069 Inc. - Common Stock|G|N|N|100|Y|N
+NQBPE|Nasdaq Filler 1070 Inc. - Common Stock|S|N|N|100|N|N
+NQBPF|Nasdaq Filler 1071 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBPG|Nasdaq Filler 1072 Inc. - Common Stock|G|N|N|100|N|N
+NQBPH|Nasdaq Filler 1073 Inc. - Common Stock|S|N|N|100|N|N
+NQBPI|Nasdaq Filler 1074 Inc. - Common Stock|Q|N|N|100|N|N
+NQBPJ|Nasdaq Filler 1075 Inc. - Common Stock|G|N|N|100|N|N
+NQBPK|Nasdaq Filler 1076 Inc. - Common Stock|S|N|N|100|N|N
+NQBPL|Nasdaq Filler 1077 Inc. - Common Stock|Q|N|N|100|N|N
+NQBPM|Nasdaq Filler 1078 Inc. - Class A Common Stock|G|N|N|100|N|N
+NQBPN|Nasdaq Filler 1079 Inc. - Common Stock|S|N|N|100|Y|N
+NQBPO|Nasdaq Filler 1080 Inc. - Common Stock|Q|N|N|100|N|N
+NQBPP|Nasdaq Filler 1081 Inc. - Common Stock|G|N|N|100|N|N
+NQBPQ|Nasdaq Filler 1082 Inc. - Common Stock|S|N|N|100|N|N
+NQBPR|Nasdaq Filler 1083 Inc. - Common Stock|Q|N|N|100|N|N
+NQBPS|Nasdaq Filler 1084 Inc. - Common Stock|G|N|N|100|N|N
+NQBPT|Nasdaq Filler 1085 Inc. - Class A Common Stock|S|N|N|100|N|N
+NQBPU|Nasdaq Filler 1086 Inc. - Common Stock|Q|N|N|100|N|N
+NQBPV|Nasdaq Filler 1087 Inc. - Common Stock|G|N|N|100|N|N
+NQBPW|Nasdaq Filler 1088 Inc. - Common Stock|S|N|N|100|N|N
+NQBPX|Nasdaq Filler 1089 Inc. - Common Stock|Q|N|N|100|Y|N
+NQBPY|Nasdaq Filler 1090 Inc. - Common Stock|G|N|N|100|N|N
+NQBPZ|Nasdaq Filler 1091 Inc. - Common Stock|S|N|N|100|N|N
+NQBQA|Nasdaq Filler 1092 Inc. - Class A Common Stock|Q|N|N|100|N|N
+NQBQB|Nasdaq Filler 1093 Inc. - Common Stock|G|N|N|100|N|N
+NQBQC|Nasdaq Filler 1094 Inc. - Common Stock|S|N|N|100|N|N
+NQBQD|Nasdaq Filler 1095 Inc. - Common Stock|Q|N|N|100|N|N
+NQBQE|Nasdaq Filler 1096 Inc. - Common Stock|G|N|N|100|N|N
+NQBQF|Nasdaq Filler 1097 Inc. - Common Stock|S|N|N|100|N|N
+NQBQG|Nasdaq Filler 1098 Inc. - Common Stock|Q|N|N|100|N|N
+NQBQH|Nasdaq Filler 1099 Inc. - Class A Common Stock|G|N|N|100|Y|N
+File Creation Time: 1208202600:00|||||||

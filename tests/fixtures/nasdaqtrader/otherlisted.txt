@@ -1,0 +1,329 @@
+ACT Symbol|Security Name|Exchange|CIK Symbol|ETF|Round Lot Size|Test Issue|NASDAQ Symbol
+AXP|American Express Common Stock|N|AXP|N|100|N|AXP
+BA|Boeing Common Stock|N|BA|N|100|N|BA
+CAT|Caterpillar Inc. Common Stock|N|CAT|N|100|N|CAT
+CRM|Salesforce Common Stock|N|CRM|N|100|N|CRM
+CVX|Chevron Corporation Common Stock|N|CVX|N|100|N|CVX
+DIS|Walt Disney Company (The) Common Stock|N|DIS|N|100|N|DIS
+GS|Goldman Sachs Common Stock|N|GS|N|100|N|GS
+HD|Home Depot (The) Common Stock|N|HD|N|100|N|HD
+HON|Honeywell Common Stock|N|HON|N|100|N|HON
+IBM|IBM Common Stock|N|IBM|N|100|N|IBM
+JNJ|Johnson & Johnson Common Stock|N|JNJ|N|100|N|JNJ
+JPM|JPMorgan Chase Common Stock|N|JPM|N|100|N|JPM
+KO|Coca-Cola Company (The) Common Stock|N|KO|N|100|N|KO
+MCD|McDonald's Common Stock|N|MCD|N|100|N|MCD
+MMM|3M Common Stock|N|MMM|N|100|N|MMM
+MRK|Merck & Co. Common Stock|N|MRK|N|100|N|MRK
+NKE|Nike, Inc. Common Stock|N|NKE|N|100|N|NKE
+PG|Procter & Gamble Common Stock|N|PG|N|100|N|PG
+SHW|Sherwin-Williams Common Stock|N|SHW|N|100|N|SHW
+TRV|Travelers Companies (The) Common Stock|N|TRV|N|100|N|TRV
+UNH|UnitedHealth Group Common Stock|N|UNH|N|100|N|UNH
+V|Visa Inc. Common Stock|N|V|N|100|N|V
+VZ|Verizon Common Stock|N|VZ|N|100|N|VZ
+WMT|Walmart Common Stock|N|WMT|N|100|N|WMT
+BRK.B|Berkshire Hathaway Inc. Class B|N|BRK.B|N|100|N|BRK=B
+SPY|SPDR S&P 500 ETF Trust|P|SPY|Y|100|N|SPY
+NTEST|NYSE TEST STOCK|N|NTEST|N|100|Y|NTEST
+NYAAA|NYSE Filler 0 Corp Common Stock|N|NYAAA|N|100|N|NYAAA
+NYAAB|NYSE Filler 1 Corp Common Stock|A|NYAAB|N|100|N|NYAAB
+NYAAC|NYSE Filler 2 Corp Common Stock|N|NYAAC|N|100|N|NYAAC
+NYAAD|NYSE Filler 3 Corp Common Stock|A|NYAAD|N|100|N|NYAAD
+NYAAE|NYSE Filler 4 Corp Common Stock|N|NYAAE|N|100|N|NYAAE
+NYAAF|NYSE Filler 5 Corp Common Stock|A|NYAAF|N|100|N|NYAAF
+NYAAG|NYSE Filler 6 Corp Common Stock|N|NYAAG|N|100|N|NYAAG
+NYAAH|NYSE Filler 7 Corp Common Stock|A|NYAAH|N|100|N|NYAAH
+NYAAI|NYSE Filler 8 Corp Common Stock|N|NYAAI|N|100|N|NYAAI
+NYAAJ|NYSE Filler 9 Corp Common Stock|A|NYAAJ|N|100|N|NYAAJ
+NYAAK|NYSE Filler 10 Corp Common Stock|N|NYAAK|N|100|N|NYAAK
+NYAAL|NYSE Filler 11 Corp Common Stock|A|NYAAL|N|100|N|NYAAL
+NYAAM|NYSE Filler 12 Corp Common Stock|N|NYAAM|N|100|N|NYAAM
+NYAAN|NYSE Filler 13 Corp Common Stock|A|NYAAN|N|100|N|NYAAN
+NYAAO|NYSE Filler 14 Corp Common Stock|N|NYAAO|N|100|N|NYAAO
+NYAAP|NYSE Filler 15 Corp Common Stock|A|NYAAP|N|100|N|NYAAP
+NYAAQ|NYSE Filler 16 Corp Common Stock|N|NYAAQ|N|100|N|NYAAQ
+NYAAR|NYSE Filler 17 Corp Common Stock|A|NYAAR|N|100|N|NYAAR
+NYAAS|NYSE Filler 18 Corp Common Stock|N|NYAAS|N|100|N|NYAAS
+NYAAT|NYSE Filler 19 Corp Common Stock|A|NYAAT|N|100|N|NYAAT
+NYAAU|NYSE Filler 20 Corp Common Stock|N|NYAAU|N|100|N|NYAAU
+NYAAV|NYSE Filler 21 Corp Common Stock|A|NYAAV|N|100|N|NYAAV
+NYAAW|NYSE Filler 22 Corp Common Stock|N|NYAAW|N|100|N|NYAAW
+NYAAX|NYSE Filler 23 Corp Common Stock|A|NYAAX|N|100|N|NYAAX
+NYAAY|NYSE Filler 24 Corp Common Stock|N|NYAAY|N|100|N|NYAAY
+NYAAZ|NYSE Filler 25 Corp Common Stock|A|NYAAZ|N|100|N|NYAAZ
+NYABA|NYSE Filler 26 Corp Common Stock|N|NYABA|N|100|N|NYABA
+NYABB|NYSE Filler 27 Corp Common Stock|A|NYABB|N|100|N|NYABB
+NYABC|NYSE Filler 28 Corp Common Stock|N|NYABC|N|100|N|NYABC
+NYABD|NYSE Filler 29 Corp Common Stock|A|NYABD|N|100|N|NYABD
+NYABE|NYSE Filler 30 Corp Common Stock|N|NYABE|N|100|N|NYABE
+NYABF|NYSE Filler 31 Corp Common Stock|A|NYABF|N|100|N|NYABF
+NYABG|NYSE Filler 32 Corp Common Stock|N|NYABG|N|100|N|NYABG
+NYABH|NYSE Filler 33 Corp Common Stock|A|NYABH|N|100|N|NYABH
+NYABI|NYSE Filler 34 Corp Common Stock|N|NYABI|N|100|N|NYABI
+NYABJ|NYSE Filler 35 Corp Common Stock|A|NYABJ|N|100|N|NYABJ
+NYABK|NYSE Filler 36 Corp Common Stock|N|NYABK|N|100|N|NYABK
+NYABL|NYSE Filler 37 Corp Common Stock|A|NYABL|N|100|N|NYABL
+NYABM|NYSE Filler 38 Corp Common Stock|N|NYABM|N|100|N|NYABM
+NYABN|NYSE Filler 39 Corp Common Stock|A|NYABN|N|100|N|NYABN
+NYABO|NYSE Filler 40 Corp Common Stock|N|NYABO|N|100|N|NYABO
+NYABP|NYSE Filler 41 Corp Common Stock|A|NYABP|N|100|N|NYABP
+NYABQ|NYSE Filler 42 Corp Common Stock|N|NYABQ|N|100|N|NYABQ
+NYABR|NYSE Filler 43 Corp Common Stock|A|NYABR|N|100|N|NYABR
+NYABS|NYSE Filler 44 Corp Common Stock|N|NYABS|N|100|N|NYABS
+NYABT|NYSE Filler 45 Corp Common Stock|A|NYABT|N|100|N|NYABT
+NYABU|NYSE Filler 46 Corp Common Stock|N|NYABU|N|100|N|NYABU
+NYABV|NYSE Filler 47 Corp Common Stock|A|NYABV|N|100|N|NYABV
+NYABW|NYSE Filler 48 Corp Common Stock|N|NYABW|N|100|N|NYABW
+NYABX|NYSE Filler 49 Corp Common Stock|A|NYABX|N|100|N|NYABX
+NYABY|NYSE Filler 50 Corp Common Stock|N|NYABY|N|100|N|NYABY
+NYABZ|NYSE Filler 51 Corp Common Stock|A|NYABZ|N|100|N|NYABZ
+NYACA|NYSE Filler 52 Corp Common Stock|N|NYACA|N|100|N|NYACA
+NYACB|NYSE Filler 53 Corp Common Stock|A|NYACB|N|100|N|NYACB
+NYACC|NYSE Filler 54 Corp Common Stock|N|NYACC|N|100|N|NYACC
+NYACD|NYSE Filler 55 Corp Common Stock|A|NYACD|N|100|N|NYACD
+NYACE|NYSE Filler 56 Corp Common Stock|N|NYACE|N|100|N|NYACE
+NYACF|NYSE Filler 57 Corp Common Stock|A|NYACF|N|100|N|NYACF
+NYACG|NYSE Filler 58 Corp Common Stock|N|NYACG|N|100|N|NYACG
+NYACH|NYSE Filler 59 Corp Common Stock|A|NYACH|N|100|N|NYACH
+NYACI|NYSE Filler 60 Corp Common Stock|N|NYACI|N|100|N|NYACI
+NYACJ|NYSE Filler 61 Corp Common Stock|A|NYACJ|N|100|N|NYACJ
+NYACK|NYSE Filler 62 Corp Common Stock|N|NYACK|N|100|N|NYACK
+NYACL|NYSE Filler 63 Corp Common Stock|A|NYACL|N|100|N|NYACL
+NYACM|NYSE Filler 64 Corp Common Stock|N|NYACM|N|100|N|NYACM
+NYACN|NYSE Filler 65 Corp Common Stock|A|NYACN|N|100|N|NYACN
+NYACO|NYSE Filler 66 Corp Common Stock|N|NYACO|N|100|N|NYACO
+NYACP|NYSE Filler 67 Corp Common Stock|A|NYACP|N|100|N|NYACP
+NYACQ|NYSE Filler 68 Corp Common Stock|N|NYACQ|N|100|N|NYACQ
+NYACR|NYSE Filler 69 Corp Common Stock|A|NYACR|N|100|N|NYACR
+NYACS|NYSE Filler 70 Corp Common Stock|N|NYACS|N|100|N|NYACS
+NYACT|NYSE Filler 71 Corp Common Stock|A|NYACT|N|100|N|NYACT
+NYACU|NYSE Filler 72 Corp Common Stock|N|NYACU|N|100|N|NYACU
+NYACV|NYSE Filler 73 Corp Common Stock|A|NYACV|N|100|N|NYACV
+NYACW|NYSE Filler 74 Corp Common Stock|N|NYACW|N|100|N|NYACW
+NYACX|NYSE Filler 75 Corp Common Stock|A|NYACX|N|100|N|NYACX
+NYACY|NYSE Filler 76 Corp Common Stock|N|NYACY|N|100|N|NYACY
+NYACZ|NYSE Filler 77 Corp Common Stock|A|NYACZ|N|100|N|NYACZ
+NYADA|NYSE Filler 78 Corp Common Stock|N|NYADA|N|100|N|NYADA
+NYADB|NYSE Filler 79 Corp Common Stock|A|NYADB|N|100|N|NYADB
+NYADC|NYSE Filler 80 Corp Common Stock|N|NYADC|N|100|N|NYADC
+NYADD|NYSE Filler 81 Corp Common Stock|A|NYADD|N|100|N|NYADD
+NYADE|NYSE Filler 82 Corp Common Stock|N|NYADE|N|100|N|NYADE
+NYADF|NYSE Filler 83 Corp Common Stock|A|NYADF|N|100|N|NYADF
+NYADG|NYSE Filler 84 Corp Common Stock|N|NYADG|N|100|N|NYADG
+NYADH|NYSE Filler 85 Corp Common Stock|A|NYADH|N|100|N|NYADH
+NYADI|NYSE Filler 86 Corp Common Stock|N|NYADI|N|100|N|NYADI
+NYADJ|NYSE Filler 87 Corp Common Stock|A|NYADJ|N|100|N|NYADJ
+NYADK|NYSE Filler 88 Corp Common Stock|N|NYADK|N|100|N|NYADK
+NYADL|NYSE Filler 89 Corp Common Stock|A|NYADL|N|100|N|NYADL
+NYADM|NYSE Filler 90 Corp Common Stock|N|NYADM|N|100|N|NYADM
+NYADN|NYSE Filler 91 Corp Common Stock|A|NYADN|N|100|N|NYADN
+NYADO|NYSE Filler 92 Corp Common Stock|N|NYADO|N|100|N|NYADO
+NYADP|NYSE Filler 93 Corp Common Stock|A|NYADP|N|100|N|NYADP
+NYADQ|NYSE Filler 94 Corp Common Stock|N|NYADQ|N|100|N|NYADQ
+NYADR|NYSE Filler 95 Corp Common Stock|A|NYADR|N|100|N|NYADR
+NYADS|NYSE Filler 96 Corp Common Stock|N|NYADS|N|100|N|NYADS
+NYADT|NYSE Filler 97 Corp Common Stock|A|NYADT|N|100|N|NYADT
+NYADU|NYSE Filler 98 Corp Common Stock|N|NYADU|N|100|N|NYADU
+NYADV|NYSE Filler 99 Corp Common Stock|A|NYADV|N|100|N|NYADV
+NYADW|NYSE Filler 100 Corp Common Stock|N|NYADW|N|100|N|NYADW
+NYADX|NYSE Filler 101 Corp Common Stock|A|NYADX|N|100|N|NYADX
+NYADY|NYSE Filler 102 Corp Common Stock|N|NYADY|N|100|N|NYADY
+NYADZ|NYSE Filler 103 Corp Common Stock|A|NYADZ|N|100|N|NYADZ
+NYAEA|NYSE Filler 104 Corp Common Stock|N|NYAEA|N|100|N|NYAEA
+NYAEB|NYSE Filler 105 Corp Common Stock|A|NYAEB|N|100|N|NYAEB
+NYAEC|NYSE Filler 106 Corp Common Stock|N|NYAEC|N|100|N|NYAEC
+NYAED|NYSE Filler 107 Corp Common Stock|A|NYAED|N|100|N|NYAED
+NYAEE|NYSE Filler 108 Corp Common Stock|N|NYAEE|N|100|N|NYAEE
+NYAEF|NYSE Filler 109 Corp Common Stock|A|NYAEF|N|100|N|NYAEF
+NYAEG|NYSE Filler 110 Corp Common Stock|N|NYAEG|N|100|N|NYAEG
+NYAEH|NYSE Filler 111 Corp Common Stock|A|NYAEH|N|100|N|NYAEH
+NYAEI|NYSE Filler 112 Corp Common Stock|N|NYAEI|N|100|N|NYAEI
+NYAEJ|NYSE Filler 113 Corp Common Stock|A|NYAEJ|N|100|N|NYAEJ
+NYAEK|NYSE Filler 114 Corp Common Stock|N|NYAEK|N|100|N|NYAEK
+NYAEL|NYSE Filler 115 Corp Common Stock|A|NYAEL|N|100|N|NYAEL
+NYAEM|NYSE Filler 116 Corp Common Stock|N|NYAEM|N|100|N|NYAEM
+NYAEN|NYSE Filler 117 Corp Common Stock|A|NYAEN|N|100|N|NYAEN
+NYAEO|NYSE Filler 118 Corp Common Stock|N|NYAEO|N|100|N|NYAEO
+NYAEP|NYSE Filler 119 Corp Common Stock|A|NYAEP|N|100|N|NYAEP
+NYAEQ|NYSE Filler 120 Corp Common Stock|N|NYAEQ|N|100|N|NYAEQ
+NYAER|NYSE Filler 121 Corp Common Stock|A|NYAER|N|100|N|NYAER
+NYAES|NYSE Filler 122 Corp Common Stock|N|NYAES|N|100|N|NYAES
+NYAET|NYSE Filler 123 Corp Common Stock|A|NYAET|N|100|N|NYAET
+NYAEU|NYSE Filler 124 Corp Common Stock|N|NYAEU|N|100|N|NYAEU
+NYAEV|NYSE Filler 125 Corp Common Stock|A|NYAEV|N|100|N|NYAEV
+NYAEW|NYSE Filler 126 Corp Common Stock|N|NYAEW|N|100|N|NYAEW
+NYAEX|NYSE Filler 127 Corp Common Stock|A|NYAEX|N|100|N|NYAEX
+NYAEY|NYSE Filler 128 Corp Common Stock|N|NYAEY|N|100|N|NYAEY
+NYAEZ|NYSE Filler 129 Corp Common Stock|A|NYAEZ|N|100|N|NYAEZ
+NYAFA|NYSE Filler 130 Corp Common Stock|N|NYAFA|N|100|N|NYAFA
+NYAFB|NYSE Filler 131 Corp Common Stock|A|NYAFB|N|100|N|NYAFB
+NYAFC|NYSE Filler 132 Corp Common Stock|N|NYAFC|N|100|N|NYAFC
+NYAFD|NYSE Filler 133 Corp Common Stock|A|NYAFD|N|100|N|NYAFD
+NYAFE|NYSE Filler 134 Corp Common Stock|N|NYAFE|N|100|N|NYAFE
+NYAFF|NYSE Filler 135 Corp Common Stock|A|NYAFF|N|100|N|NYAFF
+NYAFG|NYSE Filler 136 Corp Common Stock|N|NYAFG|N|100|N|NYAFG
+NYAFH|NYSE Filler 137 Corp Common Stock|A|NYAFH|N|100|N|NYAFH
+NYAFI|NYSE Filler 138 Corp Common Stock|N|NYAFI|N|100|N|NYAFI
+NYAFJ|NYSE Filler 139 Corp Common Stock|A|NYAFJ|N|100|N|NYAFJ
+NYAFK|NYSE Filler 140 Corp Common Stock|N|NYAFK|N|100|N|NYAFK
+NYAFL|NYSE Filler 141 Corp Common Stock|A|NYAFL|N|100|N|NYAFL
+NYAFM|NYSE Filler 142 Corp Common Stock|N|NYAFM|N|100|N|NYAFM
+NYAFN|NYSE Filler 143 Corp Common Stock|A|NYAFN|N|100|N|NYAFN
+NYAFO|NYSE Filler 144 Corp Common Stock|N|NYAFO|N|100|N|NYAFO
+NYAFP|NYSE Filler 145 Corp Common Stock|A|NYAFP|N|100|N|NYAFP
+NYAFQ|NYSE Filler 146 Corp Common Stock|N|NYAFQ|N|100|N|NYAFQ
+NYAFR|NYSE Filler 147 Corp Common Stock|A|NYAFR|N|100|N|NYAFR
+NYAFS|NYSE Filler 148 Corp Common Stock|N|NYAFS|N|100|N|NYAFS
+NYAFT|NYSE Filler 149 Corp Common Stock|A|NYAFT|N|100|N|NYAFT
+NYAFU|NYSE Filler 150 Corp Common Stock|N|NYAFU|N|100|N|NYAFU
+NYAFV|NYSE Filler 151 Corp Common Stock|A|NYAFV|N|100|N|NYAFV
+NYAFW|NYSE Filler 152 Corp Common Stock|N|NYAFW|N|100|N|NYAFW
+NYAFX|NYSE Filler 153 Corp Common Stock|A|NYAFX|N|100|N|NYAFX
+NYAFY|NYSE Filler 154 Corp Common Stock|N|NYAFY|N|100|N|NYAFY
+NYAFZ|NYSE Filler 155 Corp Common Stock|A|NYAFZ|N|100|N|NYAFZ
+NYAGA|NYSE Filler 156 Corp Common Stock|N|NYAGA|N|100|N|NYAGA
+NYAGB|NYSE Filler 157 Corp Common Stock|A|NYAGB|N|100|N|NYAGB
+NYAGC|NYSE Filler 158 Corp Common Stock|N|NYAGC|N|100|N|NYAGC
+NYAGD|NYSE Filler 159 Corp Common Stock|A|NYAGD|N|100|N|NYAGD
+NYAGE|NYSE Filler 160 Corp Common Stock|N|NYAGE|N|100|N|NYAGE
+NYAGF|NYSE Filler 161 Corp Common Stock|A|NYAGF|N|100|N|NYAGF
+NYAGG|NYSE Filler 162 Corp Common Stock|N|NYAGG|N|100|N|NYAGG
+NYAGH|NYSE Filler 163 Corp Common Stock|A|NYAGH|N|100|N|NYAGH
+NYAGI|NYSE Filler 164 Corp Common Stock|N|NYAGI|N|100|N|NYAGI
+NYAGJ|NYSE Filler 165 Corp Common Stock|A|NYAGJ|N|100|N|NYAGJ
+NYAGK|NYSE Filler 166 Corp Common Stock|N|NYAGK|N|100|N|NYAGK
+NYAGL|NYSE Filler 167 Corp Common Stock|A|NYAGL|N|100|N|NYAGL
+NYAGM|NYSE Filler 168 Corp Common Stock|N|NYAGM|N|100|N|NYAGM
+NYAGN|NYSE Filler 169 Corp Common Stock|A|NYAGN|N|100|N|NYAGN
+NYAGO|NYSE Filler 170 Corp Common Stock|N|NYAGO|N|100|N|NYAGO
+NYAGP|NYSE Filler 171 Corp Common Stock|A|NYAGP|N|100|N|NYAGP
+NYAGQ|NYSE Filler 172 Corp Common Stock|N|NYAGQ|N|100|N|NYAGQ
+NYAGR|NYSE Filler 173 Corp Common Stock|A|NYAGR|N|100|N|NYAGR
+NYAGS|NYSE Filler 174 Corp Common Stock|N|NYAGS|N|100|N|NYAGS
+NYAGT|NYSE Filler 175 Corp Common Stock|A|NYAGT|N|100|N|NYAGT
+NYAGU|NYSE Filler 176 Corp Common Stock|N|NYAGU|N|100|N|NYAGU
+NYAGV|NYSE Filler 177 Corp Common Stock|A|NYAGV|N|100|N|NYAGV
+NYAGW|NYSE Filler 178 Corp Common Stock|N|NYAGW|N|100|N|NYAGW
+NYAGX|NYSE Filler 179 Corp Common Stock|A|NYAGX|N|100|N|NYAGX
+NYAGY|NYSE Filler 180 Corp Common Stock|N|NYAGY|N|100|N|NYAGY
+NYAGZ|NYSE Filler 181 Corp Common Stock|A|NYAGZ|N|100|N|NYAGZ
+NYAHA|NYSE Filler 182 Corp Common Stock|N|NYAHA|N|100|N|NYAHA
+NYAHB|NYSE Filler 183 Corp Common Stock|A|NYAHB|N|100|N|NYAHB
+NYAHC|NYSE Filler 184 Corp Common Stock|N|NYAHC|N|100|N|NYAHC
+NYAHD|NYSE Filler 185 Corp Common Stock|A|NYAHD|N|100|N|NYAHD
+NYAHE|NYSE Filler 186 Corp Common Stock|N|NYAHE|N|100|N|NYAHE
+NYAHF|NYSE Filler 187 Corp Common Stock|A|NYAHF|N|100|N|NYAHF
+NYAHG|NYSE Filler 188 Corp Common Stock|N|NYAHG|N|100|N|NYAHG
+NYAHH|NYSE Filler 189 Corp Common Stock|A|NYAHH|N|100|N|NYAHH
+NYAHI|NYSE Filler 190 Corp Common Stock|N|NYAHI|N|100|N|NYAHI
+NYAHJ|NYSE Filler 191 Corp Common Stock|A|NYAHJ|N|100|N|NYAHJ
+NYAHK|NYSE Filler 192 Corp Common Stock|N|NYAHK|N|100|N|NYAHK
+NYAHL|NYSE Filler 193 Corp Common Stock|A|NYAHL|N|100|N|NYAHL
+NYAHM|NYSE Filler 194 Corp Common Stock|N|NYAHM|N|100|N|NYAHM
+NYAHN|NYSE Filler 195 Corp Common Stock|A|NYAHN|N|100|N|NYAHN
+NYAHO|NYSE Filler 196 Corp Common Stock|N|NYAHO|N|100|N|NYAHO
+NYAHP|NYSE Filler 197 Corp Common Stock|A|NYAHP|N|100|N|NYAHP
+NYAHQ|NYSE Filler 198 Corp Common Stock|N|NYAHQ|N|100|N|NYAHQ
+NYAHR|NYSE Filler 199 Corp Common Stock|A|NYAHR|N|100|N|NYAHR
+NXAAA|NYSE Non-member 0 Common Stock|N|NXAAA|N|100|N|NXAAA
+NXAAB|NYSE Non-member 1 Common Stock|N|NXAAB|N|100|N|NXAAB
+NXAAC|NYSE Non-member 2 Common Stock|N|NXAAC|N|100|N|NXAAC
+NXAAD|NYSE Non-member 3 Common Stock|N|NXAAD|N|100|N|NXAAD
+NXAAE|NYSE Non-member 4 Common Stock|N|NXAAE|N|100|N|NXAAE
+NXAAF|NYSE Non-member 5 Common Stock|N|NXAAF|N|100|N|NXAAF
+NXAAG|NYSE Non-member 6 Common Stock|N|NXAAG|N|100|N|NXAAG
+NXAAH|NYSE Non-member 7 Common Stock|N|NXAAH|N|100|N|NXAAH
+NXAAI|NYSE Non-member 8 Common Stock|N|NXAAI|N|100|N|NXAAI
+NXAAJ|NYSE Non-member 9 Common Stock|N|NXAAJ|N|100|N|NXAAJ
+NXAAK|NYSE Non-member 10 Common Stock|N|NXAAK|N|100|N|NXAAK
+NXAAL|NYSE Non-member 11 Common Stock|N|NXAAL|N|100|N|NXAAL
+NXAAM|NYSE Non-member 12 Common Stock|N|NXAAM|N|100|N|NXAAM
+NXAAN|NYSE Non-member 13 Common Stock|N|NXAAN|N|100|N|NXAAN
+NXAAO|NYSE Non-member 14 Common Stock|N|NXAAO|N|100|N|NXAAO
+NXAAP|NYSE Non-member 15 Common Stock|N|NXAAP|N|100|N|NXAAP
+NXAAQ|NYSE Non-member 16 Common Stock|N|NXAAQ|N|100|N|NXAAQ
+NXAAR|NYSE Non-member 17 Common Stock|N|NXAAR|N|100|N|NXAAR
+NXAAS|NYSE Non-member 18 Common Stock|N|NXAAS|N|100|N|NXAAS
+NXAAT|NYSE Non-member 19 Common Stock|N|NXAAT|N|100|N|NXAAT
+NXAAU|NYSE Non-member 20 Common Stock|N|NXAAU|N|100|N|NXAAU
+NXAAV|NYSE Non-member 21 Common Stock|N|NXAAV|N|100|N|NXAAV
+NXAAW|NYSE Non-member 22 Common Stock|N|NXAAW|N|100|N|NXAAW
+NXAAX|NYSE Non-member 23 Common Stock|N|NXAAX|N|100|N|NXAAX
+NXAAY|NYSE Non-member 24 Common Stock|N|NXAAY|N|100|N|NXAAY
+NXAAZ|NYSE Non-member 25 Common Stock|N|NXAAZ|N|100|N|NXAAZ
+NXABA|NYSE Non-member 26 Common Stock|N|NXABA|N|100|N|NXABA
+NXABB|NYSE Non-member 27 Common Stock|N|NXABB|N|100|N|NXABB
+NXABC|NYSE Non-member 28 Common Stock|N|NXABC|N|100|N|NXABC
+NXABD|NYSE Non-member 29 Common Stock|N|NXABD|N|100|N|NXABD
+NXABE|NYSE Non-member 30 Common Stock|N|NXABE|N|100|N|NXABE
+NXABF|NYSE Non-member 31 Common Stock|N|NXABF|N|100|N|NXABF
+NXABG|NYSE Non-member 32 Common Stock|N|NXABG|N|100|N|NXABG
+NXABH|NYSE Non-member 33 Common Stock|N|NXABH|N|100|N|NXABH
+NXABI|NYSE Non-member 34 Common Stock|N|NXABI|N|100|N|NXABI
+NXABJ|NYSE Non-member 35 Common Stock|N|NXABJ|N|100|N|NXABJ
+NXABK|NYSE Non-member 36 Common Stock|N|NXABK|N|100|N|NXABK
+NXABL|NYSE Non-member 37 Common Stock|N|NXABL|N|100|N|NXABL
+NXABM|NYSE Non-member 38 Common Stock|N|NXABM|N|100|N|NXABM
+NXABN|NYSE Non-member 39 Common Stock|N|NXABN|N|100|N|NXABN
+NXABO|NYSE Non-member 40 Common Stock|N|NXABO|N|100|N|NXABO
+NXABP|NYSE Non-member 41 Common Stock|N|NXABP|N|100|N|NXABP
+NXABQ|NYSE Non-member 42 Common Stock|N|NXABQ|N|100|N|NXABQ
+NXABR|NYSE Non-member 43 Common Stock|N|NXABR|N|100|N|NXABR
+NXABS|NYSE Non-member 44 Common Stock|N|NXABS|N|100|N|NXABS
+NXABT|NYSE Non-member 45 Common Stock|N|NXABT|N|100|N|NXABT
+NXABU|NYSE Non-member 46 Common Stock|N|NXABU|N|100|N|NXABU
+NXABV|NYSE Non-member 47 Common Stock|N|NXABV|N|100|N|NXABV
+NXABW|NYSE Non-member 48 Common Stock|N|NXABW|N|100|N|NXABW
+NXABX|NYSE Non-member 49 Common Stock|N|NXABX|N|100|N|NXABX
+NXABY|NYSE Non-member 50 Common Stock|N|NXABY|N|100|N|NXABY
+NXABZ|NYSE Non-member 51 Common Stock|N|NXABZ|N|100|N|NXABZ
+NXACA|NYSE Non-member 52 Common Stock|N|NXACA|N|100|N|NXACA
+NXACB|NYSE Non-member 53 Common Stock|N|NXACB|N|100|N|NXACB
+NXACC|NYSE Non-member 54 Common Stock|N|NXACC|N|100|N|NXACC
+NXACD|NYSE Non-member 55 Common Stock|N|NXACD|N|100|N|NXACD
+NXACE|NYSE Non-member 56 Common Stock|N|NXACE|N|100|N|NXACE
+NXACF|NYSE Non-member 57 Common Stock|N|NXACF|N|100|N|NXACF
+NXACG|NYSE Non-member 58 Common Stock|N|NXACG|N|100|N|NXACG
+NXACH|NYSE Non-member 59 Common Stock|N|NXACH|N|100|N|NXACH
+NXACI|NYSE Non-member 60 Common Stock|N|NXACI|N|100|N|NXACI
+NXACJ|NYSE Non-member 61 Common Stock|N|NXACJ|N|100|N|NXACJ
+NXACK|NYSE Non-member 62 Common Stock|N|NXACK|N|100|N|NXACK
+NXACL|NYSE Non-member 63 Common Stock|N|NXACL|N|100|N|NXACL
+NXACM|NYSE Non-member 64 Common Stock|N|NXACM|N|100|N|NXACM
+NXACN|NYSE Non-member 65 Common Stock|N|NXACN|N|100|N|NXACN
+NXACO|NYSE Non-member 66 Common Stock|N|NXACO|N|100|N|NXACO
+NXACP|NYSE Non-member 67 Common Stock|N|NXACP|N|100|N|NXACP
+NXACQ|NYSE Non-member 68 Common Stock|N|NXACQ|N|100|N|NXACQ
+NXACR|NYSE Non-member 69 Common Stock|N|NXACR|N|100|N|NXACR
+NXACS|NYSE Non-member 70 Common Stock|N|NXACS|N|100|N|NXACS
+NXACT|NYSE Non-member 71 Common Stock|N|NXACT|N|100|N|NXACT
+NXACU|NYSE Non-member 72 Common Stock|N|NXACU|N|100|N|NXACU
+NXACV|NYSE Non-member 73 Common Stock|N|NXACV|N|100|N|NXACV
+NXACW|NYSE Non-member 74 Common Stock|N|NXACW|N|100|N|NXACW
+NXACX|NYSE Non-member 75 Common Stock|N|NXACX|N|100|N|NXACX
+NXACY|NYSE Non-member 76 Common Stock|N|NXACY|N|100|N|NXACY
+NXACZ|NYSE Non-member 77 Common Stock|N|NXACZ|N|100|N|NXACZ
+NXADA|NYSE Non-member 78 Common Stock|N|NXADA|N|100|N|NXADA
+NXADB|NYSE Non-member 79 Common Stock|N|NXADB|N|100|N|NXADB
+NXADC|NYSE Non-member 80 Common Stock|N|NXADC|N|100|N|NXADC
+NXADD|NYSE Non-member 81 Common Stock|N|NXADD|N|100|N|NXADD
+NXADE|NYSE Non-member 82 Common Stock|N|NXADE|N|100|N|NXADE
+NXADF|NYSE Non-member 83 Common Stock|N|NXADF|N|100|N|NXADF
+NXADG|NYSE Non-member 84 Common Stock|N|NXADG|N|100|N|NXADG
+NXADH|NYSE Non-member 85 Common Stock|N|NXADH|N|100|N|NXADH
+NXADI|NYSE Non-member 86 Common Stock|N|NXADI|N|100|N|NXADI
+NXADJ|NYSE Non-member 87 Common Stock|N|NXADJ|N|100|N|NXADJ
+NXADK|NYSE Non-member 88 Common Stock|N|NXADK|N|100|N|NXADK
+NXADL|NYSE Non-member 89 Common Stock|N|NXADL|N|100|N|NXADL
+NXADM|NYSE Non-member 90 Common Stock|N|NXADM|N|100|N|NXADM
+NXADN|NYSE Non-member 91 Common Stock|N|NXADN|N|100|N|NXADN
+NXADO|NYSE Non-member 92 Common Stock|N|NXADO|N|100|N|NXADO
+NXADP|NYSE Non-member 93 Common Stock|N|NXADP|N|100|N|NXADP
+NXADQ|NYSE Non-member 94 Common Stock|N|NXADQ|N|100|N|NXADQ
+NXADR|NYSE Non-member 95 Common Stock|N|NXADR|N|100|N|NXADR
+NXADS|NYSE Non-member 96 Common Stock|N|NXADS|N|100|N|NXADS
+NXADT|NYSE Non-member 97 Common Stock|N|NXADT|N|100|N|NXADT
+NXADU|NYSE Non-member 98 Common Stock|N|NXADU|N|100|N|NXADU
+NXADV|NYSE Non-member 99 Common Stock|N|NXADV|N|100|N|NXADV
+File Creation Time: 1208202600:00|||||||
