@@ -1,6 +1,6 @@
 // AuthController — POST /auth/register, /auth/login, /auth/logout; GET /auth/me; PATCH /account;
 // GET /users/:id/avatar.
-import type { Request } from 'express';
+import type { Request, Response } from 'express';
 import { NotFoundError } from '../errors/AppError';
 import { requireAuth } from '../middleware/requireAuth';
 import { uploadAvatar } from '../middleware/uploadAvatar';
@@ -24,7 +24,7 @@ export class AuthController extends BaseController {
   }
 
   protected routes(): void {
-    this.post('/auth/register', uploadAvatar, async (req, res) => {
+    this.post('/auth/register', uploadAvatar, async (req: Request, res: Response) => {
       const b = req.body ?? {};
       await this.auth.register(
         { email: str(b.email), username: str(b.username), password: str(b.password), confirmPassword: str(b.confirmPassword) },
@@ -34,7 +34,7 @@ export class AuthController extends BaseController {
       return { ok: true };
     });
 
-    this.post('/auth/login', async (req) => {
+    this.post('/auth/login', async (req: Request) => {
       const user = await this.auth.login(str(req.body?.email), str(req.body?.password));
       await regenerate(req); // new session id on login (prevents session fixation)
       req.session.userId = user.id;
@@ -42,20 +42,20 @@ export class AuthController extends BaseController {
       return { user };
     });
 
-    this.post('/auth/logout', async (req, res) => {
+    this.post('/auth/logout', async (req: Request, res: any) => {
       await destroy(req);
       res.clearCookie(SESSION_COOKIE);
       return undefined;
     });
 
-    this.get('/auth/me', async (req) => {
+    this.get('/auth/me', async (req: Request) => {
       const id = req.session.userId;
       const user = id == null ? null : await this.auth.me(id);
       if (id != null && !user) await destroy(req); // the account no longer exists (e.g. after a reset)
       return { user };
     });
 
-    this.patch('/account', requireAuth, uploadAvatar, async (req) => {
+    this.patch('/account', requireAuth, uploadAvatar, async (req: Request) => {
       const b = req.body ?? {};
       const user = await this.auth.updateAccount(
         req.viewerId!,
@@ -73,7 +73,7 @@ export class AuthController extends BaseController {
     });
 
     // Public: avatars appear beside lists and comments. Cached for good, since ?v= changes on each upload.
-    this.get('/users/:id/avatar', async (req, res) => {
+    this.get('/users/:id/avatar', async (req: Request, res: Response) => {
       const id = BaseController.id(req.params.id);
       const image = id === null ? null : await this.users.avatar(id);
       if (!image) throw new NotFoundError('NOT_FOUND', 'No avatar.');
