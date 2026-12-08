@@ -132,7 +132,7 @@ export class RankingRepository extends BaseRepository {
   /** An investor's published lists, newest first, with live counts and their first six stocks. Never drafts. */
   publishedLists(ownerId: number): Promise<ListSummary[]> {
     return this.many<ListSummary>(
-      `SELECT l.id, l.published_at AS "publishedAt", l.description,
+      `SELECT l.id, l.name, l.published_at AS "publishedAt", l.description,
               (SELECT count(*) FROM list_items i WHERE i.list_id = l.id)::int AS "itemCount",
               (SELECT count(*) FROM list_likes k WHERE k.list_id = l.id)::int AS "likeCount",
               (SELECT count(*) FROM comments c WHERE c.list_id = l.id)::int AS "commentCount",

@@ -9,6 +9,7 @@ export const LIMITS = {
   passwordMaxBytes: 72,  // bcrypt ignores anything past 72 bytes
   avatarMaxBytes: 1024 * 1024,
   commentMax: 1000,      // comments.body VARCHAR(1000)
+  listNameMax: 100,      // lists.name VARCHAR(100)
   descriptionMax: 2000,  // lists.description VARCHAR(2000)
   noteMax: 500,          // list_items.note VARCHAR(500)
 } as const;
@@ -79,6 +80,10 @@ export function validateTargetPrice(price: number | null | undefined): string | 
 
 export function validateNote(note: string | null | undefined): string | null {
   return (note ?? '').length > LIMITS.noteMax ? `Note must be at most ${LIMITS.noteMax} characters.` : null;
+}
+
+export function validateListName(name: string | null | undefined): string | null {
+  return (name ?? "").trim().length > LIMITS.listNameMax ? `List name must be at most ${LIMITS.listNameMax} characters.` : null;
 }
 
 export function validateDescription(description: string): string | null {

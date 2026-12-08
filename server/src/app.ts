@@ -20,6 +20,10 @@ import { PortfolioController } from './controllers/PortfolioController';
 import { RankingRepository } from './repositories/RankingRepository';
 import { RankingService } from './services/RankingService';
 import { RankingController } from './controllers/RankingController';
+import { ListRepository } from './repositories/ListRepository';
+import { LikeRepository } from './repositories/LikeRepository';
+import { ListService } from './services/ListService';
+import { ListController } from './controllers/ListController';
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -43,11 +47,13 @@ export class App {
     const portfolios = new PortfolioRepository(db);
     const trading = new TradingService(db, portfolios);
     const rankings = new RankingService(new RankingRepository(db), trading, securities);
+    const lists = new ListService(db, new ListRepository(db), new LikeRepository(db));
     const controllers = [
       new AuthController(auth, users),
       new MarketController(market),
       new PortfolioController(trading, securities),
       new RankingController(rankings),
+      new ListController(lists),
     ];
 
     const app = express();

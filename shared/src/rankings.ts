@@ -98,6 +98,7 @@ export interface InvestorPage {
 
 export interface ListSummary {
   id: number;
+  name: string;
   publishedAt: string;
   description: string;
   itemCount: number;

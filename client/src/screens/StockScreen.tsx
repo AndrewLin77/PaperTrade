@@ -1,10 +1,11 @@
 // StockScreen — everything the site knows about one stock (Figure 3.8, spec 2.10).
-// Logged-in users get a Trade button (spec 2.11). Add to List and Comments come with Lists/Comments (step 8).
+// Logged-in users get Trade (spec 2.11) and Add to List (spec 2.16) buttons.
 import { useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../state/AuthContext';
 import { useToast } from '../state/ToastContext';
 import TradeModal, { describeFill } from '../modals/TradeModal';
+import AddToListModal from '../modals/AddToListModal';
 import { marketApi } from '../api/marketApi';
 import { usePagedQuery } from '../hooks/usePagedQuery';
 import StockHeader from '../components/stock/StockHeader';
@@ -20,6 +21,8 @@ export default function StockScreen() {
   const { status } = useAuth();
   const { notify } = useToast();
   const [trading, setTrading] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const navigate = useNavigate();
 
   if (error?.status === 404) {
     return <NotFoundScreen title="Stock not found" message={error.message} />;
@@ -38,10 +41,20 @@ export default function StockScreen() {
     <div className="stock">
       <StockHeader
         stock={stock}
-        actions={status === 'user' && stock.stats && (
-          <button type="button" className="btn btn-primary" onClick={() => setTrading(true)}>Trade</button>
+        actions={status === 'user' && (
+          <>
+            <button type="button" className="btn btn-secondary" onClick={() => setAdding(true)}>Add to List</button>
+            {stock.stats && <button type="button" className="btn btn-primary" onClick={() => setTrading(true)}>Trade</button>}
+          </>
         )}
       />
+      {adding && (
+        <AddToListModal
+          symbol={stock.symbol}
+          onClose={() => setAdding(false)}
+          onAdded={(listId) => { notify(`Added ${stock.symbol} to your draft.`); navigate(`/lists/${listId}`); }}
+        />
+      )}
       {trading && stock.stats && (
         <TradeModal
           symbol={stock.symbol}

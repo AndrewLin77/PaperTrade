@@ -139,6 +139,8 @@ export interface MarketOverview {
 }
 
 export interface StockRow {
+  /** The security id, which lists refer to stocks by. */
+  id: number;
   symbol: string;
   name: string;
   type: SecurityType;

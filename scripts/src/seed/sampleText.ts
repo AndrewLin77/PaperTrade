@@ -70,6 +70,23 @@ const LIST_BODIES = [
   'Feedback welcome, especially on the sells.', 'Simple ideas, held for a long time.',
 ];
 
+const LIST_NAMES = [
+  'Dividend Champions', 'Contrarian Calls', 'Income Builders', 'Safe Havens', 'AI Winners', 'Momentum Plays',
+  'Turnaround Stories', 'Small Cap Gems', 'Value Picks', 'Long Term Holds', 'Stocks to Avoid', 'Consumer Staples',
+  'Recession Proof', 'Bank Bets', 'Tech Titans', 'Green Energy', 'Semiconductor Watch', 'Growth at a Fair Price',
+];
+
+/**
+ * A list name in the style of Figures 3.11 and 3.12. An investor who reuses a theme gets
+ * "Safe Havens 2", "Safe Havens 3" …; `used` counts each owner's names so far.
+ */
+export function listName(rng: SeededRandom, used: Map<string, number>): string {
+  const base = rng.pick(LIST_NAMES);
+  const n = (used.get(base) ?? 0) + 1;
+  used.set(base, n);
+  return n === 1 ? base : `${base} ${n}`;
+}
+
 export function listDescription(rng: SeededRandom): string {
   if (rng.chance(0.1)) return '';
   const topic = rng.pick(LIST_TOPICS);

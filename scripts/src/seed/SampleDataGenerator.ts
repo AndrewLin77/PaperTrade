@@ -7,7 +7,7 @@ import bcrypt from 'bcryptjs';
 import type { Side } from '@wolfiehood/shared';
 import type { Queryable } from '@wolfiehood/server/db/Database';
 import { HistoricalPrices } from './HistoricalPrices';
-import { FIRST_NAMES, LAST_NAMES, itemNote, listComment, listDescription, replyComment, stockComment, username } from './sampleText';
+import { FIRST_NAMES, LAST_NAMES, itemNote, listComment, listDescription, listName, replyComment, stockComment, username } from './sampleText';
 import { SeededRandom, WeightedPicker, allocate } from './SeededRandom';
 import { SimulatedAccount } from './SimulatedAccount';
 import type { SampleCounts, SizeProfile } from './SizeProfile';
@@ -37,7 +37,7 @@ export interface MarketData {
 
 export interface UserRow { id: number; email: string; username: string; passwordHash: string; sharePortfolio: boolean; cash: number; createdAt: Date }
 export interface ListRow {
-  id: number; ownerId: number; description: string; publishedAt: Date | null; copiedFromId: number | null;
+  id: number; ownerId: number; name: string; description: string; publishedAt: Date | null; copiedFromId: number | null;
   createdAt: Date; updatedAt: Date; itemCount: number; likeCount: number; commentCount: number;
 }
 export interface ListItemRow { listId: number; securityId: number; position: number; rating: number; targetPrice: number | null; note: string | null }
@@ -86,7 +86,7 @@ const clampRating = (r: number): number => Math.max(-2, Math.min(2, r));
 
 interface ItemSpec { securityId: number; rating: number; targetPrice: number | null; note: string | null }
 interface ListSpec {
-  owner: number; at: number; createdAt: number; draft: boolean; description: string; items: ItemSpec[];
+  owner: number; at: number; createdAt: number; draft: boolean; name: string; description: string; items: ItemSpec[];
   copiedFrom: ListSpec | null; weight: number; id: number; likeCount: number; commentCount: number;
 }
 interface CommentSpec {
@@ -216,7 +216,7 @@ export class SampleDataGenerator {
         ),
       })),
       lists: lists.map((l) => ({
-        id: l.id, ownerId: l.owner + 1, description: l.description,
+        id: l.id, ownerId: l.owner + 1, name: l.name, description: l.description,
         publishedAt: l.draft ? null : new Date(l.at), copiedFromId: l.copiedFrom?.id ?? null,
         createdAt: new Date(l.createdAt), updatedAt: new Date(l.at),
         itemCount: l.items.length, likeCount: l.likeCount, commentCount: l.commentCount,
@@ -339,6 +339,9 @@ export class SampleDataGenerator {
       if (m === 0) continue;
       const r = root.fork(`lists:${u}`);
       const opinions = new Map<number, number>();
+      // Its own fork, so names don't change any other generated value.
+      const nameRng = root.fork(`names:${u}`);
+      const usedNames = new Map<string, number>();
       let times = Array.from({ length: m }, () => now - window * r.next() ** 1.3).sort((a, b) => a - b);
       // Joe's latest published list is a week old and rates AAPL Strong Buy and AMD Buy (spec 2.22 scenario).
       const joeSpecial = u === 0 && bySymbol.has('AAPL') && bySymbol.has('AMD');
@@ -361,7 +364,7 @@ export class SampleDataGenerator {
           return { securityId, rating, targetPrice: target(r, securityId, rating, at), note: r.chance(0.35) ? itemNote(r, rating) : null };
         });
         lists.push({
-          owner: u, at, draft, items, description: listDescription(r), copiedFrom: null,
+          owner: u, at, draft, items, name: listName(nameRng, usedNames), description: listDescription(r), copiedFrom: null,
           createdAt: at - r.between(5 * MINUTE, (draft ? 5 : 2) * DAY),
           weight: activity[u] * Math.exp(0.8 * r.normal()), id: 0, likeCount: 0, commentCount: 0,
         });
@@ -378,6 +381,7 @@ export class SampleDataGenerator {
         const source = published[sourcePicker.pick(copyRng)];
         if (source.owner === list.owner || source.at >= list.createdAt || source.copiedFrom) continue;
         list.copiedFrom = source;
+        list.name = source.name;
         list.items = source.items.map((it) => (copyRng.chance(0.3) ? { ...it, rating: clampRating(it.rating + (copyRng.chance(0.5) ? 1 : -1)) } : { ...it }));
         break;
       }
@@ -481,9 +485,9 @@ export class SampleDataGenerator {
       [['id', 'int'], ['email', 'citext'], ['username', 'text'], ['password_hash', 'text'], ['share_portfolio', 'bool'], ['cash', 'numeric'], ['created_at', 'timestamptz']],
       d.users.map((u) => [u.id, u.email, u.username, u.passwordHash, u.sharePortfolio, u.cash, ts(u.createdAt)]));
     await insertRows(db, 'lists',
-      [['id', 'int'], ['owner_id', 'int'], ['description', 'text'], ['published_at', 'timestamptz'], ['copied_from_id', 'int'],
+      [['id', 'int'], ['owner_id', 'int'], ['name', 'text'], ['description', 'text'], ['published_at', 'timestamptz'], ['copied_from_id', 'int'],
         ['created_at', 'timestamptz'], ['updated_at', 'timestamptz'], ['item_count', 'int'], ['like_count', 'int'], ['comment_count', 'int']],
-      d.lists.map((l) => [l.id, l.ownerId, l.description, ts(l.publishedAt), l.copiedFromId, ts(l.createdAt), ts(l.updatedAt), l.itemCount, l.likeCount, l.commentCount]));
+      d.lists.map((l) => [l.id, l.ownerId, l.name, l.description, ts(l.publishedAt), l.copiedFromId, ts(l.createdAt), ts(l.updatedAt), l.itemCount, l.likeCount, l.commentCount]));
     await insertRows(db, 'list_items',
       [['list_id', 'int'], ['security_id', 'int'], ['position', 'int2'], ['rating', 'int2'], ['target_price', 'numeric'], ['note', 'text']],
       d.listItems.map((i) => [i.listId, i.securityId, i.position, i.rating, i.targetPrice, i.note]));

@@ -19,7 +19,7 @@ export default function ProfileLists({ lists, self }: { lists: ListSummary[]; se
         return (
           <li key={l.id}>
             <Link className="card profile-list" to={`/lists/${l.id}`}>
-              <span className="profile-list-title">{ListPolicy.title({ publishedAt: l.publishedAt })}</span>
+              <span className="profile-list-title">{ListPolicy.title(l)}</span>
               {l.description && <span className="profile-list-desc">{l.description}</span>}
               <span className="profile-list-symbols">
                 {l.symbols.map((s) => <span key={s} className="chip">{s}</span>)}

@@ -175,7 +175,7 @@ export class SecurityRepository extends BaseRepository {
 
     const [rows, count] = await Promise.all([
       this.many<StockRow>(
-        `SELECT s.symbol, s.name, s.type, s.sector, sn.close, sn.change_pct AS "changePct", sn.volume
+        `SELECT s.id, s.symbol, s.name, s.type, s.sector, sn.close, sn.change_pct AS "changePct", sn.volume
          ${from}
          ORDER BY ${ORDER_BY[q.sort]}
          LIMIT ${limit} OFFSET ${offset}`,

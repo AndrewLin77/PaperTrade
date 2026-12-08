@@ -1,7 +1,7 @@
 // ListPolicy (spec 2.14–2.19): who may see, edit and delete a list, and what a draft must satisfy.
 // The server enforces these on every request; the client uses them to hide buttons and give feedback.
 import { isRating, type Rating } from './rating';
-import { collectErrors, validateDescription, validateNote, validateTargetPrice, type FieldErrors } from './validators';
+import { collectErrors, validateDescription, validateListName, validateNote, validateTargetPrice, type FieldErrors } from './validators';
 
 export interface ListRef {
   ownerId: number;
@@ -17,6 +17,8 @@ export interface DraftItem {
 }
 
 export interface DraftContent {
+  /** Optional (Figure 3.14). */
+  name?: string;
   description: string;
   items: readonly DraftItem[];
 }
@@ -64,15 +66,20 @@ export class ListPolicy {
     return items.some((i) => i.securityId === securityId);
   }
 
-  /** "Draft", or the publish date and time, e.g. "Nov 3, 2026, 2:15 PM" (time included: several a day are allowed). */
-  static title(list: Pick<ListRef, 'publishedAt'>, timeZone?: string): string {
+  /**
+   * The list's name (Figures 3.11–3.15); without one, "Draft", or the publish date and time, e.g.
+   * "Nov 3, 2026, 2:15 PM" (time included: several a day are allowed).
+   */
+  static title(list: Pick<ListRef, 'publishedAt'> & { name?: string | null }, timeZone?: string): string {
+    const name = list.name?.trim();
+    if (name) return name;
     if (list.publishedAt === null) return 'Draft';
     return new Intl.DateTimeFormat('en-US', { ...TITLE_FORMAT, timeZone }).format(new Date(list.publishedAt));
   }
 
-  /** Errors that block Save Draft. Keys: description, items, items.<i>.rating|targetPrice|note. */
+  /** Errors that block Save Draft. Keys: name, description, items, items.<i>.rating|targetPrice|note. */
   static validateDraft(draft: DraftContent): FieldErrors {
-    const errors = collectErrors({ description: validateDescription(draft.description) });
+    const errors = collectErrors({ name: validateListName(draft.name), description: validateDescription(draft.description) });
     const seen = new Set<number>();
     draft.items.forEach((item, i) => {
       if (seen.has(item.securityId)) errors.items = 'A stock may appear in a list only once.';

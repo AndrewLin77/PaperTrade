@@ -32,6 +32,11 @@ describe('ListPolicy', () => {
   it('titles a list "Draft" or by its publish date and time', () => {
     expect(ListPolicy.title(draft)).toBe('Draft');
     expect(ListPolicy.title(published, 'America/New_York')).toBe('Nov 3, 2026, 2:15 PM');
+    // A name, when there is one, is the title (Figures 3.11–3.15).
+    expect(ListPolicy.title({ ...published, name: ' Safe Havens ' })).toBe('Safe Havens');
+    expect(ListPolicy.title({ ...draft, name: 'Safe Havens' })).toBe('Safe Havens');
+    expect(ListPolicy.title({ ...draft, name: '  ' })).toBe('Draft');
+    expect(ListPolicy.validateDraft({ name: 'x'.repeat(101), description: '', items: [] })).toHaveProperty('name');
   });
 
   it('rejects duplicate stocks and bad item fields', () => {
