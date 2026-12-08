@@ -5,7 +5,7 @@
  "uom": "USD",
  "label": "StockholdersEquity",
  "description": "",
- "pts": 2,
+ "pts": 3,
  "data": [
   {
    "accn": "0000000000-00-000000",
@@ -22,6 +22,14 @@
    "loc": "US-XX",
    "end": "2025-12-27",
    "val": 18500000000
+  },
+  {
+   "accn": "0000000000-00-000002",
+   "cik": 2488,
+   "entityName": "Company 2488",
+   "loc": "US-XX",
+   "end": "2025-12-27",
+   "val": 62000000000
   }
  ]
 }

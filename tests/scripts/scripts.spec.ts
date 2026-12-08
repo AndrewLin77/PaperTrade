@@ -98,7 +98,7 @@ describe.skipIf(!url)('Import Fundamentals (2.34) on the TEST database', () => {
     const stats = await run(http);
     const f = await rows();
 
-    expect(Object.keys(f)).toEqual(['AAPL', 'KO', 'MSFT', 'PEP']); // NVDA reports nothing; NOPX is unknown; QQQ is an ETF
+    expect(Object.keys(f)).toEqual(['AAPL', 'AMD', 'KO', 'MSFT', 'PEP']); // NVDA reports nothing; NOPX is unknown; QQQ is an ETF
     expect(stats['without figures (no row)']).toBe(1); // NVDA
 
     // AAPL: revenue only under the fallback concept; fiscal year ends in September.
@@ -117,6 +117,9 @@ describe.skipIf(!url)('Import Fundamentals (2.34) on the TEST database', () => {
     // PEP: found through the SEC ticker file (no CIK yet), 52-53 week year, newest year's revenue.
     expect(f.PEP).toMatchObject({ fiscal_period_end: '2025-12-27', revenue: 92e9, eps_diluted: 6.95, total_liabilities: 82e9 });
     expect((await db.query("SELECT cik FROM securities WHERE symbol = 'PEP'")).rows[0].cik).toBe(77476);
+    // AMD: a twelve-month net income from a quarterly report (Sep 2026) is not a fiscal year; the December
+    // 2025 annual report, with revenue and EPS, is used instead.
+    expect(f.AMD).toMatchObject({ fiscal_period_end: '2025-12-27', revenue: 34e9, net_income: 2.5e9, eps_diluted: 1.55, total_liabilities: 15e9 });
 
     expect(calls.every((c) => c.userAgent === UA)).toBe(true);
     expect(calls.length).toBeLessThan(120); // a few requests, not one per company
@@ -128,7 +131,7 @@ describe.skipIf(!url)('Import Fundamentals (2.34) on the TEST database', () => {
     await run();
     expect(await rows()).toEqual(again);
     const [{ n }] = (await db.query('SELECT count(*)::int AS n FROM fundamentals')).rows;
-    expect(n).toBe(4);
+    expect(n).toBe(5);
   });
 
   it('a failed download leaves the existing figures alone', async () => {

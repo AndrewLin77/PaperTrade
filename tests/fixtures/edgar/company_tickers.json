@@ -25,6 +25,11 @@
   "title": "Company NVDA"
  },
  "5": {
+  "cik_str": 2488,
+  "ticker": "AMD",
+  "title": "Company AMD"
+ },
+ "6": {
   "cik_str": 999999,
   "ticker": "ZZZQ",
   "title": "Company ZZZQ"

@@ -5,7 +5,7 @@
  "uom": "USD-per-shares",
  "label": "EarningsPerShareDiluted",
  "description": "",
- "pts": 1,
+ "pts": 2,
  "data": [
   {
    "accn": "0000000000-00-000000",
@@ -15,6 +15,15 @@
    "start": "2024-12-29",
    "end": "2025-12-27",
    "val": 6.95
+  },
+  {
+   "accn": "0000000000-00-000001",
+   "cik": 2488,
+   "entityName": "Company 2488",
+   "loc": "US-XX",
+   "start": "2024-12-29",
+   "end": "2025-12-27",
+   "val": 1.55
   }
  ]
 }

@@ -40,9 +40,6 @@ export const YEAR_END = {
   totalEquity: [gaap('StockholdersEquityIncludingPortionAttributableToNoncontrollingInterest'), gaap('StockholdersEquity')],
 } satisfies Record<string, Concept[]>;
 
-/** The figures whose newest period decides a company's fiscal year. */
-const DECIDING = [...ANNUAL.revenue, ...ANNUAL.netIncome, ...ANNUAL.epsDiluted];
-
 export interface FundamentalsRecord {
   securityId: number;
   fiscalPeriodEnd: string;
@@ -96,16 +93,28 @@ export function nearestQuarter(end: string): string {
   return best.period;
 }
 
-/** The end of a company's newest annual period, or null if it reports none of the deciding figures. */
+/**
+ * The end of a company's newest fiscal year, or null if it reports none of the deciding figures.
+ * An annual frame can also hold a trailing-twelve-month figure from a quarterly report (Amazon's 10-Qs
+ * give twelve-month net income), so a period counts as a fiscal year only if it has net income and
+ * revenue or EPS, as every annual report does. Failing that, the newest period with any figure.
+ */
 export function latestYearEnd(frames: Frames, cik: number, years: string[]): string | null {
-  let latest: string | null = null;
-  for (const c of DECIDING) {
-    for (const y of years) {
-      const f = frames.get(frameKey(c, y))?.get(cik);
-      if (f && (latest === null || f.end > latest)) latest = f.end;
+  const found = new Map<string, Set<keyof typeof ANNUAL>>(); // period end → which figures it has
+  for (const figure of ['revenue', 'netIncome', 'epsDiluted'] as const) {
+    for (const c of ANNUAL[figure]) {
+      for (const y of years) {
+        const f = frames.get(frameKey(c, y))?.get(cik);
+        if (f) found.set(f.end, (found.get(f.end) ?? new Set()).add(figure));
+      }
     }
   }
-  return latest;
+  const ends = [...found.keys()].sort().reverse();
+  const complete = ends.find((e) => {
+    const has = found.get(e)!;
+    return has.has('netIncome') && (has.has('revenue') || has.has('epsDiluted'));
+  });
+  return complete ?? ends[0] ?? null;
 }
 
 /** The first concept, in fallback order, with a value for the period ending at `end` (a week's leeway). */
