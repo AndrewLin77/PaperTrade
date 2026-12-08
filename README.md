@@ -84,7 +84,8 @@ email addresses, so Joe and Jane are the easiest to use. Or choose **Continue as
 
 | You see | Do this |
 |---------|---------|
-| `MASSIVE_API_KEY is not set` or `Massive refused … (HTTP 401/403)` | Check the key in `.env` |
+| `MASSIVE_API_KEY is not set` or `Massive refused … (HTTP 401/403)` | Check the key in `.env`. The message ends with Massive's own reason; a date older than your plan's history is also refused, so try a smaller `--days` |
+| `[1/…] <today's date>: not published yet, will retry next run` | Normal. Today's prices appear after the market closes; the other dates are imported, and today is fetched next time |
 | `EDGAR_USER_AGENT is not set` or `The SEC refused … (HTTP 403)` | Put a name **and** an email in `EDGAR_USER_AGENT` |
 | `password authentication failed` or `ECONNREFUSED` | Check that PostgreSQL is running and that the user and password in `DATABASE_URL` are right |
 | `There are no stocks yet`, `No securities in the database` or `There is no market data to trade at` | Run the steps in section 4 in order |

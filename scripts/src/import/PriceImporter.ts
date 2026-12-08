@@ -2,7 +2,7 @@
 // import_dates row in one transaction, so a run that is killed (or a laptop that sleeps) resumes where it stopped.
 import type { Database } from '@wolfiehood/server/db/Database';
 import { rebuildSnapshots } from '@wolfiehood/server/db/snapshots';
-import type { MassiveClient } from '../clients/MassiveClient';
+import { MassiveRefusedError, type Bar, type MassiveClient } from '../clients/MassiveClient';
 import { addDays, todayInNewYork, weekdaysDesc } from './dates';
 
 export interface PriceImporterOptions {
@@ -58,7 +58,15 @@ export class PriceImporter {
 
   /** Returns rows saved, or null when today's data isn't out yet (so the date is not marked finished). */
   async importDate(date: string, universe: Map<string, number>): Promise<number | null> {
-    const bars = await this.massive.grouped(date);
+    let bars: Bar[];
+    try {
+      bars = await this.massive.grouped(date);
+    } catch (err) {
+      // Before today's prices are published, the free plan refuses today rather than returning nothing.
+      // Leave the date unfinished and retry it next run; a refused past date is still an error.
+      if (err instanceof MassiveRefusedError && date >= this.today()) return null;
+      throw err;
+    }
     if (bars.length === 0 && date >= this.today()) return null;
 
     const kept = bars.filter((b) => universe.has(b.symbol));

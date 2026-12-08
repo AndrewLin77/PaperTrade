@@ -19,6 +19,24 @@ interface GroupedResponse {
   message?: string;
 }
 
+/**
+ * Massive refused a date (HTTP 401/403): a bad key, a date beyond the plan's history, or (on the free
+ * plan) today's date before its prices are published. The importer decides which, by the date.
+ */
+export class MassiveRefusedError extends Error {
+  constructor(readonly date: string, readonly status: number, body: string) {
+    let reason = '';
+    try {
+      const j = JSON.parse(body) as { message?: string; error?: string };
+      reason = (j.message ?? j.error ?? '').slice(0, 300).trim().replace(/\.+$/, '');
+    } catch { /* not JSON */ }
+    super(
+      `Massive refused ${date} (HTTP ${status})${reason ? `: ${reason}` : ''}. ` +
+      `Check MASSIVE_API_KEY, and that the date is within your plan's history.`,
+    );
+  }
+}
+
 export class MassiveClient extends MarketDataClient {
   constructor(
     private readonly apiKey: string,
@@ -54,9 +72,7 @@ export class MassiveClient extends MarketDataClient {
         const status = err instanceof HttpError ? err.status : 0; // 0 = network error / timeout
         const retryable = status === 0 || status === 429 || status >= 500;
         if (!retryable || attempt >= this.maxAttempts) {
-          if (status === 401 || status === 403) {
-            throw new Error(`Massive refused ${date} (HTTP ${status}). Check MASSIVE_API_KEY, and that the date is within your plan's history.`);
-          }
+          if (status === 401 || status === 403) throw new MassiveRefusedError(date, status, (err as HttpError).body);
           throw err;
         }
         const waitMs = status === 429 ? 60_000 : 15_000 * attempt;

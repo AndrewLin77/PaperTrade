@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { EdgarClient, normalizeTicker } from '../../scripts/src/clients/EdgarClient';
-import { MassiveClient, type Bar } from '../../scripts/src/clients/MassiveClient';
+import { MassiveClient, MassiveRefusedError, type Bar } from '../../scripts/src/clients/MassiveClient';
 import { NasdaqTraderClient } from '../../scripts/src/clients/NasdaqTraderClient';
 import type { RateLimiter } from '../../scripts/src/clients/RateLimiter';
 import { Sp500CsvClient } from '../../scripts/src/clients/Sp500CsvClient';
@@ -302,8 +302,10 @@ describe('MassiveClient', () => {
 
   it('refuses to start without a key, and explains a refused key', async () => {
     expect(() => new MassiveClient('')).toThrow(/MASSIVE_API_KEY/);
-    const denied = (async () => new Response('{"status":"NOT_AUTHORIZED"}', { status: 403 })) as unknown as typeof fetch;
-    await expect(new MassiveClient('k', noLimit, denied, async () => {}).grouped('2026-12-04')).rejects.toThrow(/Check MASSIVE_API_KEY/);
+    const denied = (async () => new Response('{"status":"NOT_AUTHORIZED","message":"Your plan does not include this data."}', { status: 403 })) as unknown as typeof fetch;
+    const err = await new MassiveClient('k', noLimit, denied, async () => {}).grouped('2026-12-04').catch((e) => e);
+    expect(err).toBeInstanceOf(MassiveRefusedError);
+    expect(err.message).toBe("Massive refused 2026-12-04 (HTTP 403): Your plan does not include this data. Check MASSIVE_API_KEY, and that the date is within your plan's history.");
   });
 });
 
@@ -377,5 +379,36 @@ describe.skipIf(!url)('Import Prices (2.33) on the TEST database, rolled back', 
       { symbol: 'AAPL', as_of: '2026-12-08', close: 109, prev_close: 108, volume: 1_000_008 },
       { symbol: 'KO', as_of: '2026-12-08', close: 60.8, prev_close: 60.7, volume: 500_000 },
     ]);
+  });
+
+  it("the free plan refusing today (not published yet) skips today and goes on; refusing a past date is an error", async () => {
+    const reopen = async (...dates: string[]) => {
+      await db.query('DELETE FROM import_dates WHERE trade_date = ANY($1::date[])', [dates]);
+      await db.query('DELETE FROM daily_prices WHERE trade_date = ANY($1::date[])', [dates]);
+    };
+    const refusing = (refused: string) => {
+      const fake = fakeMassive();
+      return {
+        asked: fake.asked,
+        async grouped(date: string) {
+          if (date === refused) {
+            fake.asked.push(date);
+            throw new MassiveRefusedError(date, 403, '{"status":"NOT_AUTHORIZED","message":"Attempted to request today\'s data before end of day."}');
+          }
+          return fake.grouped(date);
+        },
+      };
+    };
+
+    await reopen(TODAY, '2026-12-07');
+    const early = refusing(TODAY);
+    await importer(early).run();
+    expect(early.asked).toEqual([TODAY, '2026-12-07']);
+    const done = (await finished()).map((d) => d.trade_date);
+    expect(done).toContain('2026-12-07');
+    expect(done).not.toContain(TODAY); // retried next run
+
+    await reopen('2026-12-07');
+    await expect(importer(refusing('2026-12-07')).run()).rejects.toThrow(/Massive refused 2026-12-07 \(HTTP 403\)/);
   });
 });
