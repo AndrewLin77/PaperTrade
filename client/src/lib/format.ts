@@ -74,3 +74,19 @@ export function date(iso: string | null | undefined): string {
   const d = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
   return Number.isNaN(d.getTime()) ? DASH : dateFmt.format(d);
 }
+
+/** 1 → "1st", 22 → "22nd", 113 → "113th". */
+export function ordinal(n: number): string {
+  const tens = n % 100;
+  const suffix = tens >= 11 && tens <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[n % 10] ?? 'th';
+  return `${count(n)}${suffix}`;
+}
+
+const dateTimeFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+/** A moment, in the viewer's time zone: "Dec 7, 2026, 10:42 PM". */
+export function dateTime(iso: string | null | undefined): string {
+  if (!iso) return DASH;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? DASH : dateTimeFmt.format(d);
+}
