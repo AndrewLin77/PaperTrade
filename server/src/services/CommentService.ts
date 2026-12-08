@@ -1,39 +1,36 @@
-// CommentService — list, post, reply, edit, remove, toggleLike.
-import { ValidationError, NotFoundError, ForbiddenError } from "../errors/AppError";
-import { CommentRepository } from "../repositories/CommentRepository";
+import { ValidationError, NotFoundError, ForbiddenError } from '../errors/AppError';
+import type { CommentRepository } from '../repositories/CommentRepository';
+import type { LikeRepository } from '../repositories/LikeRepository';
+
 export class CommentService {
-  // TODO: implement
-  constructor(private readonly commentRepo: CommentRepository) {}
+  constructor(
+    private readonly commentRepo: CommentRepository,
+    private readonly likeRepo: LikeRepository
+  ) {}
 
   async getComments(
-    targetType: 'stock' | 'list',
-    targetId: string,
-    sort: 'newest' | 'most_liked',
-    page: number,
+    targetType: 'stock' | 'list', 
+    targetId: string, 
+    sort: 'newest' | 'most_liked', 
+    page: number, 
     pageSize: number
   ) {
     if (!targetType || !targetId) {
       throw new ValidationError('INVALID_INPUT', 'Target details are required.');
     }
-    // Sorting comments criteria
     return this.commentRepo.findThreads(targetType, targetId, sort, page, pageSize);
   }
-  
+
   async createComment(
-    userId: number,
-    data: {targetType: 'stock' | 'list', targetId: string, body: string, parentId?: number | null}
+    userId: number, 
+    data: { targetType: 'stock' | 'list', targetId: string, body: string, parentId?: number | null }
   ) {
     const body = data.body.trim();
-    if (!body) {
-      throw new ValidationError('INVALID_INPUT', 'Comment cannot be empty.')
-    }
+    if (!body) throw new ValidationError('INVALID_INPUT', 'Comment cannot be empty.');
 
     if (data.parentId) {
       const parent = await this.commentRepo.findById(data.parentId);
-      // Verify that a parent must exist if the comment is a reply
-      if (!parent) {
-        throw new NotFoundError('NOT_FOUND','The comment you are replying to does not exist.');
-      }
+      if (!parent) throw new NotFoundError('NOT_FOUND', 'Parent comment not found.');
     }
 
     return this.commentRepo.create({
@@ -47,18 +44,13 @@ export class CommentService {
 
   async editComment(userId: number, commentId: number, newBody: string) {
     const body = newBody.trim();
-    if (!body) {
-      throw new ValidationError('INVALID_INPUT', 'Comment cannot be empty.');
-    }
+    if (!body) throw new ValidationError('INVALID_INPUT', 'Comment cannot be empty.');
 
     const comment = await this.commentRepo.findById(commentId);
-    if (!comment) {
-      throw new NotFoundError('NOT_FOUND','Comment not found.');
-    }
+    if (!comment) throw new NotFoundError('NOT_FOUND', 'Comment not found.');
 
-    // Only the author can edit their comment
-    if (comment.authorId !== userId) {
-      throw new ForbiddenError('FORBIDDEN', 'You can only edit your own comment.');
+    if (comment.author_id !== userId) {
+      throw new ForbiddenError('FORBIDDEN', 'You can only edit your own comments.');
     }
 
     return this.commentRepo.updateBody(commentId, body);
@@ -66,13 +58,10 @@ export class CommentService {
 
   async deleteComment(userId: number, commentId: number) {
     const comment = await this.commentRepo.findById(commentId);
-    if (!comment) {
-      throw new NotFoundError('NOT_FOUND', 'Comment not found.');
-    }
+    if (!comment) throw new NotFoundError('NOT_FOUND', 'Comment not found.');
 
-    // Only the author can delete their own comment
-    if (comment.authorId !== userId) {
-      throw new ForbiddenError('FORBIDDEN', 'You can only delete your own comment');
+    if (comment.author_id !== userId) {
+      throw new ForbiddenError('FORBIDDEN', 'You can only delete your own comments.');
     }
 
     await this.commentRepo.delete(commentId);
@@ -80,17 +69,16 @@ export class CommentService {
 
   async toggleLike(userId: number, commentId: number) {
     const comment = await this.commentRepo.findById(commentId);
-    if (!comment) {
-      throw new NotFoundError('NOT_FOUND', 'Comment not found.');
-    }
+    if (!comment) throw new NotFoundError('NOT_FOUND', 'Comment not found.');
 
-    const hasLiked = comment.likes.includes(userId);
+    const hasLiked = await this.likeRepo.hasLikedComment(commentId, userId);
 
-    // A user cannot like an already liked comment
     if (hasLiked) {
-      return this.commentRepo.removeLike(commentId, userId);
+      await this.likeRepo.removeCommentLike(commentId, userId);
     } else {
-      return this.commentRepo.addLike(commentId, userId);
+      await this.likeRepo.addCommentLike(commentId, userId);
     }
+
+    return this.commentRepo.findById(commentId);
   }
 }
