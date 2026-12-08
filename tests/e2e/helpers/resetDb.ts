@@ -9,7 +9,7 @@ import { TestDatabase } from '../../fixtures/testDatabase';
 export async function resetDb(seed = DEFAULT_SEED): Promise<void> {
   const db = new TestDatabase();
   try {
-    await installInventedMarket(db); // only the first time: the market itself is never reset
+    await installInventedMarket(db.pool); // only the first time: the market itself is never reset
     await new ResetSampleData(new SampleDataGenerator(SizeProfile.TEST, seed)).run(db);
   } finally {
     await db.close();

@@ -1,0 +1,5 @@
+{
+  "//": "Test files are ES modules, like every workspace (so Playwright can load the server code they import).",
+  "private": true,
+  "type": "module"
+}
