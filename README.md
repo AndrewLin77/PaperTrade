@@ -1,30 +1,84 @@
-# Wolfiehood — Team Wizards (CSE 316)
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-dark.svg">
+    <img src="docs/brand/logo.svg" alt="PaperTrade" width="420">
+  </picture>
+</h1>
 
-PERN app for researching real stocks, sharing recommendation lists, and trading with simulated money.
+A full-stack paper-trading platform: research real US stocks, publish rated recommendation lists,
+and trade with $100,000 of simulated money against real daily closing prices.
 
-This page takes you from a fresh clone to the running app. With the quick price import it takes
-about **10 minutes**; with a full year of prices, about **1 hour**, almost all of it waiting on the
-price provider's free-plan limit of 5 requests a minute.
+**Stack:** TypeScript · PostgreSQL · Express · React · Node.js (PERN) · Vite · Vitest · Playwright
 
-## 1. Install the prerequisites
+## Features
+
+- **Markets.** About 5,900 real stocks and ETFs with S&P 500, Dow 30 and NASDAQ membership and
+  sectors. Index summaries computed from closing prices, top movers, sector performance, and a
+  searchable, filterable stock screener.
+- **Stock pages.** Price statistics, 52-week range, 1-month to 1-year returns, and fundamentals
+  (revenue, EPS and more) from each company's latest annual SEC filing.
+- **Paper trading.** Buy and sell at real closing prices with a live order estimate, then track
+  positions, gains and full trade history in a portfolio.
+- **Recommendation lists.** Build lists of stocks rated from Strong Buy to Strong Sell, using an editor
+  with undo/redo. Browse, search, like and comment on other people's lists.
+- **Social and rankings.** Threaded comments on stocks and lists, a Trending page scored from
+  community ratings, and an investor leaderboard with public profiles.
+- **Accounts.** Sign-up and login with bcrypt-hashed passwords, Postgres-backed sessions, avatar
+  uploads, and a guest mode for browsing.
+
+## Engineering highlights
+
+- **Real market data pipeline.** Idempotent importers pull the security universe (NASDAQ Trader,
+  S&P 500 list), daily prices (Massive, formerly Polygon.io) and fundamentals (SEC EDGAR XBRL). Each
+  run is a single transaction that writes nothing on failure. A rate limiter respects the free
+  plan's 5 requests a minute, and the price import can be stopped and resumed: it fetches only the
+  dates it is missing.
+- **Layered API.** Controllers → services → repositories, with a typed error hierarchy, request
+  validation and SQL migrations.
+- **Shared domain rules.** Trading rules, list policy and validators live in one `shared/` package
+  used by the server, the client and the seed generator, so every layer enforces the same rules.
+- **Realistic sample data.** A deterministic, seeded generator creates 500 users, 2,000 lists,
+  20,000 comments, 50,000 trades and 10,000 likes. Every sample trade happens at a real imported
+  price and follows the trading rules.
+- **Tests.** Unit, integration, importer and seed tests (Vitest) run against an invented market with
+  provider-format fixtures, so they need no keys and no network. Playwright end-to-end specs cover
+  each use-case group.
+
+## Background
+
+PaperTrade began as a two-person final project for a full-stack web development course, where I
+designed and built most of the app: the database schema, all three data importers, accounts,
+markets and stock pages, trading and the portfolio, recommendation lists, rankings, sample data,
+and the end-to-end test suite. My teammate built the first version of the server-side comments and
+likes. I now maintain and extend it independently.
+
+---
+
+## Running it locally
+
+From a fresh clone to the running app takes about **10 minutes** with the quick price import, or
+about **1 hour** with a full year of prices, almost all of it waiting on the price provider's
+free-plan limit of 5 requests a minute.
+
+### 1. Install the prerequisites
 
 - **Node.js 20 or later** (https://nodejs.org)
 - **PostgreSQL**, running locally (https://www.postgresql.org/download; developed on version 18).
   You need a user that can create databases; the default `postgres` superuser is fine.
 - **Google Chrome**, only for the end-to-end tests
 
-## 2. Get two keys (about 5 minutes, both free)
+### 2. Get two keys (about 5 minutes, both free)
 
 | Key | How to get it | Used for |
 |-----|---------------|----------|
 | **Massive API key** | Create a free account at https://massive.com (formerly Polygon.io) and copy your API key from your dashboard. The free plan is enough. | Daily stock prices |
-| **SEC EDGAR User-Agent** | Nothing to sign up for. The SEC only asks every program to identify itself with a name and email, e.g. `Jane Grader jane@stonybrook.edu`. | Company fundamentals (revenue, EPS, …) |
+| **SEC EDGAR User-Agent** | Nothing to sign up for. The SEC only asks every program to identify itself with a name and email, e.g. `Jane Doe jane@example.com`. | Company fundamentals (revenue, EPS, …) |
 
-## 3. Clone, install and configure (about 2 minutes)
+### 3. Clone, install and configure (about 2 minutes)
 
 ```bash
-git clone https://github.com/SBU-CSE316-F26/316-FP-Wizards.git
-cd 316-FP-Wizards
+git clone https://github.com/AndrewLin77/PaperTrade.git
+cd PaperTrade
 npm install
 cp .env.example .env          # Windows Command Prompt: copy .env.example .env
 ```
@@ -33,17 +87,17 @@ Open `.env` and fill it in:
 
 | Variable | What to put |
 |----------|-------------|
-| `DATABASE_URL` | `postgres://USER:PASSWORD@localhost:5432/wolfiehood`, with your PostgreSQL user and password. The database is created for you |
-| `TEST_DATABASE_URL` | The same, with a database name containing "test", e.g. `…/wolfiehood_test`. Only the tests use it |
+| `DATABASE_URL` | `postgres://USER:PASSWORD@localhost:5432/papertrade`, with your PostgreSQL user and password. The database is created for you |
+| `TEST_DATABASE_URL` | The same, with a database name containing "test", e.g. `…/papertrade_test`. Only the tests use it |
 | `SESSION_SECRET` | Any long random string |
 | `PORT` | Leave as `4000` |
 | `NODE_ENV` | Leave as `dev` |
 | `MASSIVE_API_KEY` | Your Massive key |
-| `EDGAR_USER_AGENT` | Your name and email, e.g. `Jane Grader jane@stonybrook.edu` |
+| `EDGAR_USER_AGENT` | Your name and email, e.g. `Jane Doe jane@example.com` |
 
 `npm install` may warn that it skipped esbuild's install scripts; that is harmless.
 
-## 4. Load the data
+### 4. Load the data
 
 Run these in order. Each prints what it did and how long it took. If one fails, it writes nothing
 and tells you what to fix, so you can simply run it again.
@@ -62,7 +116,7 @@ high and low, 1-month to 1-year returns) show a dash. To fill them in later, sto
 `npm run import:prices` with no options, and it fetches only the older dates it doesn't have yet. You
 can stop the price import at any time and run it again to continue where it stopped.
 
-## 5. Run it
+### 5. Run it
 
 ```bash
 npm run dev
@@ -74,11 +128,12 @@ Open **http://localhost:5173** (the API runs on port 4000). Log in as one of the
 |-------|----------|
 | joe@shmo.com | 12345678 |
 | jane@doe.com | abcdefgh |
-| any other sample user | wolfiehood |
+| any other sample user | papertrade |
 
 The other 498 sample users' emails have the form `first.last.N@example.com`; the app never shows
-email addresses, so Joe and Jane are the easiest to use. Or choose **Continue as Guest**, or create your own account. Things to try: Markets → find a stock
-→ Trade; Lists → Create List; Trending; Investors.
+email addresses, so Joe and Jane are the easiest to use. Or choose **Continue as Guest**, or create
+your own account. Things to try: Markets → find a stock → Trade; Lists → Create List; Trending;
+Investors.
 
 ## If something goes wrong
 
@@ -133,7 +188,7 @@ npm run test:e2e         # end-to-end tests (Playwright), about 1 minute
   `$env:SEED_FULL='1'; npm test` (then `Remove-Item Env:SEED_FULL`).
 - `npm run build` checks that the client compiles for production.
 
-## Layout
+## Project layout
 
 | Folder    | What lives there |
 |-----------|------------------|

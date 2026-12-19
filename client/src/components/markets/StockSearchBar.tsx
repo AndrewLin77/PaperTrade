@@ -1,7 +1,7 @@
 // StockSearchBar — symbol or name, index, sector, type, min and max price, Search and Clear (spec 2.8).
 // It edits a draft; nothing is searched until ENTER in a text field or the Search button.
 import type { FormEvent } from 'react';
-import { INDEXES, SECURITY_TYPES, type IndexKey, type SecurityType, type StockQuery } from '@wolfiehood/shared';
+import { INDEXES, SECURITY_TYPES, type IndexKey, type SecurityType, type StockQuery } from '@papertrade/shared';
 
 interface Props {
   draft: StockQuery;

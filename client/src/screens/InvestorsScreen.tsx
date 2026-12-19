@@ -7,7 +7,7 @@ import {
   investorQueryString,
   readInvestorQuery,
   type InvestorSort,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { rankingApi } from '../api/rankingApi';
 import { usePagedQuery } from '../hooks/usePagedQuery';
 import { useSearchParamsState } from '../hooks/useSearchParamsState';

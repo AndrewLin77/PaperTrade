@@ -1,7 +1,7 @@
 // InvestorSearchBar — text from a user name, Search and Clear (spec 2.28). Nothing is searched until
 // ENTER or the Search button.
 import type { FormEvent } from 'react';
-import { INVESTOR_QUERY_MAX } from '@wolfiehood/shared';
+import { INVESTOR_QUERY_MAX } from '@papertrade/shared';
 
 interface Props {
   draft: string;

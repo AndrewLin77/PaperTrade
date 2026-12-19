@@ -1,6 +1,6 @@
 // RankingController — GET /trending, /investors, /investors/:id. Open to guests; a logged-in viewer
 // also gets their own rank, and always sees their own portfolio on their profile.
-import { readInvestorQuery } from '@wolfiehood/shared';
+import { readInvestorQuery } from '@papertrade/shared';
 import { optionalAuth } from '../middleware/optionalAuth';
 import type { RankingService } from '../services/RankingService';
 import { BaseController } from './BaseController';

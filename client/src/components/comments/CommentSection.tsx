@@ -3,7 +3,7 @@
 // deleting and liking never reload or reorder what is on screen. A guest sees the comments and a note to log in.
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { COMMENT_SORTS, DEFAULT_COMMENT_SORT, type CommentSort, type CommentThreadView } from '@wolfiehood/shared';
+import { COMMENT_SORTS, DEFAULT_COMMENT_SORT, type CommentSort, type CommentThreadView } from '@papertrade/shared';
 import { commentsApi, type CommentTargetRef } from '../../api/commentsApi';
 import { ApiError } from '../../api/ApiClient';
 import { useAuth } from '../../state/AuthContext';

@@ -1,7 +1,7 @@
 // CommentComposer — a text box with its button: "Add a comment" / Post (Figure 3.8), and reused for
 // Reply and for editing (Save / Cancel). Blank or over-long text is refused here, and again by the server.
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
-import { LIMITS, validateComment } from '@wolfiehood/shared';
+import { LIMITS, validateComment } from '@papertrade/shared';
 import { ApiError } from '../../api/ApiClient';
 import { count } from '../../lib/format';
 

@@ -2,7 +2,7 @@
 // all are proper. Creating the account does not log in: the user goes to Log In (spec 2.1).
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { validateAvatar, validateCreateAccount } from '@wolfiehood/shared';
+import { validateAvatar, validateCreateAccount } from '@papertrade/shared';
 import { ApiError } from '../api/ApiClient';
 import { authApi } from '../api/authApi';
 import { useAuth } from '../state/AuthContext';

@@ -1,5 +1,5 @@
 // UserRepository — users and user_avatars.
-import type { Me } from '@wolfiehood/shared';
+import type { Me } from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
 const ME_COLUMNS = `id, email::text AS email, username, share_portfolio AS "sharePortfolio", avatar_version AS "avatarVersion"`;

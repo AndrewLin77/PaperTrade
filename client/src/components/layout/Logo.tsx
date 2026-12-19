@@ -1,19 +1,12 @@
-// Logo — the wolf image and "Wolfiehood" in script; goes to the Welcome Screen (Figure 3.1).
-// The image is client/public/wolfie-logo.png; if it is missing, only the name shows.
-import { useState } from 'react';
+// Logo — the paper-plane mark and "papertrade" wordmark (docs/brand); goes to the Welcome Screen.
+// The header sits on a dark bar, so it uses the dark-background variants from client/public.
 import { Link } from 'react-router-dom';
-
-export function WolfImage({ className }: { className: string }) {
-  const [missing, setMissing] = useState(false);
-  if (missing) return null;
-  return <img className={className} src="/wolfie-logo.png" alt="" onError={() => setMissing(true)} />;
-}
 
 export default function Logo() {
   return (
-    <Link to="/" className="logo" aria-label="Wolfiehood home">
-      <WolfImage className="logo-image" />
-      <span className="logo-text">Wolfiehood</span>
+    <Link to="/" className="logo" aria-label="PaperTrade home">
+      <img className="logo-image" src="/logo-mark-dark.svg" alt="" />
+      <img className="logo-wordmark" src="/logo-wordmark-dark.svg" alt="" />
     </Link>
   );
 }

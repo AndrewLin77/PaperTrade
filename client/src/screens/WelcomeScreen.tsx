@@ -1,14 +1,12 @@
 // WelcomeScreen — Create Account, Log In, or Continue as Guest (spec 2.5, Figure 3.1).
 import { Link } from 'react-router-dom';
 import { useAuth } from '../state/AuthContext';
-import { WolfImage } from '../components/layout/Logo';
 
 export default function WelcomeScreen() {
   const { status, user } = useAuth();
   return (
     <section className="welcome">
-      <WolfImage className="welcome-image" />
-      <h1 className="welcome-title">Wolfiehood</h1>
+      <h1 className="welcome-title"><img className="welcome-logo" src="/logo.svg" alt="PaperTrade" /></h1>
       <p className="welcome-tagline">
         Research real stocks, share what you recommend, and trade with $100,000 of simulated money.
         No real money ever changes hands.

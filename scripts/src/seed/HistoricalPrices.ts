@@ -1,6 +1,6 @@
 // HistoricalPrices — tradingDays(from, to), close(secId, day). The real imported closes the sample trades
 // fill at (spec 2.35), held in memory so the simulation never queries the database per trade.
-import type { Queryable } from '@wolfiehood/server/db/Database';
+import type { Queryable } from '@papertrade/server/db/Database';
 
 export class HistoricalPrices {
   /** Every date with prices, oldest first. A "day" below is an index into this array. */

@@ -1,7 +1,7 @@
 // RatingsCard — "What N lists say": published lists per rating, the average target price and a link
 // to those lists (Figure 3.8, spec 2.10). Drafts never count.
 import { Link } from 'react-router-dom';
-import { RATINGS, RATING_LABEL, type StockDetail } from '@wolfiehood/shared';
+import { RATINGS, RATING_LABEL, type StockDetail } from '@papertrade/shared';
 import { money } from '../../lib/format';
 
 export default function RatingsCard({ stock }: { stock: StockDetail }) {

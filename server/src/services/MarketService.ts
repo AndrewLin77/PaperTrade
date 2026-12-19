@@ -12,7 +12,7 @@ import {
   type StockDetail,
   type StockQuery,
   type StockRow,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { NotFoundError, ValidationError } from '../errors/AppError';
 import type { SecurityRepository } from '../repositories/SecurityRepository';
 

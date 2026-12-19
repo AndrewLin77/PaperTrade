@@ -2,7 +2,7 @@
 // (Figures 3.13–3.15, spec 2.15–2.18). ?edit=1 opens the Edit List Modal (used right after Create List).
 import { useEffect, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ListPolicy, type ListDetail } from '@wolfiehood/shared';
+import { ListPolicy, type ListDetail } from '@papertrade/shared';
 import { listsApi } from '../api/listsApi';
 import { ApiError } from '../api/ApiClient';
 import { usePagedQuery } from '../hooks/usePagedQuery';

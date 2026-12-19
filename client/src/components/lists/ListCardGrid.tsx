@@ -1,6 +1,6 @@
 // ListCardGrid — the Lists Screen's cards, two to a row (Figures 3.11, 3.12).
 import type { ReactNode } from 'react';
-import type { ListCardView } from '@wolfiehood/shared';
+import type { ListCardView } from '@papertrade/shared';
 import ListCard from './ListCard';
 
 export default function ListCardGrid({ lists, empty }: { lists: ListCardView[]; empty: ReactNode }) {

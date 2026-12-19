@@ -1,5 +1,5 @@
 // ReturnsCard — return over 1W, 1M, 3M, 6M and 1Y (Figure 3.8). Too little history → a dash and a note.
-import { RETURN_RANGES, type StockDetail } from '@wolfiehood/shared';
+import { RETURN_RANGES, type StockDetail } from '@papertrade/shared';
 import { signedPct, tone } from '../../lib/format';
 
 export default function ReturnsCard({ stock }: { stock: StockDetail }) {

@@ -1,8 +1,8 @@
 /* Styles follow the spec's mockups (docs/mockups/fig-3.*.png). */
 :root {
-  --brand: #990000;
-  --brand-dark: #7d0000;
-  --brand-active: #6e0000;
+  --brand: #0f2a3d;
+  --brand-dark: #0a1e2c;
+  --brand-active: #07161f;
   --bg: #f1f0ee;
   --card: #ffffff;
   --text: #1f1f1f;
@@ -42,9 +42,8 @@ main { max-width: 1160px; margin: 0 auto; padding: 20px 20px 64px; }
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
 }
 .logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; }
-/* The figures show the wolf with a white outline; drop-shadows draw it around the transparent PNG. */
-.logo-image { height: 40px; width: auto; filter: drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff); }
-.logo-text { font-family: var(--script); font-size: 27px; line-height: 1; white-space: nowrap; }
+.logo-image { height: 34px; width: auto; }
+.logo-wordmark { height: 26px; width: auto; margin-top: 2px; }
 .nav-buttons { display: flex; gap: 4px; flex: 1; overflow-x: auto; }
 .nav-button {
   color: #fff; text-decoration: none; font-weight: 600; font-size: 14px;
@@ -92,7 +91,7 @@ main { max-width: 1160px; margin: 0 auto; padding: 20px 20px 64px; }
 .btn:disabled { cursor: not-allowed; }
 .btn-primary { background: var(--brand); color: #fff; }
 .btn-primary:hover:not(:disabled) { background: var(--brand-dark); }
-.btn-primary:disabled { background: #d58d8d; }
+.btn-primary:disabled { background: #8a99a6; }
 .btn-secondary { background: #fff; color: var(--text); border-color: var(--border); }
 .btn-secondary:hover:not(:disabled) { background: #f6f5f3; }
 .btn-secondary:disabled { color: #9a9a9a; }
@@ -138,8 +137,8 @@ main { max-width: 1160px; margin: 0 auto; padding: 20px 20px 64px; }
 
 /* ---------- Welcome (Figure 3.1) ---------- */
 .welcome { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 40px; }
-.welcome-image { width: 270px; height: auto; margin-bottom: -6px; filter: drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff); }
-.welcome-title { font-family: var(--script); font-weight: 400; font-size: 52px; color: var(--brand); line-height: 1.1; }
+.welcome-logo { display: block; width: 440px; max-width: 85vw; height: auto; margin: 8px 0 4px; }
+.welcome-title { margin: 0; line-height: 0; }
 .welcome-tagline { max-width: 540px; margin: 8px 0 16px; font-size: 17px; line-height: 1.6; color: var(--muted); }
 .welcome-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
 .welcome-actions .btn { height: 44px; padding: 0 20px; font-size: 15px; }
@@ -446,7 +445,7 @@ select.input { padding-right: 6px; }
   .stock-header-price { flex-wrap: wrap; }
   .page-head { flex-direction: column; gap: 2px; }
   .title-bar { gap: 10px; padding: 0 12px; }
-  .logo-text { display: none; }
+  .logo-wordmark { display: none; }
   .menu { right: 0; }
   .profile-header { flex-wrap: wrap; }
   .profile-return { align-items: flex-start; text-align: left; }

@@ -1,4 +1,4 @@
--- Wolfiehood schema (design doc §1 Data Diagram)
+-- PaperTrade schema (design doc §1 Data Diagram)
 CREATE EXTENSION IF NOT EXISTS citext;
 
 CREATE TYPE security_type AS ENUM ('stock', 'etf');

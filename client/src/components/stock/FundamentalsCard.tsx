@@ -1,6 +1,6 @@
 // FundamentalsCard — revenue, net income, EPS, assets, liabilities, equity from the latest annual
 // report (Figure 3.8). ETFs and some stocks have none: the card says so instead.
-import type { StockDetail } from '@wolfiehood/shared';
+import type { StockDetail } from '@papertrade/shared';
 import { compactMoney, money } from '../../lib/format';
 import { StatGrid } from './StatsCard';
 

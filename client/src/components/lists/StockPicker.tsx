@@ -1,7 +1,7 @@
 // StockPicker — "Add a stock": type a symbol or name, choose from the matches (Figure 3.14).
 // Stocks already in the list are shown but can't be chosen again. Arrow keys move, ENTER chooses.
 import { useEffect, useId, useState, type KeyboardEvent } from 'react';
-import { EMPTY_STOCK_QUERY, type StockRow } from '@wolfiehood/shared';
+import { EMPTY_STOCK_QUERY, type StockRow } from '@papertrade/shared';
 import { marketApi } from '../../api/marketApi';
 
 interface Props {

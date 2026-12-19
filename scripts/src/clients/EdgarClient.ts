@@ -36,7 +36,7 @@ export class EdgarClient extends MarketDataClient {
   ) {
     super(http, userAgent.trim());
     if (!/\S+@\S+/.test(userAgent)) {
-      throw new Error('EDGAR_USER_AGENT is not set in .env. The SEC requires a name and contact email, e.g. "Wolfiehood Team you@example.com".');
+      throw new Error('EDGAR_USER_AGENT is not set in .env. The SEC requires a name and contact email, e.g. "PaperTrade Team you@example.com".');
     }
   }
 

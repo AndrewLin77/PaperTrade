@@ -1,7 +1,7 @@
 // TradeModal — Buy or Sell a whole number of shares at the latest close (Figure 3.9, spec 2.11).
 // The estimate and early warnings come from TradeEstimator; the server re-checks and has the final word.
 import { useEffect, useId, useMemo, useState, type FormEvent } from 'react';
-import type { OrderResult, Side, TradeAccount } from '@wolfiehood/shared';
+import type { OrderResult, Side, TradeAccount } from '@papertrade/shared';
 import { portfolioApi } from '../api/portfolioApi';
 import { ApiError } from '../api/ApiClient';
 import { TradeEstimator } from '../lib/TradeEstimator';

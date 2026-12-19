@@ -1,5 +1,5 @@
 // portfolioApi — portfolio, trades, account (for the Trade Modal), placeOrder, startOver.
-import type { OrderRequest, OrderResult, Page, PortfolioView, TradeAccount, TradeRow } from '@wolfiehood/shared';
+import type { OrderRequest, OrderResult, Page, PortfolioView, TradeAccount, TradeRow } from '@papertrade/shared';
 import { api } from './ApiClient';
 
 export const portfolioApi = {

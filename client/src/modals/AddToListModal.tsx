@@ -1,7 +1,7 @@
 // AddToListModal — put this stock, with a rating, at the end of one of your drafts or a new one (spec 2.16).
 // Drafts are listed most recently saved first. Published lists can't change, so they aren't offered.
 import { useEffect, useId, useState, type FormEvent } from 'react';
-import { RATINGS, RATING_LABEL, type DraftSummary, type Rating } from '@wolfiehood/shared';
+import { RATINGS, RATING_LABEL, type DraftSummary, type Rating } from '@papertrade/shared';
 import { listsApi } from '../api/listsApi';
 import { ApiError } from '../api/ApiClient';
 import { count, dateTime } from '../lib/format';

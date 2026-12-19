@@ -18,7 +18,7 @@ import { installInventedMarket } from '../fixtures/inventedMarket';
 import { TestDatabase, testDatabaseUrl } from '../fixtures/testDatabase';
 
 const FIXTURES = fileURLToPath(new URL('../fixtures/edgar/', import.meta.url));
-const UA = 'Wolfiehood Tests tests@example.com';
+const UA = 'PaperTrade Tests tests@example.com';
 const TODAY = new Date('2026-12-08T12:00:00Z');
 const quiet = { log: () => {}, warn: () => {} };
 const noWait = async () => {};
@@ -40,7 +40,7 @@ function fakeSec(overrides: Record<string, () => Response> = {}) {
 
 describe('EdgarClient', () => {
   it('refuses to run without a User-Agent naming someone, and sends it on every request', async () => {
-    for (const ua of ['', '   ', 'Wolfiehood']) expect(() => new EdgarClient(ua)).toThrow(/EDGAR_USER_AGENT/);
+    for (const ua of ['', '   ', 'PaperTrade']) expect(() => new EdgarClient(ua)).toThrow(/EDGAR_USER_AGENT/);
     const { http, calls } = fakeSec();
     const edgar = new EdgarClient(UA, http, noWait);
     await edgar.frame('us-gaap', 'Revenues', 'USD', 'CY2025');

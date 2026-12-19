@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="285 225 195 195" role="img" aria-label="PaperTrade">
+  <title>PaperTrade</title>
+  <rect x="285" y="225" width="195" height="195" rx="44" fill="#0f2a3d"/>
+  <g transform="translate(382.5 322.5) scale(0.82) translate(-382.5 -322.5)"><g>
+    <path d="M313 391 L361 345" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" stroke-dasharray="4 15"/>
+    <path d="M347 297 L453 252 L385 315 Z" fill="#22c55e"/>
+    <path d="M385 315 L453 252 L407 362 Z" fill="#18803a"/>
+    <path d="M385 315 L398 326 L407 362 Z" fill="#11612b"/>
+  </g></g>
+</svg>

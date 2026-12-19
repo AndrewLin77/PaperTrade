@@ -1,5 +1,5 @@
 // rankingApi — trending, investors, investor.
-import { investorQueryString, type InvestorPage, type InvestorProfile, type InvestorQuery, type Trending } from '@wolfiehood/shared';
+import { investorQueryString, type InvestorPage, type InvestorProfile, type InvestorQuery, type Trending } from '@papertrade/shared';
 import { api } from './ApiClient';
 
 export const rankingApi = {

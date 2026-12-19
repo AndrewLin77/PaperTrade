@@ -1,7 +1,7 @@
 // ProfileLists — an investor's published lists, newest first; each opens its List Screen (spec 2.30).
 // Drafts never reach the client: the server only sends published lists.
 import { Link } from 'react-router-dom';
-import { ListPolicy, type ListSummary } from '@wolfiehood/shared';
+import { ListPolicy, type ListSummary } from '@papertrade/shared';
 import { count } from '../../lib/format';
 
 export default function ProfileLists({ lists, self }: { lists: ListSummary[]; self: boolean }) {

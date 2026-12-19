@@ -1,6 +1,6 @@
 // ImportScript — Template Method: fetch → transform → save (one transaction) → report.
 // Everything is downloaded before the database is touched, so a failed download leaves existing data alone.
-import type { Database, Tx } from '@wolfiehood/server/db/Database';
+import type { Database, Tx } from '@papertrade/server/db/Database';
 
 export type Stats = Record<string, number | string>;
 

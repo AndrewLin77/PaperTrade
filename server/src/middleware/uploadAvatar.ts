@@ -3,7 +3,7 @@
 // nothing but a real image is ever stored and served back to other users.
 import multer from 'multer';
 import type { RequestHandler } from 'express';
-import { LIMITS } from '@wolfiehood/shared';
+import { LIMITS } from '@papertrade/shared';
 import { ValidationError } from '../errors/AppError';
 
 const parse = multer({

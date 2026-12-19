@@ -2,7 +2,7 @@
 // cannot change. Complete and Cancel both return to the previous screen (spec 2.3, 2.31).
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { validateAvatar, validateEditAccount, type Me } from '@wolfiehood/shared';
+import { validateAvatar, validateEditAccount, type Me } from '@papertrade/shared';
 import { ApiError } from '../api/ApiClient';
 import { authApi } from '../api/authApi';
 import { useAuth } from '../state/AuthContext';

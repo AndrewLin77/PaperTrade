@@ -1,6 +1,6 @@
 // DescriptionField — the list's description in the Edit List Modal, with its character limit.
 import { useId } from 'react';
-import { LIMITS } from '@wolfiehood/shared';
+import { LIMITS } from '@papertrade/shared';
 import { count } from '../../lib/format';
 
 interface Props {

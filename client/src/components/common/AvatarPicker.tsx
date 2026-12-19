@@ -1,6 +1,6 @@
 // AvatarPicker — avatar preview beside its label and a file chooser (Figures 3.3, 3.4).
 import { useEffect, useId, useState } from 'react';
-import { AVATAR_TYPES } from '@wolfiehood/shared';
+import { AVATAR_TYPES } from '@papertrade/shared';
 import Avatar, { type AvatarUser } from './Avatar';
 
 interface Props {

@@ -10,7 +10,7 @@ import {
   type InvestorQuery,
   type InvestorRow,
   type Trending,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { NotFoundError } from '../errors/AppError';
 import type { BoardRow, RankingRepository } from '../repositories/RankingRepository';
 import type { SecurityRepository } from '../repositories/SecurityRepository';

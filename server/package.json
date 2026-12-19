@@ -1,5 +1,5 @@
 {
-  "name": "@wolfiehood/server",
+  "name": "@papertrade/server",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -10,7 +10,7 @@
     "db:schema:test": "tsx src/db/applySchema.ts --test"
   },
   "dependencies": {
-    "@wolfiehood/shared": "*",
+    "@papertrade/shared": "*",
     "connect-pg-simple": "^10.0.0",
     "dotenv": "^16.4.5",
     "express": "^4.21.0",

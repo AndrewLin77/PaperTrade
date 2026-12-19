@@ -1,5 +1,5 @@
 {
-  "name": "@wolfiehood/client",
+  "name": "@papertrade/client",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -9,7 +9,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@wolfiehood/shared": "*",
+    "@papertrade/shared": "*",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.28.0"

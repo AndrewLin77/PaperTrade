@@ -10,7 +10,7 @@ export class HttpError extends Error {
 export abstract class MarketDataClient {
   constructor(
     protected readonly http: Fetch = fetch,
-    protected readonly userAgent = 'Wolfiehood/0.1 (CSE316 student project)',
+    protected readonly userAgent = 'PaperTrade/0.1',
     protected readonly timeoutMs = 60_000,
   ) {}
 

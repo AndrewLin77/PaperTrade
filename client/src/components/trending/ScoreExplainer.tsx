@@ -1,5 +1,5 @@
 // ScoreExplainer — "How the score works", in plain language (spec 2.22).
-import { RATINGS, RATING_LABEL, RATING_SCORE } from '@wolfiehood/shared';
+import { RATINGS, RATING_LABEL, RATING_SCORE } from '@papertrade/shared';
 
 const points = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0');
 

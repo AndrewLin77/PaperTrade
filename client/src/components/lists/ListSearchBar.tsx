@@ -1,7 +1,7 @@
 // ListSearchBar — list name, owner's user name, a symbol the list contains, Search and Clear (spec 2.19).
 // Nothing is searched until ENTER or the Search button; lists must meet every criterion given.
 import type { FormEvent } from 'react';
-import { LIMITS } from '@wolfiehood/shared';
+import { LIMITS } from '@papertrade/shared';
 
 export interface ListSearchDraft {
   name: string;

@@ -1,7 +1,7 @@
 // HoldingsTable — what an investor holds, largest first, valued at the latest close (spec 2.30).
 // Read-only: unlike the Portfolio Screen there is nothing to sell here.
 import { Link } from 'react-router-dom';
-import type { PositionView } from '@wolfiehood/shared';
+import type { PositionView } from '@papertrade/shared';
 import { count, money, signedPct, tone } from '../../lib/format';
 
 interface Props {

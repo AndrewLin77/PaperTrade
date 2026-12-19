@@ -3,7 +3,7 @@
 // text by React, never as HTML, so a "<script>" in a comment is shown, not run.
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import type { CommentView } from '@wolfiehood/shared';
+import type { CommentView } from '@papertrade/shared';
 import { commentsApi } from '../../api/commentsApi';
 import { ApiError } from '../../api/ApiClient';
 import { useAuth } from '../../state/AuthContext';

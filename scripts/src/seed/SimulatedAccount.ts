@@ -1,6 +1,6 @@
 // SimulatedAccount — cash, positions, trades; buy/sell via shared TradingRules. Because every sample trade
 // goes through the same rules as a real order, cash and positions always agree with trade history (spec 2.35).
-import { START_CASH, TradingRules, type Holding, type Side } from '@wolfiehood/shared';
+import { START_CASH, TradingRules, type Holding, type Side } from '@papertrade/shared';
 
 export interface SimulatedTrade {
   securityId: number;

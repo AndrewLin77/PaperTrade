@@ -1,5 +1,5 @@
 // MarketController — GET /market/overview, /market/sectors, /stocks, /stocks/:symbol. Open to guests.
-import { readStockQuery } from '@wolfiehood/shared';
+import { readStockQuery } from '@papertrade/shared';
 import type { MarketService } from '../services/MarketService';
 import { BaseController } from './BaseController';
 

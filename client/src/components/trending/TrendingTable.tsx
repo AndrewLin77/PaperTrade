@@ -1,7 +1,7 @@
 // TrendingTable — the top 25 stocks by score: rank, symbol, score, investors, bullish, bearish, price
 // and day change (spec 2.22). A symbol opens its Stock Screen.
 import { Link } from 'react-router-dom';
-import type { TrendingRow } from '@wolfiehood/shared';
+import type { TrendingRow } from '@papertrade/shared';
 import { count, money, signedPct, tone } from '../../lib/format';
 
 const signed = (n: number) => (n > 0 ? `+${count(n)}` : n < 0 ? `−${count(-n)}` : '0');

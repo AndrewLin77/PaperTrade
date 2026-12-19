@@ -1,5 +1,5 @@
 // commentsApi — page, post, reply, edit, remove, like, unlike, for comments on a stock or a list.
-import type { CommentLikeState, CommentPage, CommentSort, CommentView } from '@wolfiehood/shared';
+import type { CommentLikeState, CommentPage, CommentSort, CommentView } from '@papertrade/shared';
 import { api } from './ApiClient';
 
 /** What the comments are on: a stock (by symbol) or a list (by id). */

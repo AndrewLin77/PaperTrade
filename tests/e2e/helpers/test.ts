@@ -4,7 +4,7 @@ import { test as base, expect, type APIResponse, type Browser, type Page } from 
 import { resetDb } from './resetDb';
 import { TestDatabase } from '../../fixtures/testDatabase';
 
-/** The sample accounts (scripts/src/seed/SampleDataGenerator.ts). Every other sample user's password is "wolfiehood". */
+/** The sample accounts (scripts/src/seed/SampleDataGenerator.ts). Every other sample user's password is "papertrade". */
 export const JOE = { email: 'joe@shmo.com', password: '12345678', username: 'Joe Shmo' } as const;
 export const JANE = { email: 'jane@doe.com', password: 'abcdefgh', username: 'Jane Doe' } as const;
 export type Account = { email: string; password: string };

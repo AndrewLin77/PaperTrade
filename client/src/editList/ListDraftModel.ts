@@ -1,6 +1,6 @@
 // ListDraftModel — the Edit List Modal's working copy: name, description and items. Immutable: every change
 // returns a new draft, so React re-renders and a Transaction can undo by keeping the old values.
-import type { ListContent, ListDetail, Rating } from '@wolfiehood/shared';
+import type { ListContent, ListDetail, Rating } from '@papertrade/shared';
 
 export interface DraftRow {
   securityId: number;

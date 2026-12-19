@@ -1,7 +1,7 @@
 // RankingRepository — trending (current_opinions), leaderboard. Everything is computed from the live
 // tables at the moment of the request (spec 2.22: "not a nightly calculation"); with the full sample
 // data each query takes a few milliseconds, because positions and published list items are small.
-import type { InvestorSort, ListSummary } from '@wolfiehood/shared';
+import type { InvestorSort, ListSummary } from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
 export interface TrendingStock {

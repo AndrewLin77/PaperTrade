@@ -1,7 +1,7 @@
 // PriceImporter (spec 2.33) — one date per request, newest first. Each date is saved together with its
 // import_dates row in one transaction, so a run that is killed (or a laptop that sleeps) resumes where it stopped.
-import type { Database } from '@wolfiehood/server/db/Database';
-import { rebuildSnapshots } from '@wolfiehood/server/db/snapshots';
+import type { Database } from '@papertrade/server/db/Database';
+import { rebuildSnapshots } from '@papertrade/server/db/snapshots';
 import { MassiveRefusedError, type Bar, type MassiveClient } from '../clients/MassiveClient';
 import { addDays, todayInNewYork, weekdaysDesc } from './dates';
 

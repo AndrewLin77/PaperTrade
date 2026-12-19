@@ -1,7 +1,7 @@
 // ResetSampleData — TRUNCATE users ... CASCADE, then generator.run() (spec 2.36). One transaction: if
 // generating fails, the old data is still there. Market data (securities, prices, snapshots,
 // fundamentals) is never touched, because none of those tables refers to a user.
-import type { Database } from '@wolfiehood/server/db/Database';
+import type { Database } from '@papertrade/server/db/Database';
 import type { SampleDataGenerator } from './SampleDataGenerator';
 import type { SampleCounts } from './SizeProfile';
 

@@ -12,7 +12,7 @@ import {
   type ListContent,
   type ListItemView,
   type ListSort,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
 /** Who owns a list and whether it is published: all ListPolicy needs. */

@@ -1,5 +1,5 @@
 // ReplyBox — the box that opens under a comment when Reply is clicked (spec 2.24).
-import type { CommentView } from '@wolfiehood/shared';
+import type { CommentView } from '@papertrade/shared';
 import { commentsApi, type CommentTargetRef } from '../../api/commentsApi';
 import CommentComposer from './CommentComposer';
 

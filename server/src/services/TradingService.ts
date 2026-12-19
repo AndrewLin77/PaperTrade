@@ -11,7 +11,7 @@ import {
   type Side,
   type TradeAccount,
   type TradeRow,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import type { Database } from '../db/Database';
 import { AuthError, NotFoundError, RuleViolation, ValidationError } from '../errors/AppError';
 import type { PortfolioRepository } from '../repositories/PortfolioRepository';

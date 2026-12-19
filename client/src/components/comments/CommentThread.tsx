@@ -1,6 +1,6 @@
 // CommentThread — a top-level comment, its replies indented beneath it (oldest first), and the reply box.
 import { useState } from 'react';
-import type { CommentThreadView, CommentView } from '@wolfiehood/shared';
+import type { CommentThreadView, CommentView } from '@papertrade/shared';
 import type { CommentTargetRef } from '../../api/commentsApi';
 import CommentItem from './CommentItem';
 import ReplyBox from './ReplyBox';

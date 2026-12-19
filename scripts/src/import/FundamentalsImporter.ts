@@ -6,7 +6,7 @@
 // Fiscal years end at different times: a company's figures all come from its newest annual period, and
 // its balance sheet from the quarter frame nearest that period's end. A company with no figures gets no
 // row. The table is replaced in one transaction, after everything has been downloaded.
-import type { Database, Tx } from '@wolfiehood/server/db/Database';
+import type { Database, Tx } from '@papertrade/server/db/Database';
 import { normalizeTicker, type EdgarClient, type EdgarFact } from '../clients/EdgarClient';
 import { ImportScript, type Stats } from './ImportScript';
 

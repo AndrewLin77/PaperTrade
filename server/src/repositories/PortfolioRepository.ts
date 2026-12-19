@@ -1,6 +1,6 @@
 // PortfolioRepository — cash, positions and trades. The order-filling methods are meant to run inside
 // one transaction (withTx), after lockCash() has locked the user's row.
-import { START_CASH, TRADE_PAGE_SIZE, type Holding, type Side, type TradeRow } from '@wolfiehood/shared';
+import { START_CASH, TRADE_PAGE_SIZE, type Holding, type Side, type TradeRow } from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
 /** A security as an order sees it: its id and the latest close the server will fill at. */

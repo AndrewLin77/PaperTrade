@@ -1,6 +1,6 @@
 // ListController — GET/POST /lists, GET /lists/drafts, POST /lists/drafts/items, GET/PUT/DELETE /lists/:id,
 // publish, copy, like. Reading is open to guests (published lists only); everything else needs a login.
-import { readListQuery } from '@wolfiehood/shared';
+import { readListQuery } from '@papertrade/shared';
 import { optionalAuth } from '../middleware/optionalAuth';
 import { requireAuth } from '../middleware/requireAuth';
 import type { ListService } from '../services/ListService';

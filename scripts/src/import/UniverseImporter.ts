@@ -1,5 +1,5 @@
 // UniverseImporter (spec 2.32) — all NASDAQ-listed securities, plus S&P 500 and Dow 30 members listed elsewhere.
-import type { Database, Tx } from '@wolfiehood/server/db/Database';
+import type { Database, Tx } from '@papertrade/server/db/Database';
 import { NasdaqTraderClient, type SymbolRow } from '../clients/NasdaqTraderClient';
 import { Sp500CsvClient, type Sp500Row } from '../clients/Sp500CsvClient';
 import { DOW30 } from './dow30';

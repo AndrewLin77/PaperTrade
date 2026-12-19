@@ -1,6 +1,6 @@
 // StatsCard — open, day range, volume, 52 week range, average volume, market cap, P/E (Figure 3.8).
 // Anything missing shows a dash, with a short note saying why (spec 2.10).
-import type { StockDetail } from '@wolfiehood/shared';
+import type { StockDetail } from '@papertrade/shared';
 import { compact, compactMoney, date, money, ratio } from '../../lib/format';
 
 export function StatGrid({ items }: { items: [string, string][] }) {

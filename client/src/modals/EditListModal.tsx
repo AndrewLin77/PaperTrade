@@ -2,7 +2,7 @@
 // Cancel, Save Draft or Publish (Figure 3.14, spec 2.15). Every change is a Transaction on a fresh
 // TransactionStack, so Cancel leaves the saved draft exactly as it was. The server re-checks everything.
 import { useCallback, useId, useMemo, useState, type KeyboardEvent } from 'react';
-import { LIMITS, ListPolicy, type ListDetail, type StockRow } from '@wolfiehood/shared';
+import { LIMITS, ListPolicy, type ListDetail, type StockRow } from '@papertrade/shared';
 import { listsApi } from '../api/listsApi';
 import { ApiError } from '../api/ApiClient';
 import { ListDraftModel, type ListDraft, type RowField } from '../editList/ListDraftModel';

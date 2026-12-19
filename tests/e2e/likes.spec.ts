@@ -39,7 +39,7 @@ test('Lists sorted by likes move when a list is liked', async ({ page, browser }
   const likers = await sql<{ email: string }>("SELECT email FROM users WHERE id <> $1 AND email NOT IN ('joe@shmo.com') ORDER BY id LIMIT $2", [jane, max + 1]);
   expect(likers.length).toBe(max + 1);
   for (const { email } of likers) {
-    const p = await otherUser(browser, { email, password: 'wolfiehood' });
+    const p = await otherUser(browser, { email, password: 'papertrade' });
     expect((await p.request.put(`/api/lists/${id}/like`)).ok()).toBe(true);
     await p.context().close();
   }

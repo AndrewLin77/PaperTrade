@@ -6,7 +6,7 @@ import {
   type StockDetail,
   type StockQuery,
   type StockRow,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { api } from './ApiClient';
 
 export const marketApi = {

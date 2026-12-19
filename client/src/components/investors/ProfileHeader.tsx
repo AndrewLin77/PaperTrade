@@ -1,6 +1,6 @@
 // ProfileHeader — avatar, name, and either total return with leaderboard rank or "Private" (spec 2.30, 2.31).
 import { Link } from 'react-router-dom';
-import { START_CASH, type InvestorProfile } from '@wolfiehood/shared';
+import { START_CASH, type InvestorProfile } from '@papertrade/shared';
 import { count, money, ordinal, signedPct, tone } from '../../lib/format';
 import Avatar from '../common/Avatar';
 

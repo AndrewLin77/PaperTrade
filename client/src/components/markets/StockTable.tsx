@@ -1,6 +1,6 @@
 // StockTable — one page of Find Stocks results; a symbol opens its Stock Screen (Figure 3.6).
 import { Link } from 'react-router-dom';
-import type { StockRow } from '@wolfiehood/shared';
+import type { StockRow } from '@papertrade/shared';
 import { DASH, compact, money, signedPct, tone } from '../../lib/format';
 
 export default function StockTable({ rows }: { rows: StockRow[] }) {

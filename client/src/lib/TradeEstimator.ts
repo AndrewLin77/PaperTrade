@@ -1,6 +1,6 @@
 // TradeEstimator — wraps the shared TradingRules for the Trade Modal's estimate and early warnings.
 // It uses the same arithmetic as the server, but the server decides: it re-checks everything.
-import { TradingRules, parseShares, type Holding, type Side } from '@wolfiehood/shared';
+import { TradingRules, parseShares, type Holding, type Side } from '@papertrade/shared';
 
 export interface Estimate {
   /** The parsed share count, or null while the field is empty or invalid. */

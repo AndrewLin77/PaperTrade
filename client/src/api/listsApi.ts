@@ -9,7 +9,7 @@ import {
   type ListDetail,
   type ListQuery,
   type Page,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { api } from './ApiClient';
 
 const path = (id: number) => `/lists/${encodeURIComponent(String(id))}`;

@@ -1,6 +1,6 @@
 // MoverTable — five stocks with price and day change: top gainers, top losers or most active (Figure 3.6).
 import { Link } from 'react-router-dom';
-import type { Mover } from '@wolfiehood/shared';
+import type { Mover } from '@papertrade/shared';
 import { money, signedPct, tone } from '../../lib/format';
 
 export default function MoverTable({ title, movers }: { title: string; movers: Mover[] }) {

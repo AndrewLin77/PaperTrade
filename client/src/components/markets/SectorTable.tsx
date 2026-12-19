@@ -1,5 +1,5 @@
 // SectorTable — "Sectors today": each S&P 500 sector's member count and equal-weight change (Figure 3.6).
-import type { SectorSummary } from '@wolfiehood/shared';
+import type { SectorSummary } from '@papertrade/shared';
 import { signedPct, tone } from '../../lib/format';
 
 export default function SectorTable({ sectors }: { sectors: SectorSummary[] }) {

@@ -1,6 +1,6 @@
 // Shared entry-point wrapper: loads .env, opens the DB, prints a clear message and exits 1 on failure.
-import '@wolfiehood/server/env';
-import { Database } from '@wolfiehood/server/db/Database';
+import '@papertrade/server/env';
+import { Database } from '@papertrade/server/db/Database';
 
 export async function runScript(name: string, body: (db: Database) => Promise<unknown>): Promise<void> {
   const started = Date.now();

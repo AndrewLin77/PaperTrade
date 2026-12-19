@@ -1,6 +1,6 @@
 // ApiClient — Facade over fetch: base /api, same-origin cookies, JSON or FormData bodies, and every
 // failure turned into an ApiError with the server's message and per-field errors.
-import type { ApiErrorBody } from '@wolfiehood/shared';
+import type { ApiErrorBody } from '@papertrade/shared';
 
 export class ApiError extends Error {
   constructor(

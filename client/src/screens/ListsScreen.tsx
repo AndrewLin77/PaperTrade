@@ -11,7 +11,7 @@ import {
   listQueryString,
   readListQuery,
   type ListSort,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { listsApi } from '../api/listsApi';
 import { usePagedQuery } from '../hooks/usePagedQuery';
 import { useSearchParamsState } from '../hooks/useSearchParamsState';

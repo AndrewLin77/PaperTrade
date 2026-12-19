@@ -2,7 +2,7 @@
 // Like and Copy need a login; Edit is for the owner's drafts only, Delete for the owner (spec 2.15–2.18).
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ListPolicy, type ListDetail } from '@wolfiehood/shared';
+import { ListPolicy, type ListDetail } from '@papertrade/shared';
 import { date } from '../../lib/format';
 import Avatar from '../common/Avatar';
 

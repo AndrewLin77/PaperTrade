@@ -4,7 +4,7 @@
 //   POST /stocks/:symbol/comments {body, parentId?} POST /lists/:id/comments {body, parentId?}
 //   PATCH /comments/:id {body}   DELETE /comments/:id   PUT|DELETE /comments/:id/like
 import type { Request } from 'express';
-import { DEFAULT_COMMENT_SORT, isCommentSort } from '@wolfiehood/shared';
+import { DEFAULT_COMMENT_SORT, isCommentSort } from '@papertrade/shared';
 import { optionalAuth } from '../middleware/optionalAuth';
 import { requireAuth } from '../middleware/requireAuth';
 import type { CommentService, TargetParam } from '../services/CommentService';

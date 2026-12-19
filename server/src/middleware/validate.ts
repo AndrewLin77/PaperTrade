@@ -1,6 +1,6 @@
 // validate(check) — runs a shared validator on the body; stops the chain with 400 and field errors.
 import type { RequestHandler } from 'express';
-import type { FieldErrors } from '@wolfiehood/shared';
+import type { FieldErrors } from '@papertrade/shared';
 import { ValidationError } from '../errors/AppError';
 
 export function validate(check: (body: any) => FieldErrors): RequestHandler {

@@ -4,8 +4,8 @@
 // members who run it get identical data apart from timestamps. run() refuses to touch a database that
 // already has users, then saves everything with one multi-row INSERT per table and chunk.
 import bcrypt from 'bcryptjs';
-import type { Side } from '@wolfiehood/shared';
-import type { Queryable } from '@wolfiehood/server/db/Database';
+import type { Side } from '@papertrade/shared';
+import type { Queryable } from '@papertrade/server/db/Database';
 import { HistoricalPrices } from './HistoricalPrices';
 import { FIRST_NAMES, LAST_NAMES, itemNote, listComment, listDescription, listName, replyComment, stockComment, username } from './sampleText';
 import { SeededRandom, WeightedPicker, allocate } from './SeededRandom';
@@ -21,7 +21,7 @@ export const SAMPLE_ACCOUNTS = [
 ] as const;
 
 /** Every other sample user's password, so a developer can log in as anyone (their emails end in @example.com). */
-export const SAMPLE_PASSWORD = 'wolfiehood';
+export const SAMPLE_PASSWORD = 'papertrade';
 
 /** A stock the sample users trade and rate, most popular (highest dollar volume) first. */
 export interface UniverseStock {

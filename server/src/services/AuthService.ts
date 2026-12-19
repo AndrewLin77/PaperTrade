@@ -2,7 +2,7 @@
 import {
   collectErrors, validateAvatar, validateCreateAccount, validateEditAccount,
   type CreateAccountInput, type EditAccountInput, type Me,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import type { Database } from '../db/Database';
 import type { Hasher } from '../adapters/PasswordHasher';
 import { AuthError, ConflictError, NotFoundError, ValidationError } from '../errors/AppError';

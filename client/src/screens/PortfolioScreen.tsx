@@ -1,7 +1,7 @@
 // PortfolioScreen — equity, cash, holdings, positions and paged trade history (Figure 3.10, spec 2.12),
 // with Sell (2.11) and Start Over (2.13). Everything is valued at the latest close.
 import { useState } from 'react';
-import type { OrderResult, PositionView } from '@wolfiehood/shared';
+import type { OrderResult, PositionView } from '@papertrade/shared';
 import { portfolioApi } from '../api/portfolioApi';
 import { usePagedQuery } from '../hooks/usePagedQuery';
 import { useSearchParamsState } from '../hooks/useSearchParamsState';

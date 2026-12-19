@@ -1,6 +1,6 @@
 // ListItemsTable — the list's stocks in order: rating, latest close and change, target and note (Figure 3.13).
 import { Link } from 'react-router-dom';
-import { RATING_LABEL, type ListItemView } from '@wolfiehood/shared';
+import { RATING_LABEL, type ListItemView } from '@papertrade/shared';
 import { money, signedPct, tone } from '../../lib/format';
 
 export default function ListItemsTable({ items, empty }: { items: ListItemView[]; empty: string }) {

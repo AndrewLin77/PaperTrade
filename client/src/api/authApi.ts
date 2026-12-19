@@ -1,5 +1,5 @@
 // authApi — register, login, logout, me, updateAccount.
-import type { Me } from '@wolfiehood/shared';
+import type { Me } from '@papertrade/shared';
 import { api } from './ApiClient';
 
 export interface RegisterInput {

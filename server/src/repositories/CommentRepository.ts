@@ -2,7 +2,7 @@
 // comments.like_count and lists.comment_count are kept on the rows, in step with every change, so
 // sorting by likes and the "Comments (N)" counts need no counting queries. Writes are meant to run
 // inside one Database.transaction() (withTx).
-import type { CommentSort, CommentThreadView, CommentView } from '@wolfiehood/shared';
+import type { CommentSort, CommentThreadView, CommentView } from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
 /** What a comment is attached to: a security, or a list. */

@@ -1,7 +1,7 @@
 // useFieldFeedback — when to show a field's error: as soon as the user has typed in it or left it
 // (Figure 3.3), and the server's verdict on a field until the user changes that field again.
 import { useCallback, useState } from 'react';
-import type { FieldErrors } from '@wolfiehood/shared';
+import type { FieldErrors } from '@papertrade/shared';
 
 export function useFieldFeedback() {
   const [touched, setTouched] = useState<Record<string, boolean>>({});

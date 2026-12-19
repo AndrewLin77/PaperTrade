@@ -1,7 +1,7 @@
 // LeaderboardTable — rank, investor, total return and published lists (spec 2.28, 2.29). A private
 // investor shows "Private" and no rank. Each name opens the Investor Screen (2.30).
 import { Link } from 'react-router-dom';
-import type { InvestorRow } from '@wolfiehood/shared';
+import type { InvestorRow } from '@papertrade/shared';
 import { DASH, count, signedPct, tone } from '../../lib/format';
 import Avatar from '../common/Avatar';
 

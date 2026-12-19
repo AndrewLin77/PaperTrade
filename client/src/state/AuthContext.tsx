@@ -1,6 +1,6 @@
 // AuthContext — Observer/Provider: the title bar, route guards and screens all re-render on login/logout.
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import type { Me } from '@wolfiehood/shared';
+import type { Me } from '@papertrade/shared';
 import { api } from '../api/ApiClient';
 import { authApi } from '../api/authApi';
 

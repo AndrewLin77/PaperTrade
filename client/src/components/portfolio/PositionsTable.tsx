@@ -1,7 +1,7 @@
 // PositionsTable — every position with shares, average cost, price, day change, value and gain, and a
 // Sell button that opens the Trade Modal (Figure 3.10).
 import { Link } from 'react-router-dom';
-import type { PositionView } from '@wolfiehood/shared';
+import type { PositionView } from '@papertrade/shared';
 import { count, money, signedPct, tone } from '../../lib/format';
 
 interface Props {

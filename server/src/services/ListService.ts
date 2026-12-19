@@ -17,7 +17,7 @@ import {
   type ListDetail,
   type ListQuery,
   type Page,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import type { Database, Tx } from '../db/Database';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../errors/AppError';
 import type { LikeRepository } from '../repositories/LikeRepository';

@@ -1,5 +1,5 @@
 // MarketOverview — index cards, then sectors, top gainers/losers and most active (Figure 3.6, spec 2.7).
-import type { MarketOverview as Overview } from '@wolfiehood/shared';
+import type { MarketOverview as Overview } from '@papertrade/shared';
 import IndexCard from './IndexCard';
 import SectorTable from './SectorTable';
 import MoverTable from './MoverTable';

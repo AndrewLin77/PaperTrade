@@ -1,6 +1,6 @@
 // TradeHistoryTable — one page of the user's trades, newest first (Figure 3.10).
 import { Link } from 'react-router-dom';
-import type { TradeRow } from '@wolfiehood/shared';
+import type { TradeRow } from '@papertrade/shared';
 import { count, date, money } from '../../lib/format';
 
 export default function TradeHistoryTable({ trades }: { trades: TradeRow[] }) {

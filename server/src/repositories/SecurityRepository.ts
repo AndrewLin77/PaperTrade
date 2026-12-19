@@ -8,7 +8,7 @@ import {
   type StockQuery,
   type StockRow,
   type StockSort,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
 /** Whitelisted ORDER BY per sort key. Stocks with no price sort last in either direction (spec 2.9). */

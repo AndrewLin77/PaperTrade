@@ -1,5 +1,5 @@
 // DraftItemRow — one stock in the Edit List Modal: rating, target, note, and ↑ ↓ ✕ (Figure 3.14).
-import { RATINGS, RATING_LABEL, type Rating } from '@wolfiehood/shared';
+import { RATINGS, RATING_LABEL, type Rating } from '@papertrade/shared';
 import type { DraftRow, RowField } from '../../editList/ListDraftModel';
 
 interface Props {

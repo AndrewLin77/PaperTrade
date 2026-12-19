@@ -1,7 +1,7 @@
 // ListCard — one list on the Lists Screen: title, owner, the first few symbols and counts (Figures 3.11, 3.12).
 // The title is the list's name; an unnamed list is titled "Draft" or by its publish date and time.
 import { Link } from 'react-router-dom';
-import { ListPolicy, type ListCardView } from '@wolfiehood/shared';
+import { ListPolicy, type ListCardView } from '@papertrade/shared';
 import { count, date } from '../../lib/format';
 import Avatar from '../common/Avatar';
 

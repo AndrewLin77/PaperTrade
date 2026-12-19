@@ -9,7 +9,7 @@ import {
   validateStockQuery,
   type StockQuery,
   type StockSort,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import { marketApi } from '../../api/marketApi';
 import { usePagedQuery } from '../../hooks/usePagedQuery';
 import { useSearchParamsState } from '../../hooks/useSearchParamsState';

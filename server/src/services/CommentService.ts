@@ -10,7 +10,7 @@ import {
   type CommentPage,
   type CommentSort,
   type CommentView,
-} from '@wolfiehood/shared';
+} from '@papertrade/shared';
 import type { Database } from '../db/Database';
 import { ConflictError, ForbiddenError, NotFoundError, ValidationError } from '../errors/AppError';
 import type { CommentRef, CommentRepository, CommentTarget } from '../repositories/CommentRepository';

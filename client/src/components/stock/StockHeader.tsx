@@ -1,7 +1,7 @@
 // StockHeader — symbol, name, exchange · sector · indexes, and the latest close and change (Figure 3.8).
 // The Trade and Add to List buttons (logged-in users only) are passed in as `actions`.
 import type { ReactNode } from 'react';
-import { INDEXES, type StockDetail } from '@wolfiehood/shared';
+import { INDEXES, type StockDetail } from '@papertrade/shared';
 import { money, signedPct, tone } from '../../lib/format';
 
 export default function StockHeader({ stock, actions }: { stock: StockDetail; actions?: ReactNode }) {
