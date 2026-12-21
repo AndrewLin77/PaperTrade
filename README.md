@@ -5,6 +5,10 @@
   </picture>
 </h1>
 
+<p align="center">
+  <a href="https://github.com/AndrewLin77/PaperTrade/actions/workflows/codeql.yml"><img src="https://github.com/AndrewLin77/PaperTrade/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
+</p>
+
 A full-stack paper-trading platform: research real US stocks, publish rated recommendation lists,
 and trade with $100,000 of simulated money against real daily closing prices.
 
@@ -37,6 +41,9 @@ and trade with $100,000 of simulated money against real daily closing prices.
   validation and SQL migrations.
 - **Shared domain rules.** Trading rules, list policy and validators live in one `shared/` package
   used by the server, the client and the seed generator, so every layer enforces the same rules.
+- **Static security analysis.** GitHub CodeQL scans every push and pull request, plus a weekly run,
+  with the `security-extended` query suite (injection, XSS, path traversal, insecure
+  session and cookie handling, and more).
 - **Realistic sample data.** A deterministic, seeded generator creates 500 users, 2,000 lists,
   20,000 comments, 50,000 trades and 10,000 likes. Every sample trade happens at a real imported
   price and follows the trading rules.
