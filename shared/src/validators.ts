@@ -124,8 +124,13 @@ export interface EditAccountInput {
 }
 
 /** The wrong-current-password case is not checked here: only the server can check it. */
+/** True when the edit asks for a new password. The validator and the server both use this one rule. */
+export function isChangingPassword(input: Pick<EditAccountInput, 'newPassword' | 'confirmPassword'>): boolean {
+  return input.newPassword !== '' || input.confirmPassword !== '';
+}
+
 export function validateEditAccount(input: EditAccountInput): FieldErrors {
-  const changing = input.newPassword !== '' || input.confirmPassword !== '';
+  const changing = isChangingPassword(input);
   return collectErrors({
     username: validateUsername(input.username),
     newPassword: changing ? validatePassword(input.newPassword) : null,

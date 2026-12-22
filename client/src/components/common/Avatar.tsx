@@ -21,8 +21,18 @@ interface Props {
   src?: string | null;
 }
 
+/**
+ * Only two kinds of image URL are ever shown: a local preview from URL.createObjectURL (blob:) and the
+ * app's own avatar endpoint. Anything else (javascript:, data:, another site) becomes the initials.
+ */
+export function safeImageUrl(url: string | null): string | null {
+  if (url === null) return null;
+  if (url.startsWith('blob:') || url.startsWith('/api/users/')) return url;
+  return null;
+}
+
 export default function Avatar({ user, size = 36, src }: Props) {
-  const url = !user ? null : src !== undefined ? src : avatarUrl(user.id, user.avatarVersion);
+  const url = safeImageUrl(!user ? null : src !== undefined ? src : avatarUrl(user.id, user.avatarVersion));
   const [broken, setBroken] = useState(false);
   useEffect(() => setBroken(false), [url]);
 

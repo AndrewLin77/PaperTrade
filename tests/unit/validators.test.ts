@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  parseShares, validateAvatar, validateComment, validateCreateAccount, validateEditAccount,
+  isChangingPassword, parseShares, validateAvatar, validateComment, validateCreateAccount, validateEditAccount,
   validateEmail, validatePassword, validateShares, validateUsername,
 } from '../../shared/src/validators';
 
@@ -54,5 +54,11 @@ describe('validators', () => {
     expect(validateEditAccount({ username: 'Joseph Shmo', newPassword: '', confirmPassword: '', currentPassword: '' })).toEqual({});
     expect(Object.keys(validateEditAccount({ username: 'J', newPassword: 'newpass123', confirmPassword: 'newpass123', currentPassword: '' })))
       .toEqual(['currentPassword']);
+  });
+
+  it('treats any typed new or confirm password as a password change', () => {
+    expect(isChangingPassword({ newPassword: '', confirmPassword: '' })).toBe(false);
+    expect(isChangingPassword({ newPassword: 'newpass123', confirmPassword: '' })).toBe(true);
+    expect(isChangingPassword({ newPassword: '', confirmPassword: 'newpass123' })).toBe(true);
   });
 });
