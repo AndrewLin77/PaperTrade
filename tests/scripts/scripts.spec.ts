@@ -259,7 +259,7 @@ describe.skipIf(!url)('Import Stock Universe (2.32) on the TEST database, rolled
     expect(again).toMatchObject({ securities: 1328, inserted: 0, updated: 1328, 'dropped from indexes': 0 });
     expect(await all()).toHaveLength(1328);
 
-    const withoutNYAAA = fakeSymbolSite((file, text) => (file.endsWith('.csv') ? text.replace(/^NYAAA,.*\n/m, '') : text));
+    const withoutNYAAA = fakeSymbolSite((file, text) => (file.endsWith('.csv') ? text.replace(/^NYAAA,.*\r?\n/m, '') : text));
     const later = await importer(withoutNYAAA).run();
     expect(later).toMatchObject({ 'S&P 500': 431, 'dropped from indexes': 1 });
     const rows = await all();
