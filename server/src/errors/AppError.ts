@@ -15,3 +15,4 @@ export class ForbiddenError extends AppError { readonly status = 403; }
 export class NotFoundError extends AppError { readonly status = 404; }
 export class ConflictError extends AppError { readonly status = 409; }
 export class RuleViolation extends AppError { readonly status = 422; }
+export class TooManyRequestsError extends AppError { readonly status = 429; }

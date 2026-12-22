@@ -142,6 +142,19 @@ email addresses, so Joe and Jane are the easiest to use. Or choose **Continue as
 your own account. Things to try: Markets → find a stock → Trade; Lists → Create List; Trending;
 Investors.
 
+### Or run the production build in Docker
+
+```bash
+docker compose up --build
+```
+
+This builds the same image that runs in production (the API and the built client, with no TypeScript
+tooling), applies migrations to a Postgres container, and serves the app at **http://localhost:8080**.
+The database starts empty. Load it from your machine through port 5433, e.g.
+`DATABASE_URL=postgres://postgres:postgres@localhost:5433/papertrade npm run import:universe`, then the other
+steps in section 4. To use your existing database instead, set
+`COMPOSE_DATABASE_URL=postgres://USER:PASSWORD@host.docker.internal:5432/papertrade`.
+
 ## If something goes wrong
 
 | You see | Do this |
