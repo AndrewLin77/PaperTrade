@@ -271,7 +271,7 @@ describe.skipIf(!url)('Import Stock Universe (2.32) on the TEST database, rolled
     const before = await all();
     const down = fakeSymbolSite((file, text) => (file.endsWith('.csv') ? new Response('Service Unavailable', { status: 503 }) : text));
     await expect(importer(down).run()).rejects.toThrow(/HTTP 503/);
-    const cut = fakeSymbolSite((file, text) => (file.endsWith('nasdaqlisted.txt') ? text.split('\r\n').slice(0, 50).join('\r\n') : text));
+    const cut = fakeSymbolSite((file, text) => (file.endsWith('nasdaqlisted.txt') ? text.split(/\r?\n/).slice(0, 50).join('\n') : text));
     await expect(importer(cut).run()).rejects.toThrow(/refusing to import/);
     expect(await all()).toEqual(before);
   });

@@ -11,18 +11,25 @@ import {
 } from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
-/** Whitelisted ORDER BY per sort key. Stocks with no price sort last in either direction (spec 2.9). */
+/**
+ * Whitelisted ORDER BY per sort key. Stocks with no price sort last in either direction (spec 2.9).
+ * Text sorts name their collation: the database default depends on the server's locale (case-insensitive
+ * on Windows and glibc, byte order on Alpine), and the order must not change with where the app is deployed.
+ * Names sort case-insensitively, symbols by their characters; ties break by symbol.
+ */
+const SYMBOL = 's.symbol COLLATE "C"';
+const NAME = 'lower(s.name) COLLATE "C"';
 const ORDER_BY: Record<StockSort, string> = {
-  symbol_asc: 's.symbol ASC',
-  symbol_desc: 's.symbol DESC',
-  name_asc: 's.name ASC, s.symbol ASC',
-  name_desc: 's.name DESC, s.symbol ASC',
-  price_desc: 'sn.close DESC NULLS LAST, s.symbol ASC',
-  price_asc: 'sn.close ASC NULLS LAST, s.symbol ASC',
-  change_desc: 'sn.change_pct DESC NULLS LAST, s.symbol ASC',
-  change_asc: 'sn.change_pct ASC NULLS LAST, s.symbol ASC',
-  volume_desc: 'sn.volume DESC NULLS LAST, s.symbol ASC',
-  volume_asc: 'sn.volume ASC NULLS LAST, s.symbol ASC',
+  symbol_asc: `${SYMBOL} ASC`,
+  symbol_desc: `${SYMBOL} DESC`,
+  name_asc: `${NAME} ASC, ${SYMBOL} ASC`,
+  name_desc: `${NAME} DESC, ${SYMBOL} ASC`,
+  price_desc: `sn.close DESC NULLS LAST, ${SYMBOL} ASC`,
+  price_asc: `sn.close ASC NULLS LAST, ${SYMBOL} ASC`,
+  change_desc: `sn.change_pct DESC NULLS LAST, ${SYMBOL} ASC`,
+  change_asc: `sn.change_pct ASC NULLS LAST, ${SYMBOL} ASC`,
+  volume_desc: `sn.volume DESC NULLS LAST, ${SYMBOL} ASC`,
+  volume_asc: `sn.volume ASC NULLS LAST, ${SYMBOL} ASC`,
 };
 
 const INDEX_COLUMN: Record<IndexKey, string> = { sp500: 's.in_sp500', dow30: 's.in_dow30', nasdaq: 's.in_nasdaq' };
