@@ -4,18 +4,19 @@ import type { RequestHandler } from 'express';
 import { ForbiddenError } from '../errors/AppError';
 
 /**
- * Security headers. The CSP allows only the app's own scripts, styles and API, images from itself and
- * local previews (blob:), and no framing. In prod CloudFront serves the client and sends the same CSP.
+ * Security headers. The CSP allows only the app's own scripts, styles and API, images from itself,
+ * local previews (blob:) and the avatar store, uploads to the file store, and no framing. In prod
+ * CloudFront serves the client and sends the same CSP.
  */
-export const securityHeaders: RequestHandler = helmet({
+export const securityHeaders = (storage: { upload: string | null; media: string | null } = { upload: null, media: null }): RequestHandler => helmet({
   contentSecurityPolicy: {
     useDefaults: false,
     directives: {
       defaultSrc: ["'self'"],
       scriptSrc: ["'self'"],
       styleSrc: ["'self'"],
-      imgSrc: ["'self'", 'blob:', 'data:'],
-      connectSrc: ["'self'"],
+      imgSrc: ["'self'", 'blob:', 'data:', ...(storage.media ? [storage.media] : [])],
+      connectSrc: ["'self'", ...(storage.upload ? [storage.upload] : [])],
       fontSrc: ["'self'"],
       objectSrc: ["'none'"],
       baseUri: ["'self'"],

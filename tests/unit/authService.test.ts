@@ -34,8 +34,8 @@ function fakeUsers() {
       const r = rows.find((x) => x.id === id)!;
       Object.assign(r, Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined)));
     },
-    setAvatar: async () => {},
-    removeAvatar: async () => {},
+    nextAvatarVersion: async () => 1,
+    clearAvatar: async () => {},
   };
   return { rows, repo: repo as unknown as UserRepository };
 }

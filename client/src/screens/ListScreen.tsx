@@ -11,6 +11,7 @@ import { useToast } from '../state/ToastContext';
 import { count } from '../lib/format';
 import ListHeader from '../components/lists/ListHeader';
 import ListItemsTable from '../components/lists/ListItemsTable';
+import DownloadButtons from '../components/common/DownloadButtons';
 import CommentSection from '../components/comments/CommentSection';
 import EditListModal from '../modals/EditListModal';
 import VerifyDeleteListModal from '../modals/VerifyDeleteListModal';
@@ -98,6 +99,7 @@ export default function ListScreen() {
       {loggedIn && <button type="button" className="btn btn-secondary" onClick={copy} disabled={busy}>Copy</button>}
       {owner && draft && <button type="button" className="btn btn-primary" onClick={() => setModal('edit')} disabled={busy}>Edit</button>}
       {owner && <button type="button" className="btn btn-danger" onClick={() => setModal('delete')} disabled={busy}>Delete</button>}
+      {list.items.length > 0 && <DownloadButtons what="this list" fetchLink={(format) => listsApi.download(list.id, format)} />}
     </>
   );
 

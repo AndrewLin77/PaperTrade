@@ -119,6 +119,17 @@ export class PortfolioRepository extends BaseRepository {
     return { rows, total: count?.total ?? 0 };
   }
 
+  /** Every trade, newest first (capped, so one request cannot read an unbounded history). */
+  allTrades(userId: number, cap = 100_000): Promise<TradeRow[]> {
+    return this.many<TradeRow>(
+      `SELECT ${TRADE_COLUMNS} FROM trades t JOIN securities s ON s.id = t.security_id
+       WHERE t.user_id = $1
+       ORDER BY t.executed_at DESC, t.id DESC
+       LIMIT $2`,
+      [userId, cap],
+    );
+  }
+
   /** Erases positions and trades and restores the starting cash. Lists and comments are untouched. */
   async reset(userId: number): Promise<void> {
     await this.sql.query('DELETE FROM positions WHERE user_id = $1', [userId]);

@@ -58,7 +58,7 @@ test('trade history is paged, newest first', async ({ page }) => {
 
 test('a new user sees $100,000 and the empty messages', async ({ page }) => {
   const email = 'fresh@example.com';
-  await page.request.post('/api/auth/register', { multipart: { email, username: 'Fresh', password: 'longenough', confirmPassword: 'longenough' } });
+  await page.request.post('/api/auth/register', { data: { email, username: 'Fresh', password: 'longenough', confirmPassword: 'longenough' } });
   await login(page, { email, password: 'longenough' });
   await page.goto('/portfolio');
   await expect(page.getByRole('region', { name: 'Equity' })).toContainText('$100,000.00');

@@ -13,8 +13,25 @@ const SECRET = 's'.repeat(32);
 
 describe('Config.fromEnv', () => {
   it('reads a valid environment, with defaults', () => {
-    const c = Config.fromEnv({ NODE_ENV: 'prod', DATABASE_URL: DB, SESSION_SECRET: SECRET });
+    const c = Config.fromEnv({ NODE_ENV: 'prod', DATABASE_URL: DB, SESSION_SECRET: SECRET, S3_BUCKET: 'papertrade-media' });
     expect(c).toMatchObject({ env: 'prod', port: 4000, trustProxy: 0, allowedOrigins: [], logLevel: 'info', clientDistDir: null });
+  });
+
+  it('requires file storage in prod, and finds the storage origins for the CSP', () => {
+    expect(() => Config.fromEnv({ NODE_ENV: 'prod', DATABASE_URL: DB, SESSION_SECRET: SECRET })).toThrow(/S3_BUCKET/);
+    expect(Config.fromEnv({ NODE_ENV: 'dev', DATABASE_URL: DB }).storage).toBeNull();
+
+    const aws = Config.fromEnv({ NODE_ENV: 'prod', DATABASE_URL: DB, SESSION_SECRET: SECRET, S3_BUCKET: 'papertrade-media', S3_REGION: 'us-east-2' });
+    expect(aws.storage).toMatchObject({ endpoint: null, mediaUrl: '' }); // avatars through CloudFront, same site
+    expect(aws.storageOrigins).toEqual({ upload: 'https://papertrade-media.s3.us-east-2.amazonaws.com', media: null });
+
+    const local = Config.fromEnv({
+      NODE_ENV: 'dev', DATABASE_URL: DB, S3_BUCKET: 'papertrade-media',
+      S3_ENDPOINT: 'http://s3:9090', S3_PUBLIC_ENDPOINT: 'http://localhost:9090/',
+    });
+    expect(local.storage?.mediaUrl).toBe('http://localhost:9090/papertrade-media');
+    expect(local.storageOrigins).toEqual({ upload: 'http://localhost:9090', media: 'http://localhost:9090' });
+    expect(() => Config.fromEnv({ NODE_ENV: 'dev', DATABASE_URL: DB, S3_BUCKET: 'Bad_Bucket' })).toThrow(/S3_BUCKET/);
   });
 
   it('lists every problem at once', () => {

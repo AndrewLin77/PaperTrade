@@ -8,6 +8,10 @@ const DEV_SECRET = 'insecure-development-secret-do-not-use';
 const LOG_LEVELS = ['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'] as const;
 export type LogLevel = (typeof LOG_LEVELS)[number];
 
+/** An empty value (FOO= in a .env file) means "not set". */
+const unsetIfEmpty = <T extends z.ZodType>(t: T) => z.preprocess((v) => (v === '' ? undefined : v), t);
+const optionalUrl = unsetIfEmpty(z.string().refine(URL.canParse, 'must be a URL').optional());
+
 const schema = z.object({
   NODE_ENV: z.enum(['dev', 'test', 'prod']).default('dev'),
   DATABASE_URL: z.string().refine((u) => URL.canParse(u) && /^postgres(ql)?:$/.test(new URL(u).protocol), 'must be a postgres:// URL'),
@@ -22,7 +26,25 @@ const schema = z.object({
   COOKIE_SECURE: z.enum(['true', 'false']).optional(),
   /** When set, the API also serves the built client from this folder (used by docker compose). */
   CLIENT_DIST_DIR: z.string().optional(),
+  /** File storage for avatars and exports. Unset: those features answer 503 (required in prod). */
+  S3_BUCKET: unsetIfEmpty(z.string().regex(/^[a-z0-9][a-z0-9.-]{1,61}[a-z0-9]$/, 'must be an S3 bucket name').optional()),
+  S3_REGION: z.string().default('us-east-1'),
+  /** An S3-compatible server instead of AWS, e.g. S3Mock at http://localhost:9090. */
+  S3_ENDPOINT: optionalUrl,
+  /** Where browsers reach S3_ENDPOINT, when the API reaches it by another name (docker compose). */
+  S3_PUBLIC_ENDPOINT: optionalUrl,
+  /** Base URL where avatars/… objects are public. Default: the site itself in AWS (CloudFront), or the emulator's bucket URL. */
+  MEDIA_URL: unsetIfEmpty(z.string().optional()),
 });
+
+export interface StorageConfig {
+  bucket: string;
+  region: string;
+  endpoint: string | null;
+  publicEndpoint: string | null;
+  /** '' means the site's own origin. */
+  mediaUrl: string;
+}
 
 export class Config {
   constructor(
@@ -35,7 +57,16 @@ export class Config {
     readonly logLevel: LogLevel = env === 'test' ? 'silent' : 'info',
     readonly clientDistDir: string | null = null,
     readonly cookieSecure = env === 'prod',
+    readonly storage: StorageConfig | null = null,
   ) {}
+
+  /** Origins outside the site that the browser must be allowed to reach: S3 for uploads and images. */
+  get storageOrigins(): { upload: string | null; media: string | null } {
+    const s = this.storage;
+    if (!s) return { upload: null, media: null };
+    const upload = s.publicEndpoint ?? s.endpoint ?? `https://${s.bucket}.s3.${s.region}.amazonaws.com`;
+    return { upload: new URL(upload).origin, media: URL.canParse(s.mediaUrl) ? new URL(s.mediaUrl).origin : null };
+  }
 
   static fromEnv(source: NodeJS.ProcessEnv = process.env): Config {
     const parsed = schema.safeParse(source);
@@ -51,6 +82,18 @@ export class Config {
       if (e.NODE_ENV === 'dev') console.warn('SESSION_SECRET is missing or short; using an insecure development secret.');
       secret = DEV_SECRET;
     }
+
+    if (e.NODE_ENV === 'prod' && !e.S3_BUCKET) throw new Error('Invalid configuration:\n  S3_BUCKET: required in prod');
+    const browserEndpoint = e.S3_PUBLIC_ENDPOINT ?? e.S3_ENDPOINT ?? null;
+    const storage: StorageConfig | null = e.S3_BUCKET
+      ? {
+        bucket: e.S3_BUCKET,
+        region: e.S3_REGION,
+        endpoint: e.S3_ENDPOINT ?? null,
+        publicEndpoint: e.S3_PUBLIC_ENDPOINT ?? null,
+        mediaUrl: (e.MEDIA_URL ?? (browserEndpoint ? `${browserEndpoint.replace(/\/+$/, '')}/${e.S3_BUCKET}` : '')).replace(/\/+$/, ''),
+      }
+      : null;
 
     const origins = e.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean);
     for (const o of origins) {
@@ -69,6 +112,7 @@ export class Config {
       e.LOG_LEVEL ?? (e.NODE_ENV === 'test' ? 'silent' : 'info'),
       e.CLIENT_DIST_DIR ?? null,
       e.COOKIE_SECURE ? e.COOKIE_SECURE === 'true' : e.NODE_ENV === 'prod',
+      storage,
     );
   }
 }

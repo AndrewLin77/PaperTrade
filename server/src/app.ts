@@ -14,6 +14,9 @@ import { NotFoundError } from './errors/AppError';
 import { errorHandler } from './middleware/errorHandler';
 import { noStore } from './middleware/noStore';
 import { cloudFrontProto, sameOriginOnly, securityHeaders } from './middleware/security';
+import { S3ObjectStore, type ObjectStore } from './adapters/ObjectStore';
+import { AvatarStorage } from './services/AvatarStorage';
+import { ExportService } from './services/ExportService';
 import { rateLimits } from './middleware/rateLimits';
 import { createLogger } from './logger';
 import { UserRepository } from './repositories/UserRepository';
@@ -42,6 +45,8 @@ export interface AppDeps {
   db?: Database;
   hasher?: Hasher;
   logger?: Logger;
+  /** File storage; by default S3 from the config, or none when the config has no bucket. */
+  store?: ObjectStore | null;
 }
 
 /** CloudFront's request ID when there is one, so a log line can be matched to the CDN's logs. */
@@ -57,10 +62,14 @@ export class App {
     const db = deps.db ?? Database.get(config.databaseUrl);
     const hasher = deps.hasher ?? new PasswordHasher();
     const logger = deps.logger ?? createLogger(config);
+    const store = deps.store !== undefined ? deps.store : config.storage ? S3ObjectStore.create(config.storage) : null;
+    if (!store) logger.warn('S3_BUCKET is not set: avatar uploads and downloads are turned off.');
+    const avatars = store && config.storage ? new AvatarStorage(store, config.storage.mediaUrl) : null;
+    const exports = store ? new ExportService(store) : null;
 
     // Repositories → services → controllers
     const users = new UserRepository(db);
-    const auth = new AuthService(db, users, hasher);
+    const auth = new AuthService(db, users, hasher, avatars, (err, what) => logger.warn({ err }, `could not delete ${what}`));
     const securities = new SecurityRepository(db);
     const market = new MarketService(securities);
     const portfolios = new PortfolioRepository(db);
@@ -71,11 +80,11 @@ export class App {
     const lists = new ListService(db, listRepo, likeRepo);
     const comments = new CommentService(db, new CommentRepository(db), likeRepo, listRepo);
     const controllers = [
-      new AuthController(auth, users),
+      new AuthController(auth, users, avatars),
       new MarketController(market),
-      new PortfolioController(trading, securities),
+      new PortfolioController(trading, securities, exports),
       new RankingController(rankings),
-      new ListController(lists),
+      new ListController(lists, exports),
       new CommentController(comments),
     ];
 
@@ -100,7 +109,7 @@ export class App {
       },
       customLogLevel: (_req, res, err) => (err || res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info'),
     }));
-    app.use(securityHeaders);
+    app.use(securityHeaders(config.storageOrigins));
     app.use(express.json({ limit: '100kb' }));
 
     const PgStore = connectPgSimple(session);

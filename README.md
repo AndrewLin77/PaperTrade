@@ -29,6 +29,7 @@ and trade with $100,000 of simulated money against real daily closing prices.
   community ratings, and an investor leaderboard with public profiles.
 - **Accounts.** Sign-up and login with bcrypt-hashed passwords, Postgres-backed sessions, avatar
   uploads, and a guest mode for browsing.
+- **Downloads.** Any list you can see, and your own trade history, as CSV or JSON.
 
 ## Engineering highlights
 
@@ -41,6 +42,10 @@ and trade with $100,000 of simulated money against real daily closing prices.
   validation and SQL migrations.
 - **Shared domain rules.** Trading rules, list policy and validators live in one `shared/` package
   used by the server, the client and the seed generator, so every layer enforces the same rules.
+- **Direct-to-S3 files.** Avatars go from the browser straight to S3 through pre-signed URLs signed
+  for one exact type and size; the API then reads the first bytes back and accepts only real PNG, JPEG
+  or WebP images. Downloads are written to private storage and handed out as 5-minute pre-signed links,
+  with CSV cells protected against spreadsheet formula injection.
 - **Static security analysis.** GitHub CodeQL scans every push and pull request, plus a weekly run,
   with the `security-extended` query suite (injection, XSS, path traversal, insecure
   session and cookie handling, and more).
@@ -72,6 +77,8 @@ free-plan limit of 5 requests a minute.
 - **Node.js 20 or later** (https://nodejs.org)
 - **PostgreSQL**, running locally (https://www.postgresql.org/download; developed on version 18).
   You need a user that can create databases; the default `postgres` superuser is fine.
+- **Docker**, for the local file storage (S3Mock, an S3 stand-in) that avatars and downloads use
+  (https://www.docker.com/products/docker-desktop). Without it everything else works.
 - **Google Chrome**, only for the end-to-end tests
 
 ### 2. Get two keys (about 5 minutes, both free)
@@ -101,6 +108,7 @@ Open `.env` and fill it in:
 | `NODE_ENV` | Leave as `dev` |
 | `MASSIVE_API_KEY` | Your Massive key |
 | `EDGAR_USER_AGENT` | Your name and email, e.g. `Jane Doe jane@example.com` |
+| `S3_BUCKET`, `S3_ENDPOINT` | Leave as `papertrade-media` and `http://localhost:9090` (the local file storage) |
 
 `npm install` may warn that it skipped esbuild's install scripts; that is harmless.
 
@@ -126,6 +134,7 @@ can stop the price import at any time and run it again to continue where it stop
 ### 5. Run it
 
 ```bash
+docker compose up -d s3   # local file storage for avatars and downloads; leave it running
 npm run dev
 ```
 
@@ -201,6 +210,8 @@ npm run test:e2e         # end-to-end tests (Playwright), about 1 minute
 - Without `TEST_DATABASE_URL`, `npm test` skips the database tests and runs the rest.
 - `npm run test:e2e` starts its own API (port 4100) and app (port 5174) on the test database, so it
   can run alongside `npm run dev`. The sample data is reset before every test.
+- They need the local file storage running (`docker compose up -d s3`). `npm test` also checks the
+  S3 code against it when you set `S3_TEST_ENDPOINT=http://localhost:9090`.
 - It uses your installed Google Chrome. To use Playwright's own browser instead, run
   `npx playwright install chromium` once, then `PW_CHANNEL=chromium npm run test:e2e`.
 - `SEED_FULL=1 npm test` also times a full-size reset and the rankings on full-size data.

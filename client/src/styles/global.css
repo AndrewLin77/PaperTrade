@@ -450,3 +450,7 @@ select.input { padding-right: 6px; }
   .profile-header { flex-wrap: wrap; }
   .profile-return { align-items: flex-start; text-align: left; }
 }
+
+/* Download CSV / JSON beside a heading or among a list's actions */
+.download-buttons { display: inline-flex; gap: 14px; align-items: center; font-size: 14px; }
+.panel-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }

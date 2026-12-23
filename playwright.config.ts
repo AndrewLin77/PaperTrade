@@ -22,8 +22,17 @@ const API_PORT = 4100;
 const WEB_PORT = 5174;
 const channel = process.env.PW_CHANNEL ?? 'chrome';
 
+// Avatars and downloads go to S3Mock (docker compose up -d s3), in a bucket of their own, never the
+// development one. globalSetup reads the same two values from the environment to check it is running.
+process.env.E2E_S3_BUCKET = 'papertrade-test';
+process.env.E2E_S3_ENDPOINT = process.env.S3_ENDPOINT ?? fileEnv.S3_ENDPOINT ?? 'http://localhost:9090';
+const storageEnv = {
+  S3_BUCKET: process.env.E2E_S3_BUCKET, S3_ENDPOINT: process.env.E2E_S3_ENDPOINT, S3_PUBLIC_ENDPOINT: '', MEDIA_URL: '',
+};
+
 export default defineConfig({
   testDir: './tests/e2e',
+  globalSetup: './tests/e2e/helpers/globalSetup.ts',
   testMatch: '**/*.spec.ts',
   fullyParallel: false,
   workers: 1,
@@ -41,7 +50,7 @@ export default defineConfig({
     {
       // Never reuse a running server: it might be the development one.
       command: 'npm run start --workspace=server',
-      env: { ...process.env, DATABASE_URL: testUrl, PORT: String(API_PORT), NODE_ENV: 'test' } as Record<string, string>,
+      env: { ...process.env, ...storageEnv, DATABASE_URL: testUrl, PORT: String(API_PORT), NODE_ENV: 'test' } as Record<string, string>,
       url: `http://localhost:${API_PORT}/api/health`,
       reuseExistingServer: false,
       timeout: 60_000,

@@ -12,6 +12,8 @@
     "start:prod": "node --enable-source-maps dist/index.js"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1196.0",
+    "@aws-sdk/s3-request-presigner": "^3.1196.0",
     "@papertrade/shared": "*",
     "bcryptjs": "^2.4.3",
     "connect-pg-simple": "^10.0.0",
@@ -20,7 +22,6 @@
     "express-rate-limit": "^8.7.6",
     "express-session": "^1.18.0",
     "helmet": "^9.0.0",
-    "multer": "^1.4.5-lts.1",
     "pg": "^8.13.0",
     "pino": "^10.4.0",
     "pino-http": "^11.0.0",
@@ -31,7 +32,6 @@
     "@types/connect-pg-simple": "^7.0.3",
     "@types/express": "^4.17.21",
     "@types/express-session": "^1.18.0",
-    "@types/multer": "^1.4.12",
     "@types/node": "^22.0.0",
     "@types/pg": "^8.11.10",
     "esbuild": "^0.21.5",

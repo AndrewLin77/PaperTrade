@@ -38,6 +38,8 @@ export function rateLimits({ scale = 1 }: RateLimitOptions = {}): Router {
   r.post('/auth/register', limiter('new accounts from this network', { windowMs: 60 * MINUTE, limit: n(10) }));
   r.post(['/portfolio/orders', '/portfolio/reset'], limiter('trades', { windowMs: MINUTE, limit: n(30), keyGenerator: byUserOrIp }));
   r.post(['/stocks/:symbol/comments', '/lists/:id/comments'], limiter('comments', { windowMs: MINUTE, limit: n(10), keyGenerator: byUserOrIp }));
+  r.post('/uploads/avatar', limiter('image uploads', { windowMs: 60 * MINUTE, limit: n(30), keyGenerator: byUserOrIp }));
+  r.post(['/lists/:id/export', '/portfolio/trades/export'], limiter('downloads', { windowMs: MINUTE, limit: n(10), keyGenerator: byUserOrIp }));
   r.patch('/comments/:id', limiter('comment edits', { windowMs: MINUTE, limit: n(20), keyGenerator: byUserOrIp }));
   // A ceiling on everything else, high enough that browsing never meets it.
   r.use(limiter('requests', { windowMs: MINUTE, limit: n(600) }));

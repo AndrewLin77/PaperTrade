@@ -48,6 +48,11 @@ jobs:
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 30
+      s3:
+        image: adobe/s3mock:5.2.3
+        ports: ['9090:9090']
+    env:
+      S3_TEST_ENDPOINT: http://localhost:9090
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -67,6 +72,11 @@ jobs:
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 30
+      s3:
+        image: adobe/s3mock:5.2.3
+        ports: ['9090:9090']
+    env:
+      S3_ENDPOINT: http://localhost:9090
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
