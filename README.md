@@ -6,13 +6,17 @@
 </h1>
 
 <p align="center">
+  <a href="https://github.com/AndrewLin77/PaperTrade/actions/workflows/ci.yml"><img src="https://github.com/AndrewLin77/PaperTrade/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/AndrewLin77/PaperTrade/actions/workflows/deploy.yml"><img src="https://github.com/AndrewLin77/PaperTrade/actions/workflows/deploy.yml/badge.svg" alt="Deploy"></a>
   <a href="https://github.com/AndrewLin77/PaperTrade/actions/workflows/codeql.yml"><img src="https://github.com/AndrewLin77/PaperTrade/actions/workflows/codeql.yml/badge.svg" alt="CodeQL"></a>
 </p>
 
 A full-stack paper-trading platform: research real US stocks, publish rated recommendation lists,
 and trade with $100,000 of simulated money against real daily closing prices.
 
-**Stack:** TypeScript · PostgreSQL · Express · React · Node.js (PERN) · Vite · Vitest · Playwright
+**App:** TypeScript · React · Vite · Node.js · Express · PostgreSQL<br>
+**Cloud:** AWS (CloudFront, EC2, RDS, S3, Lambda, EventBridge, SSM, CloudWatch) · Terraform · Docker<br>
+**Quality:** GitHub Actions CI/CD · Vitest · Playwright · CodeQL · tflint · Trivy
 
 ## Features
 
@@ -31,8 +35,99 @@ and trade with $100,000 of simulated money against real daily closing prices.
   uploads, and a guest mode for browsing.
 - **Downloads.** Any list you can see, and your own trade history, as CSV or JSON.
 
+## Architecture
+
+The client is static files in S3 and the API is one Docker container on EC2, both behind one
+CloudFront distribution, so the app and its API share one HTTPS origin and API calls need no CORS.
+PostgreSQL runs on RDS in private subnets. The VPC has no NAT gateway, which keeps the whole
+deployment in the AWS free tier.
+
+```mermaid
+flowchart TB
+  user(["Browser"])
+
+  subgraph aws["AWS · us-east-1"]
+    cf["CloudFront<br>HTTPS · security headers"]
+    web[("S3 web<br>React build")]
+    media[("S3 media<br>avatars · uploads · exports")]
+
+    subgraph vpc["VPC · no NAT gateway"]
+      api["EC2 · Docker<br>Express API<br><i>public subnet, CloudFront only</i>"]
+      rds[("RDS PostgreSQL 18<br><i>private subnets</i>")]
+      load["λ load-prices<br><i>private subnets</i>"]
+    end
+
+    subgraph jobs["Daily price import"]
+      sched["EventBridge Scheduler<br>weekdays 18:30 ET"]
+      fetch["λ fetch-prices"]
+      raw[("S3 raw<br>price archive")]
+    end
+  end
+
+  massive[["Massive API"]]
+
+  user -- "HTTPS" --> cf
+  cf -- "/*" --> web
+  cf -- "/avatars/*" --> media
+  cf -- "/api/*" --> api
+  user -. "pre-signed PUT / GET" .-> media
+  api -- "TLS verify-full" --> rds
+  sched --> fetch
+  fetch --> massive
+  fetch -- "&lt;date&gt;.json" --> raw
+  raw -- "ObjectCreated" --> load
+  load -- "TLS verify-full" --> rds
+```
+
+- **CloudFront** routes `/api/*` to the API host, `/avatars/*` to the media bucket and everything else
+  to the client. The host's security group admits only CloudFront's address ranges; there is no SSH.
+- **The browser uploads and downloads files directly** with short-lived pre-signed S3 URLs that the API
+  signs, so file bytes never pass through the API.
+- **Prices arrive by themselves.** Each weekday evening a Lambda outside the VPC fetches the day from
+  Massive into an S3 archive. The new file starts a second Lambda inside the VPC, which loads it into
+  PostgreSQL. One Lambda can't do both for free: inside the VPC it would need a NAT gateway to reach the
+  internet, and outside it can't reach the database.
+- **Configuration and secrets** are SSM parameters, which the host reads at each deploy. Both database
+  clients verify the RDS certificate (`sslmode=verify-full`).
+- Everything is Terraform in [`infra/`](infra/README.md): eight modules, remote state with S3 locking.
+
+### Delivery
+
+```mermaid
+flowchart TB
+  pr["Pull request or push"] --> ci
+  subgraph ci["CI"]
+    direction LR
+    c1["tsc · builds<br>Docker image"]
+    c2["Vitest on<br>Postgres + S3Mock"]
+    c3["Playwright<br>end-to-end"]
+    c4["Terraform fmt · validate<br>tflint · Trivy"]
+    c5["CodeQL"]
+    c1 ~~~ c2 ~~~ c3 ~~~ c4 ~~~ c5
+  end
+  ci -- "merged to main, CI green" --> deploy
+  subgraph deploy["Deploy · GitHub OIDC role, no stored AWS keys"]
+    direction LR
+    d1["Image<br>→ ECR"] --> d2["SSM Run Command:<br>migrate, swap container,<br>health check, roll back"] --> d3["Lambda<br>code"] --> d4["Client → S3<br>CloudFront invalidation"] --> d5["Smoke<br>test"]
+  end
+```
+
+Every pull request runs the whole suite. A merge to `main` deploys itself: GitHub Actions assumes an
+IAM role through OIDC (no AWS keys stored in GitHub), and a release that fails its health check rolls
+back to the previous image.
+
 ## Engineering highlights
 
+- **Infrastructure as code.** The AWS stack is Terraform modules (network, database, storage, app,
+  edge, jobs, observability, deploy role), linted with tflint and scanned with Trivy in CI. Each role
+  gets only the permissions it needs, and each finding accepted to stay free is listed with its reason.
+- **Zero-key CI/CD.** Deploys assume a role through GitHub OIDC, restricted to this repository's
+  `production` environment. The release script applies migrations, swaps the container, waits for
+  the health check, and restarts the previous image if the new one is not healthy.
+- **Production hardening.** zod-validated configuration that fails at start-up, Helmet with a strict
+  CSP, an Origin check against CSRF, per-route rate limits (logins, sign-ups, trades, comments,
+  uploads), structured JSON logs with request IDs, liveness and readiness checks, and graceful
+  shutdown on SIGTERM.
 - **Real market data pipeline.** Idempotent importers pull the security universe (NASDAQ Trader,
   S&P 500 list), daily prices (Massive, formerly Polygon.io) and fundamentals (SEC EDGAR XBRL). Each
   run is a single transaction that writes nothing on failure. A rate limiter respects the free
@@ -50,15 +145,19 @@ and trade with $100,000 of simulated money against real daily closing prices.
   for one exact type and size; the API then reads the first bytes back and accepts only real PNG, JPEG
   or WebP images. Downloads are written to private storage and handed out as 5-minute pre-signed links,
   with CSV cells protected against spreadsheet formula injection.
+- **Public demo, safely.** The sample accounts' passwords are published, so on the live site they are
+  read-only: one middleware refuses every write by a demo account unless it is on a short list of
+  allowed actions, so new routes are covered by default.
 - **Static security analysis.** GitHub CodeQL scans every push and pull request, plus a weekly run,
   with the `security-extended` query suite (injection, XSS, path traversal, insecure
   session and cookie handling, and more).
 - **Realistic sample data.** A deterministic, seeded generator creates 500 users, 2,000 lists,
   20,000 comments, 50,000 trades and 10,000 likes. Every sample trade happens at a real imported
   price and follows the trading rules.
-- **Tests.** Unit, integration, importer and seed tests (Vitest) run against an invented market with
-  provider-format fixtures, so they need no keys and no network. Playwright end-to-end specs cover
-  each use-case group.
+- **Tests.** About 180 unit, integration, importer, seed and Lambda tests (Vitest) run against an
+  invented market with provider-format fixtures, so they need no keys and no network. 64 Playwright
+  end-to-end tests cover each use-case group. CI runs them all against real PostgreSQL and S3Mock
+  service containers.
 
 ## Background
 
@@ -172,8 +271,10 @@ steps in section 4. To use your existing database instead, set
 
 [`infra/`](infra/README.md) defines the whole AWS deployment in Terraform: CloudFront in front of the
 client in S3 and the API on EC2, RDS PostgreSQL, the S3 media bucket, the scheduled price-import
-Lambdas, alarms and a budget alert, sized for the free tier. GitHub Actions deploys every push to `main` that passes CI, assuming an IAM role
-through OIDC. [infra/README.md](infra/README.md) walks through the first setup.
+Lambdas, alarms and a budget alert, sized for the free tier (see [Architecture](#architecture)).
+GitHub Actions deploys every push to `main` that passes CI, assuming an IAM role through OIDC.
+[infra/README.md](infra/README.md) walks through the first setup, and what it costs after the free
+period (about $25 a month; `terraform destroy` takes it all down).
 
 The sample users' passwords above are public, so a deployment sets `DEMO_READ_ONLY=true`: anyone can
 log in as Joe or Jane and look around, but the server refuses those accounts' trades, lists, comments
