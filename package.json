@@ -5,7 +5,8 @@
     "shared",
     "server",
     "client",
-    "scripts"
+    "scripts",
+    "lambdas"
   ],
   "scripts": {
     "dev": "concurrently -n server,client \"npm:dev:server\" \"npm:dev:client\"",
@@ -13,6 +14,7 @@
     "dev:client": "npm run dev --workspace=client",
     "build": "npm run build --workspace=client",
     "build:server": "npm run build --workspace=server",
+    "build:lambdas": "npm run build --workspace=lambdas",
     "db:schema": "npm run db:schema --workspace=server --",
     "import:universe": "npm run import:universe --workspace=scripts --",
     "import:prices": "npm run import:prices --workspace=scripts --",

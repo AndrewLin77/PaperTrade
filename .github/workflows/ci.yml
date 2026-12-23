@@ -34,9 +34,10 @@ jobs:
         with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
       - run: npm ci --no-audit --no-fund
       - name: Type check every workspace
-        run: for w in shared server client scripts; do npx tsc --noEmit -p "$w" || exit 1; done
+        run: for w in shared server client scripts lambdas; do npx tsc --noEmit -p "$w" || exit 1; done
       - run: npm run build
       - run: npm run build:server
+      - run: npm run build:lambdas
 
   test:
     name: Unit and integration tests

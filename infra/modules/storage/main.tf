@@ -1,19 +1,23 @@
-# Storage: two private buckets. Nobody reads them directly; CloudFront does, with Origin Access Control.
+# Storage: three private buckets. CloudFront reads web and media, with Origin Access Control.
 #   web   - the built client (index.html, assets/); replaced on every deploy
 #   media - avatars/ (public through CloudFront, immutable), uploads/ (browser PUTs, pre-signed),
 #           exports/ (pre-signed downloads). uploads/ and exports/ are temporary and expire after a day.
+#   raw   - the price archive, raw/massive/grouped/<date>.json, written and read by the price Lambdas
+#           (modules/jobs). Kept, so any day can be loaded again; about 1 MB a trading day.
 
 locals {
   buckets = {
     web   = "${var.name}-web-${var.account_id}"
     media = "${var.name}-media-${var.account_id}"
+    raw   = "${var.name}-raw-${var.account_id}"
   }
 }
 
 resource "aws_s3_bucket" "this" {
   for_each = local.buckets
   bucket   = each.value
-  # Both hold only rebuildable or user-replaceable data; let terraform destroy empty them.
+  # All hold rebuildable or user-replaceable data (Massive serves past days again); let terraform
+  # destroy empty them.
   force_destroy = true
 }
 
@@ -79,4 +83,22 @@ resource "aws_s3_bucket_lifecycle_configuration" "media" {
       days_after_initiation = 1
     }
   }
+}
+
+# Nothing but the price Lambdas uses the raw bucket, so its policy only refuses plain HTTP. (CloudFront's
+# access to web and media is granted in modules/edge, with the same rule.)
+resource "aws_s3_bucket_policy" "raw" {
+  bucket = aws_s3_bucket.this["raw"].id
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Sid       = "DenyInsecureTransport"
+      Effect    = "Deny"
+      Principal = "*"
+      Action    = "s3:*"
+      Resource  = [aws_s3_bucket.this["raw"].arn, "${aws_s3_bucket.this["raw"].arn}/*"]
+      Condition = { Bool = { "aws:SecureTransport" = "false" } }
+    }]
+  })
+  depends_on = [aws_s3_bucket_public_access_block.this]
 }

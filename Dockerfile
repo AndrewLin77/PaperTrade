@@ -11,6 +11,7 @@ COPY shared/package.json shared/
 COPY server/package.json server/
 COPY client/package.json client/
 COPY scripts/package.json scripts/
+COPY lambdas/package.json lambdas/
 RUN npm ci --no-audit --no-fund
 COPY tsconfig.base.json ./
 COPY shared shared
@@ -26,6 +27,7 @@ COPY shared/package.json shared/
 COPY server/package.json server/
 COPY client/package.json client/
 COPY scripts/package.json scripts/
+COPY lambdas/package.json lambdas/
 RUN npm ci --omit=dev --workspace=@papertrade/server --no-audit --no-fund
 
 # ---- runtime ----

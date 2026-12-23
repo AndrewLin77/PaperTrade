@@ -25,6 +25,8 @@ export interface ObjectStore {
   head(key: string): Promise<StoredObject | null>;
   /** The first `bytes` bytes (fewer if the object is shorter). */
   readStart(key: string, bytes: number): Promise<Buffer>;
+  /** The whole object, or null when there is no such object. */
+  read(key: string): Promise<Buffer | null>;
   copy(from: string, to: string, o: PutOptions): Promise<void>;
   delete(key: string): Promise<void>;
 }
@@ -85,6 +87,16 @@ export class S3ObjectStore implements ObjectStore {
   async readStart(key: string, bytes: number): Promise<Buffer> {
     const out = await this.s3.send(new GetObjectCommand({ Bucket: this.bucket, Key: key, Range: `bytes=0-${bytes - 1}` }));
     return Buffer.from(await out.Body!.transformToByteArray());
+  }
+
+  async read(key: string): Promise<Buffer | null> {
+    try {
+      const out = await this.s3.send(new GetObjectCommand({ Bucket: this.bucket, Key: key }));
+      return Buffer.from(await out.Body!.transformToByteArray());
+    } catch (err) {
+      if (isNotFound(err)) return null;
+      throw err;
+    }
   }
 
   async copy(from: string, to: string, o: PutOptions): Promise<void> {

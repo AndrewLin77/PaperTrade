@@ -45,6 +45,10 @@ export class MemoryObjectStore implements ObjectStore {
     return e.body.subarray(0, bytes);
   }
 
+  async read(key: string): Promise<Buffer | null> {
+    return this.objects.get(key)?.body ?? null;
+  }
+
   async copy(from: string, to: string, o: PutOptions): Promise<void> {
     if (this.failNextCopy) {
       this.failNextCopy = false;

@@ -51,3 +51,8 @@ variable "image_tag_parameter_arn" {
 variable "deploy_config_parameter_arn" {
   type = string
 }
+
+variable "lambda_function_arns" {
+  description = "Functions whose code the deploy uploads (modules/jobs)."
+  type        = list(string)
+}

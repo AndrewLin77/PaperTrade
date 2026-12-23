@@ -44,10 +44,12 @@ describe.skipIf(!endpoint)('S3ObjectStore against S3Mock', () => {
     expect(res.status).toBe(200);
     expect(res.headers.get('content-disposition')).toContain('filename="papertrade-list-1.csv"');
     expect(await res.text()).toBe('Symbol\r\nAAPL\r\n');
+    expect((await store.read(key))?.toString()).toBe('Symbol\r\nAAPL\r\n');
     await store.delete(key);
   });
 
   it('reports a missing object as null', async () => {
     expect(await store.head(`nothing/${crypto.randomUUID()}`)).toBeNull();
+    expect(await store.read(`nothing/${crypto.randomUUID()}`)).toBeNull();
   });
 });
