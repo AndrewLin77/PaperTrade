@@ -1,4 +1,5 @@
-# CI: type checks, builds, unit/integration tests and end-to-end tests on every push and pull request.
+# CI: type checks, builds, unit/integration tests, end-to-end tests, and Terraform checks (format,
+# validate, tflint, Trivy) on every push and pull request.
 # The database tests run against a throwaway Postgres service; no API keys are needed (the tests use an
 # invented market). Make these jobs required checks on main (Settings → Branches) to block bad merges.
 name: CI
@@ -94,6 +95,36 @@ jobs:
             playwright-report/
             test-results/
           retention-days: 7
+
+  infra:
+    name: Terraform checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with: { terraform_version: 1.17.3, terraform_wrapper: false }
+      - name: Format
+        run: terraform fmt -check -recursive -diff infra
+      - name: Validate (no AWS access needed)
+        run: |
+          for dir in infra/bootstrap infra/envs/prod; do
+            terraform -chdir="$dir" init -backend=false -input=false -no-color > /dev/null
+            terraform -chdir="$dir" validate -no-color
+          done
+      - uses: terraform-linters/setup-tflint@v6
+        with: { tflint_version: v0.66.0 }
+      - name: Lint
+        working-directory: infra
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+        run: |
+          tflint --init
+          tflint --recursive --config "$PWD/.tflint.hcl" --format compact
+      # Accepted findings, each with its reason, are in infra/.trivyignore.yaml.
+      - name: Security scan (Trivy, HIGH and CRITICAL)
+        run: >-
+          docker run --rm -v "$PWD/infra:/src" -w /src aquasec/trivy:0.77.0
+          config --quiet --severity HIGH,CRITICAL --ignorefile .trivyignore.yaml --exit-code 1 .
 
   docker:
     name: Docker image

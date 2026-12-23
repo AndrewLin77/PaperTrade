@@ -1,0 +1,24 @@
+# Accepted findings from the Trivy IaC scan (CI fails on any other HIGH or CRITICAL one).
+# Each is a paid control left out to keep the deployment in the free tier, with what covers the risk.
+misconfigurations:
+  - id: AWS-0132
+    paths: ["bootstrap/main.tf", "modules/storage/main.tf"]
+    statement: >-
+      S3 buckets use SSE-S3 (AES-256, AWS-managed keys). A customer-managed KMS key costs $1 a month
+      per key and adds nothing for a single-account app; the buckets are private and TLS-only.
+  - id: AWS-0104
+    paths: ["modules/app/main.tf"]
+    statement: >-
+      The API host needs HTTPS out to AWS APIs (ECR, SSM, CloudWatch Logs) and package mirrors, whose
+      addresses are not fixed. Interface VPC endpoints would remove this but cost about $7 a month
+      each. Egress is limited to port 443, plus PostgreSQL inside the VPC.
+  - id: AWS-0011
+    paths: ["modules/edge/main.tf"]
+    statement: >-
+      AWS WAF costs at least $5 a month plus per-rule fees. The API rate-limits logins, sign-ups,
+      orders and comments itself (server/src/middleware/rateLimits.ts).
+  - id: AWS-0095
+    paths: ["modules/observability/main.tf"]
+    statement: >-
+      CloudWatch alarms cannot publish to an SNS topic encrypted with the AWS-managed key, and a
+      customer-managed key costs $1 a month. The topic carries alarm names and numbers only.

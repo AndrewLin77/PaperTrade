@@ -164,6 +164,13 @@ The database starts empty. Load it from your machine through port 5433, e.g.
 steps in section 4. To use your existing database instead, set
 `COMPOSE_DATABASE_URL=postgres://USER:PASSWORD@host.docker.internal:5432/papertrade`.
 
+### Or deploy it to AWS
+
+[`infra/`](infra/README.md) defines the whole AWS deployment in Terraform: CloudFront in front of the
+client in S3 and the API on EC2, RDS PostgreSQL, the S3 media bucket, alarms and a budget alert, sized
+for the free tier. GitHub Actions deploys every push to `main` that passes CI, assuming an IAM role
+through OIDC. [infra/README.md](infra/README.md) walks through the first setup.
+
 ## If something goes wrong
 
 | You see | Do this |
