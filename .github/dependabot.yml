@@ -1,4 +1,7 @@
 # Weekly dependency updates, grouped so they arrive as a few pull requests instead of dozens.
+# Major versions (React 19, Express 5, Vite 7, Node 26 and so on) change APIs and need code changes,
+# so they are ignored here and done by hand as their own pull requests. Minor and patch updates,
+# which carry most security fixes, still arrive.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -12,6 +15,9 @@ updates:
       production-dependencies:
         dependency-type: production
         update-types: [minor, patch]
+    ignore:
+      - dependency-name: '*'
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: github-actions
     directory: /
@@ -23,3 +29,6 @@ updates:
   - package-ecosystem: docker
     directory: /
     schedule: { interval: weekly, day: monday }
+    ignore:
+      - dependency-name: node
+        update-types: [version-update:semver-major]
