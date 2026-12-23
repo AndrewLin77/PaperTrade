@@ -104,7 +104,9 @@ export class App {
       autoLogging: { ignore: (req) => req.url?.startsWith('/api/health') ?? false },
       // One short line per request: no headers, so no cookies and no bloat in CloudWatch.
       serializers: {
-        req: (req) => ({ id: req.id, method: req.method, url: req.url, ip: req.remoteAddress }),
+        // req.raw.ip is Express's client address, which honours TRUST_PROXY (the viewer behind
+        // CloudFront); remoteAddress would be the proxy itself.
+        req: (req) => ({ id: req.id, method: req.method, url: req.url, ip: req.raw?.ip ?? req.remoteAddress }),
         res: (res) => ({ status: res.statusCode }),
       },
       customLogLevel: (_req, res, err) => (err || res.statusCode >= 500 ? 'error' : res.statusCode >= 400 ? 'warn' : 'info'),
