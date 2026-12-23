@@ -14,6 +14,10 @@
 A full-stack paper-trading platform: research real US stocks, publish rated recommendation lists,
 and trade with $100,000 of simulated money against real daily closing prices.
 
+**Live demo: https://d2gw7gujmt1i0p.cloudfront.net** · log in as `joe@shmo.com` / `12345678` to look
+around a demo account (read-only), or create your own account to trade. A non-commercial project;
+prices come from Massive's free plan.
+
 **App:** TypeScript · React · Vite · Node.js · Express · PostgreSQL<br>
 **Cloud:** AWS (CloudFront, EC2, RDS, S3, Lambda, EventBridge, SSM, CloudWatch) · Terraform · Docker<br>
 **Quality:** GitHub Actions CI/CD · Vitest · Playwright · CodeQL · tflint · Trivy
