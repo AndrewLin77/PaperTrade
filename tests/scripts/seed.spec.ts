@@ -230,9 +230,15 @@ describe.skipIf(!url)('generate and reset in the TEST database', () => {
     expect(bad).toEqual({ lists: 0, comments: 0 });
   });
 
+  it('every sample user is a demo account, since their passwords are public', async () => {
+    const [d] = await all(`SELECT count(*) FILTER (WHERE NOT is_demo)::int AS real FROM users`);
+    expect(d.real).toBe(0);
+  });
+
   it('new rows get ids after the generated ones', async () => {
     const [u] = await all(`INSERT INTO users (email, username, password_hash) VALUES ('new@x.com', 'New', 'x') RETURNING id`);
     expect(u.id).toBe(SizeProfile.TEST.counts.users + 1);
+    expect((await db.query('SELECT is_demo FROM users WHERE id = $1', [u.id])).rows[0].is_demo).toBe(false); // a registered account
     await db.query('DELETE FROM users WHERE id = $1', [u.id]);
   });
 

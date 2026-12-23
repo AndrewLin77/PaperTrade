@@ -6,7 +6,7 @@ import {
 import type { Database } from '../db/Database';
 import type { Hasher } from '../adapters/PasswordHasher';
 import { AuthError, ConflictError, NotFoundError, ServiceUnavailableError, ValidationError } from '../errors/AppError';
-import type { UserRepository } from '../repositories/UserRepository';
+import type { UserRecord, UserRepository } from '../repositories/UserRepository';
 import type { AvatarStorage } from './AvatarStorage';
 
 export interface UpdateAccountInput extends EditAccountInput {
@@ -29,7 +29,14 @@ export class AuthService {
     private readonly hasher: Hasher,
     private readonly avatarStorage: AvatarStorage | null = null,
     private readonly logCleanup: CleanupLog = () => {},
+    /** DEMO_READ_ONLY: demo accounts are read-only (the demoReadOnly middleware refuses their changes). */
+    private readonly demoReadOnly = false,
   ) {}
+
+  /** The account as its owner sees it. */
+  private view({ demo, ...user }: UserRecord): Me {
+    return { ...user, readOnly: demo && this.demoReadOnly };
+  }
 
   private avatars(): AvatarStorage {
     if (!this.avatarStorage) throw new ServiceUnavailableError('STORAGE_UNAVAILABLE', 'Avatar uploads are not available right now.');
@@ -64,11 +71,12 @@ export class AuthService {
     const creds = await this.users.findCredentials(email.trim());
     const ok = await this.hasher.verify(password, creds?.passwordHash ?? (await this.fakeHash()));
     if (!creds || !ok) throw new AuthError('BAD_CREDENTIALS', BAD_CREDENTIALS);
-    return (await this.users.findById(creds.id))!;
+    return this.view((await this.users.findById(creds.id))!);
   }
 
-  me(id: number): Promise<Me | null> {
-    return this.users.findById(id);
+  async me(id: number): Promise<Me | null> {
+    const user = await this.users.findById(id);
+    return user && this.view(user);
   }
 
   /** Spec 2.3: email cannot change; a new password needs the current one. */
@@ -98,7 +106,7 @@ export class AuthService {
     if (replaced > 0 && this.avatarStorage) {
       await this.avatarStorage.remove(id, replaced).catch((err) => this.logCleanup(err, `old avatar ${id}/${replaced}`));
     }
-    return me;
+    return this.view(me);
   }
 
   /**

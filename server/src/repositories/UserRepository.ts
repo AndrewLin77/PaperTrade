@@ -2,7 +2,10 @@
 import type { Me } from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
-const ME_COLUMNS = `id, email::text AS email, username, share_portfolio AS "sharePortfolio", avatar_version AS "avatarVersion"`;
+const ME_COLUMNS = `id, email::text AS email, username, share_portfolio AS "sharePortfolio", avatar_version AS "avatarVersion", is_demo AS demo`;
+
+/** A user row as the server reads it: the account plus whether it is a shared demo (sample) account. */
+export type UserRecord = Omit<Me, 'readOnly'> & { demo: boolean };
 
 export interface NewUser {
   email: string;
@@ -27,8 +30,14 @@ export class UserRepository extends BaseRepository {
     return row?.id ?? null;
   }
 
-  findById(id: number): Promise<Me | null> {
-    return this.one<Me>(`SELECT ${ME_COLUMNS} FROM users WHERE id = $1`, [id]);
+  /** AuthService turns `demo` into Me.readOnly, which also depends on the site's settings. */
+  findById(id: number): Promise<UserRecord | null> {
+    return this.one<UserRecord>(`SELECT ${ME_COLUMNS} FROM users WHERE id = $1`, [id]);
+  }
+
+  /** Whether this is a shared sample account (false for an unknown id). */
+  async isDemo(id: number): Promise<boolean> {
+    return (await this.one<{ d: boolean }>('SELECT is_demo AS d FROM users WHERE id = $1', [id]))?.d ?? false;
   }
 
   findCredentials(email: string): Promise<{ id: number; passwordHash: string } | null> {

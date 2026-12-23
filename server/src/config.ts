@@ -35,6 +35,8 @@ const schema = z.object({
   S3_PUBLIC_ENDPOINT: optionalUrl,
   /** Base URL where avatars/… objects are public. Default: the site itself in AWS (CloudFront), or the emulator's bucket URL. */
   MEDIA_URL: unsetIfEmpty(z.string().optional()),
+  /** Refuse every change from the demo (sample) accounts, whose passwords are public. On in AWS. */
+  DEMO_READ_ONLY: z.enum(['true', 'false']).default('false'),
 });
 
 export interface StorageConfig {
@@ -58,6 +60,7 @@ export class Config {
     readonly clientDistDir: string | null = null,
     readonly cookieSecure = env === 'prod',
     readonly storage: StorageConfig | null = null,
+    readonly demoReadOnly = false,
   ) {}
 
   /** Origins outside the site that the browser must be allowed to reach: S3 for uploads and images. */
@@ -113,6 +116,7 @@ export class Config {
       e.CLIENT_DIST_DIR ?? null,
       e.COOKIE_SECURE ? e.COOKIE_SECURE === 'true' : e.NODE_ENV === 'prod',
       storage,
+      e.DEMO_READ_ONLY === 'true',
     );
   }
 }

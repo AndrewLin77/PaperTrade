@@ -2,6 +2,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './state/AuthContext';
 import { ToastProvider } from './state/ToastContext';
 import TitleBar from './components/layout/TitleBar';
+import DemoBanner from './components/layout/DemoBanner';
 import ToastStack from './components/layout/ToastStack';
 import RequireAuth from './components/layout/RequireAuth';
 import WelcomeScreen from './screens/WelcomeScreen';
@@ -24,6 +25,7 @@ export default function App() {
       <ToastProvider>
         <BrowserRouter>
           <TitleBar />
+          <DemoBanner />
           <main>
             <Routes>
               <Route path="/" element={<WelcomeScreen />} />

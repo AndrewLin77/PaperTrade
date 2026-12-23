@@ -26,6 +26,8 @@ locals {
     S3_BUCKET       = module.storage.media_bucket.id
     S3_REGION       = var.region
     LOG_LEVEL       = var.log_level
+    # The sample accounts' passwords are in the README: on the public site they can look, not change.
+    DEMO_READ_ONLY = "true"
   }
 }
 

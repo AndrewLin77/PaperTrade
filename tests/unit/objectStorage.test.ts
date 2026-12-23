@@ -1,12 +1,12 @@
 // Avatars and downloads through object storage, against the in-memory store (no S3, no network).
 import { describe, expect, it } from 'vitest';
-import type { ListDetail, Me, TradeRow } from '../../shared/src';
+import type { ListDetail, TradeRow } from '../../shared/src';
 import type { Hasher } from '../../server/src/adapters/PasswordHasher';
 import { attachment } from '../../server/src/adapters/ObjectStore';
 import { AuthService } from '../../server/src/services/AuthService';
 import { AvatarStorage } from '../../server/src/services/AvatarStorage';
 import { ExportService, parseFormat, slug } from '../../server/src/services/ExportService';
-import type { UserRepository } from '../../server/src/repositories/UserRepository';
+import type { UserRecord, UserRepository } from '../../server/src/repositories/UserRepository';
 import { csvCell, toCsv } from '../../server/src/lib/csv';
 import { sniffImageType } from '../../server/src/lib/imageType';
 import { IMAGES, MemoryObjectStore } from '../fixtures/memoryObjectStore';
@@ -86,12 +86,12 @@ describe('AuthService with avatars', () => {
   const keep = { username: 'Joe Shmo', currentPassword: '', newPassword: '', confirmPassword: '' };
 
   function setup() {
-    const rows: (Me & { passwordHash: string })[] = [];
+    const rows: (UserRecord & { passwordHash: string })[] = [];
     let clock = 1700000000;
     const repo = {
       withTx: () => repo,
       create: async (u: { email: string; username: string; passwordHash: string }) => {
-        rows.push({ id: rows.length + 1, ...u, sharePortfolio: true, avatarVersion: 0 });
+        rows.push({ id: rows.length + 1, ...u, sharePortfolio: true, avatarVersion: 0, demo: false });
         return rows.length;
       },
       findById: async (id: number) => {

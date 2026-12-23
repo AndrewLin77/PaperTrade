@@ -1,8 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Me } from '../../shared/src/api';
 import type { Hasher } from '../../server/src/adapters/PasswordHasher';
 import { AuthService } from '../../server/src/services/AuthService';
-import type { UserRepository } from '../../server/src/repositories/UserRepository';
+import type { UserRecord, UserRepository } from '../../server/src/repositories/UserRepository';
 
 // In-memory stand-ins: no database, no bcrypt.
 const hasher: Hasher = {
@@ -11,12 +10,12 @@ const hasher: Hasher = {
 };
 
 function fakeUsers() {
-  const rows: (Me & { passwordHash: string })[] = [];
+  const rows: (UserRecord & { passwordHash: string })[] = [];
   const repo = {
     withTx: () => repo,
     create: async (u: { email: string; username: string; passwordHash: string }) => {
       if (rows.some((r) => r.email.toLowerCase() === u.email.toLowerCase())) return null;
-      rows.push({ id: rows.length + 1, email: u.email, username: u.username, passwordHash: u.passwordHash, sharePortfolio: true, avatarVersion: 0 });
+      rows.push({ id: rows.length + 1, email: u.email, username: u.username, passwordHash: u.passwordHash, sharePortfolio: true, avatarVersion: 0, demo: false });
       return rows.length;
     },
     findById: async (id: number) => {

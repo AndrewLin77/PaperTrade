@@ -8,6 +8,8 @@ export interface Me {
   sharePortfolio: boolean;
   /** 0 = no avatar. Changes on every upload, so the avatar URL can be cached forever. */
   avatarVersion: number;
+  /** A shared demo account on a site that keeps those read-only: the server refuses its changes. */
+  readOnly: boolean;
 }
 
 /** Error body sent with every non-2xx response. */

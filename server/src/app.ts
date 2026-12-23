@@ -11,6 +11,7 @@ import type { Config } from './config';
 import { Database } from './db/Database';
 import { PasswordHasher, type Hasher } from './adapters/PasswordHasher';
 import { NotFoundError } from './errors/AppError';
+import { demoReadOnly } from './middleware/demoReadOnly';
 import { errorHandler } from './middleware/errorHandler';
 import { noStore } from './middleware/noStore';
 import { cloudFrontProto, sameOriginOnly, securityHeaders } from './middleware/security';
@@ -69,7 +70,7 @@ export class App {
 
     // Repositories → services → controllers
     const users = new UserRepository(db);
-    const auth = new AuthService(db, users, hasher, avatars, (err, what) => logger.warn({ err }, `could not delete ${what}`));
+    const auth = new AuthService(db, users, hasher, avatars, (err, what) => logger.warn({ err }, `could not delete ${what}`), config.demoReadOnly);
     const securities = new SecurityRepository(db);
     const market = new MarketService(securities);
     const portfolios = new PortfolioRepository(db);
@@ -140,6 +141,7 @@ export class App {
     });
     api.use(sameOriginOnly(config.allowedOrigins));
     if (config.env !== 'test') api.use(rateLimits()); // e2e tests log in hundreds of times
+    if (config.demoReadOnly) api.use(demoReadOnly(users));
     for (const c of controllers) api.use(c.build());
     api.use((_req, _res, next) => next(new NotFoundError('NOT_FOUND', 'No such API endpoint.')));
     app.use('/api', api);
