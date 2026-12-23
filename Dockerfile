@@ -4,7 +4,7 @@
 # The built client is included at /app/client/dist; set CLIENT_DIST_DIR to serve it from the API.
 
 # ---- build: compile the server bundle and the client ----
-FROM node:24-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json shared/
@@ -19,7 +19,7 @@ COPY client client
 RUN npm run build:server && npm run build
 
 # ---- deps: production packages for the server only ----
-FROM node:24-alpine AS deps
+FROM node:26-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY shared/package.json shared/
@@ -29,7 +29,7 @@ COPY scripts/package.json scripts/
 RUN npm ci --omit=dev --workspace=@papertrade/server --no-audit --no-fund
 
 # ---- runtime ----
-FROM node:24-alpine
+FROM node:26-alpine
 ENV NODE_ENV=prod PORT=4000
 WORKDIR /app
 COPY --from=deps --chown=node:node /app/node_modules node_modules
