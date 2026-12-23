@@ -1,6 +1,6 @@
 // AuthService — register, login, me, updateAccount (spec 2.1–2.3, 2.31).
 import {
-  collectErrors, validateAvatar, validateCreateAccount, validateEditAccount,
+  collectErrors, isChangingPassword, validateAvatar, validateCreateAccount, validateEditAccount,
   type CreateAccountInput, type EditAccountInput, type Me,
 } from '@papertrade/shared';
 import type { Database } from '../db/Database';
@@ -76,17 +76,7 @@ export class AuthService {
     };
     if (Object.keys(errors).length > 0) throw new ValidationError('INVALID', 'Please fix the highlighted fields.', errors);
 
-    let passwordHash: string | undefined;
-    if (input.newPassword !== '') {
-      const current = await this.users.passwordHash(id);
-      if (current === null) throw new NotFoundError('NOT_FOUND', 'Account not found.');
-      if (!(await this.hasher.verify(input.currentPassword, current))) {
-        throw new ValidationError('WRONG_PASSWORD', 'Your current password is incorrect.', {
-          currentPassword: 'Your current password is incorrect.',
-        });
-      }
-      passwordHash = await this.hasher.hash(input.newPassword);
-    }
+    const passwordHash = isChangingPassword(input) ? await this.replacementHash(id, input) : undefined;
 
     return this.db.transaction(async (tx) => {
       const users = this.users.withTx(tx);
@@ -97,6 +87,21 @@ export class AuthService {
       if (!me) throw new NotFoundError('NOT_FOUND', 'Account not found.');
       return me;
     });
+  }
+
+  /**
+   * The hash of the new password, only after the current password is proved. Every way to a new
+   * password hash passes through this check, so skipping it can only mean keeping the old password.
+   */
+  private async replacementHash(id: number, input: EditAccountInput): Promise<string> {
+    const current = await this.users.passwordHash(id);
+    if (current === null) throw new NotFoundError('NOT_FOUND', 'Account not found.');
+    if (!(await this.hasher.verify(input.currentPassword, current))) {
+      throw new ValidationError('WRONG_PASSWORD', 'Your current password is incorrect.', {
+        currentPassword: 'Your current password is incorrect.',
+      });
+    }
+    return this.hasher.hash(input.newPassword);
   }
 
   private fakeHash(): Promise<string> {
