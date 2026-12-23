@@ -25,7 +25,7 @@
     "snapshots": "npm run snapshots --workspace=scripts"
   },
   "devDependencies": {
-    "@playwright/test": "^1.48.0",
+    "@playwright/test": "^1.66.1",
     "concurrently": "^9.1.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
