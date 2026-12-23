@@ -482,8 +482,10 @@ export class SampleDataGenerator {
   static async save(db: Queryable, d: SampleData): Promise<void> {
     const ts = (x: Date | null) => (x === null ? null : x.toISOString());
     await insertRows(db, 'users',
-      [['id', 'int'], ['email', 'citext'], ['username', 'text'], ['password_hash', 'text'], ['share_portfolio', 'bool'], ['cash', 'numeric'], ['created_at', 'timestamptz']],
-      d.users.map((u) => [u.id, u.email, u.username, u.passwordHash, u.sharePortfolio, u.cash, ts(u.createdAt)]));
+      [['id', 'int'], ['email', 'citext'], ['username', 'text'], ['password_hash', 'text'], ['share_portfolio', 'bool'], ['cash', 'numeric'], ['created_at', 'timestamptz'],
+        ['is_demo', 'bool']],
+      // Every sample user is a demo account: their passwords are published (read-only with DEMO_READ_ONLY).
+      d.users.map((u) => [u.id, u.email, u.username, u.passwordHash, u.sharePortfolio, u.cash, ts(u.createdAt), true]));
     await insertRows(db, 'lists',
       [['id', 'int'], ['owner_id', 'int'], ['name', 'text'], ['description', 'text'], ['published_at', 'timestamptz'], ['copied_from_id', 'int'],
         ['created_at', 'timestamptz'], ['updated_at', 'timestamptz'], ['item_count', 'int'], ['like_count', 'int'], ['comment_count', 'int']],

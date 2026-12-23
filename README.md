@@ -171,6 +171,10 @@ client in S3 and the API on EC2, RDS PostgreSQL, the S3 media bucket, alarms and
 for the free tier. GitHub Actions deploys every push to `main` that passes CI, assuming an IAM role
 through OIDC. [infra/README.md](infra/README.md) walks through the first setup.
 
+The sample users' passwords above are public, so a deployment sets `DEMO_READ_ONLY=true`: anyone can
+log in as Joe or Jane and look around, but the server refuses those accounts' trades, lists, comments
+and account changes, and a banner suggests creating an account instead. Locally the setting is off.
+
 ## If something goes wrong
 
 | You see | Do this |
