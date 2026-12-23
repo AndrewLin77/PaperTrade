@@ -11,6 +11,7 @@ import PortfolioSummary from '../components/portfolio/PortfolioSummary';
 import PositionsTable from '../components/portfolio/PositionsTable';
 import TradeHistoryTable from '../components/portfolio/TradeHistoryTable';
 import Pager from '../components/common/Pager';
+import DownloadButtons from '../components/common/DownloadButtons';
 import TradeModal, { describeFill } from '../modals/TradeModal';
 import VerifyStartOverModal from '../modals/VerifyStartOverModal';
 
@@ -72,7 +73,10 @@ export default function PortfolioScreen() {
       )}
 
       <section className="card panel trade-history" aria-labelledby="trades-title">
-        <h2 id="trades-title">Trade history</h2>
+        <div className="panel-heading">
+          <h2 id="trades-title">Trade history</h2>
+          {t && t.total > 0 && <DownloadButtons what="your trades" fetchLink={portfolioApi.downloadTrades} />}
+        </div>
         {trades.error && !t ? (
           <div className="form-error" role="alert">
             {trades.error.message} <button type="button" className="link-button" onClick={trades.reload}>Try again</button>

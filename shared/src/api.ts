@@ -16,3 +16,15 @@ export interface ApiErrorBody {
   message: string;
   fields?: Record<string, string>;
 }
+
+/** File formats a list or trade history can be downloaded in. */
+export const EXPORT_FORMATS = ['csv', 'json'] as const;
+export type ExportFormat = (typeof EXPORT_FORMATS)[number];
+
+/** A short-lived download link (a pre-signed URL to the file in storage). */
+export interface ExportLink {
+  url: string;
+  filename: string;
+  /** Seconds the link works for. */
+  expiresIn: number;
+}

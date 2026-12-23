@@ -117,6 +117,11 @@ export class TradingService {
     return { rows, total, page, pageSize: TRADE_PAGE_SIZE };
   }
 
+  /** Every trade, newest first, for a download. */
+  allTrades(userId: number): Promise<TradeRow[]> {
+    return this.portfolios.allTrades(userId);
+  }
+
   /** Spec 2.13: back to $100,000 with no positions or trades, all or nothing. */
   async startOver(userId: number): Promise<void> {
     await this.db.transaction(async (tx) => {

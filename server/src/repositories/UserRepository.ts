@@ -1,4 +1,4 @@
-// UserRepository — users and user_avatars.
+// UserRepository — users. Avatar images live in object storage (AvatarStorage); only the version is here.
 import type { Me } from '@papertrade/shared';
 import { BaseRepository } from './BaseRepository';
 
@@ -14,11 +14,6 @@ export interface UserPatch {
   username?: string;
   passwordHash?: string;
   sharePortfolio?: boolean;
-}
-
-export interface AvatarImage {
-  mimeType: string;
-  data: Buffer;
 }
 
 export class UserRepository extends BaseRepository {
@@ -57,27 +52,25 @@ export class UserRepository extends BaseRepository {
   }
 
   /**
-   * Stores the avatar and gives it a new version. The version is at least the current time in seconds,
-   * so it never repeats even after a removal, and browsers can cache /users/:id/avatar?v=N forever.
+   * Gives the user a new avatar version and returns it. The version is at least the current time in
+   * seconds, so it never repeats even after a removal, and each version's image can be cached for good.
    */
-  async setAvatar(id: number, image: AvatarImage): Promise<void> {
-    await this.sql.query(
-      `INSERT INTO user_avatars (user_id, mime_type, data) VALUES ($1, $2, $3)
-       ON CONFLICT (user_id) DO UPDATE SET mime_type = EXCLUDED.mime_type, data = EXCLUDED.data`,
-      [id, image.mimeType, image.data],
-    );
-    await this.sql.query(
-      `UPDATE users SET avatar_version = GREATEST(avatar_version + 1, extract(epoch FROM now())::int) WHERE id = $1`,
+  async nextAvatarVersion(id: number): Promise<number> {
+    const row = await this.one<{ v: number }>(
+      `UPDATE users SET avatar_version = GREATEST(avatar_version + 1, extract(epoch FROM now())::int)
+       WHERE id = $1 RETURNING avatar_version AS v`,
       [id],
     );
+    if (!row) throw new Error(`No user ${id}`);
+    return row.v;
   }
 
-  async removeAvatar(id: number): Promise<void> {
-    await this.sql.query('DELETE FROM user_avatars WHERE user_id = $1', [id]);
+  async clearAvatar(id: number): Promise<void> {
     await this.sql.query('UPDATE users SET avatar_version = 0 WHERE id = $1', [id]);
   }
 
-  avatar(id: number): Promise<AvatarImage | null> {
-    return this.one<AvatarImage>('SELECT mime_type AS "mimeType", data FROM user_avatars WHERE user_id = $1', [id]);
+  /** The current avatar version (0 = none), or null when there is no such user. */
+  async avatarVersion(id: number): Promise<number | null> {
+    return (await this.one<{ v: number }>('SELECT avatar_version AS v FROM users WHERE id = $1', [id]))?.v ?? null;
   }
 }

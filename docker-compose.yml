@@ -1,0 +1,60 @@
+# The whole app in containers, built the way it runs in production:
+#   docker compose up --build        then open http://localhost:8080
+# Just the file storage, for `npm run dev` and the tests (avatars and downloads):
+#   docker compose up -d s3
+# Postgres is published on port 5433, so the import and seed scripts can fill it from your machine:
+#   DATABASE_URL=postgres://postgres:postgres@localhost:5433/papertrade npm run import:universe   (etc.)
+# Or use your existing local database: COMPOSE_DATABASE_URL=postgres://…@host.docker.internal:5432/papertrade
+# (DATABASE_URL in .env is for running outside Docker, where the database is at localhost.)
+name: papertrade
+
+services:
+  db:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: papertrade
+    ports: ["5433:5432"]
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d papertrade"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  # S3Mock: an S3-compatible server standing in for Amazon S3 on your machine. Files live in the container.
+  s3:
+    image: adobe/s3mock:5.2.3
+    environment:
+      COM_ADOBE_TESTING_S3MOCK_STORE_INITIAL_BUCKETS: papertrade-media,papertrade-test
+    ports: ["9090:9090"]
+
+  migrate:
+    build: .
+    image: papertrade:local
+    command: ["node", "server/dist/applySchema.js"]
+    environment:
+      DATABASE_URL: ${COMPOSE_DATABASE_URL:-postgres://postgres:postgres@db:5432/papertrade}
+    depends_on:
+      db: { condition: service_healthy }
+
+  app:
+    build: .
+    image: papertrade:local
+    environment:
+      NODE_ENV: prod
+      DATABASE_URL: ${COMPOSE_DATABASE_URL:-postgres://postgres:postgres@db:5432/papertrade}
+      SESSION_SECRET: ${SESSION_SECRET:?Set SESSION_SECRET (32+ characters) in .env or the shell}
+      CLIENT_DIST_DIR: /app/client/dist
+      COOKIE_SECURE: "false" # plain http://localhost; in AWS, CloudFront serves HTTPS and this stays on
+      S3_BUCKET: papertrade-media
+      S3_ENDPOINT: http://s3:9090               # how the API reaches S3Mock
+      S3_PUBLIC_ENDPOINT: http://localhost:9090 # how your browser reaches it
+    ports: ["8080:4000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      s3: { condition: service_started }
+
+volumes:
+  pgdata:

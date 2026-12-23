@@ -5,9 +5,11 @@ import { optionalAuth } from '../middleware/optionalAuth';
 import { requireAuth } from '../middleware/requireAuth';
 import type { ListService } from '../services/ListService';
 import { BaseController } from './BaseController';
+import { ServiceUnavailableError } from '../errors/AppError';
+import { parseFormat, type ExportService } from '../services/ExportService';
 
 export class ListController extends BaseController {
-  constructor(private readonly lists: ListService) {
+  constructor(private readonly lists: ListService, private readonly exports: ExportService | null = null) {
     super();
   }
 
@@ -41,6 +43,14 @@ export class ListController extends BaseController {
       res.status(201);
       return result;
     });
+    // Anyone who may view the list may download it: published lists for everyone, drafts for their owner.
+    this.post('/lists/:id/export', optionalAuth, async (req) => {
+      const format = parseFormat(req.body?.format);
+      const list = await this.lists.get(ListController.id(req.params.id), req.viewerId ?? null);
+      if (!this.exports) throw new ServiceUnavailableError('STORAGE_UNAVAILABLE', 'Downloads are not available right now.');
+      return this.exports.list(list, format);
+    });
+
     this.delete('/lists/:id', requireAuth, (req) => this.lists.remove(req.viewerId!, ListController.id(req.params.id)));
 
     this.put('/lists/:id/like', requireAuth, (req) => this.lists.like(req.viewerId!, ListController.id(req.params.id), true));

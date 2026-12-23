@@ -80,14 +80,10 @@ test.describe('Create Account', () => {
     await expect(page.getByText('Avatar must be a PNG, JPEG or WebP image.')).toBeVisible();
     await expect(create).toBeDisabled();
 
-    // The server refuses it too, whatever the browser allows.
-    const res = await page.request.post('/api/auth/register', {
-      multipart: {
-        email: NEW.email, username: NEW.username, password: NEW.password, confirmPassword: NEW.password,
-        avatar: { name: 'cat.gif', mimeType: 'image/gif', buffer: Buffer.from('GIF89a') },
-      },
-    });
+    // The server refuses it too, whatever the browser allows: it will not even sign an upload for it.
+    const res = await page.request.post('/api/uploads/avatar', { data: { contentType: 'image/gif', size: 6 } });
     expect(res.status()).toBe(400);
+    expect((await res.json()).fields.avatar).toBe('Avatar must be a PNG, JPEG or WebP image.');
     expect(await sql('SELECT 1 FROM users WHERE email = $1', [NEW.email])).toHaveLength(0);
   });
 });

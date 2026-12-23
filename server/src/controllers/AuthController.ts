@@ -1,12 +1,15 @@
 // AuthController — POST /auth/register, /auth/login, /auth/logout; GET /auth/me; PATCH /account;
-// GET /users/:id/avatar.
+// POST /uploads/avatar; GET /users/:id/avatar.
 import type { Request, Response } from 'express';
-import { NotFoundError } from '../errors/AppError';
+import { NotFoundError, ServiceUnavailableError, ValidationError } from '../errors/AppError';
 import { requireAuth } from '../middleware/requireAuth';
-import { uploadAvatar } from '../middleware/uploadAvatar';
 import type { AuthService } from '../services/AuthService';
+import { AvatarStorage } from '../services/AvatarStorage';
 import type { UserRepository } from '../repositories/UserRepository';
 import { BaseController } from './BaseController';
+
+/** Upload tickets a session may still use; older ones are forgotten (and expire in S3 anyway). */
+const MAX_PENDING_UPLOADS = 5;
 
 export const SESSION_COOKIE = 'wh.sid';
 
@@ -19,17 +22,52 @@ const save = (req: Request) => new Promise<void>((ok, fail) => req.session.save(
 const destroy = (req: Request) => new Promise<void>((ok, fail) => req.session.destroy((e) => (e ? fail(e) : ok())));
 
 export class AuthController extends BaseController {
-  constructor(private readonly auth: AuthService, private readonly users: UserRepository) {
+  constructor(
+    private readonly auth: AuthService,
+    private readonly users: UserRepository,
+    private readonly avatars: AvatarStorage | null = null,
+  ) {
     super();
   }
 
+  /**
+   * The upload named in the request body, if this session was given its ticket. Binding tickets to the
+   * session means nobody can claim an image someone else uploaded. Used up only when the save succeeds,
+   * so a form refused for another reason (say, an email already taken) can be sent again as it is.
+   */
+  private static pendingUpload(req: Request): string | undefined {
+    const id = req.body?.avatarUpload;
+    if (id === undefined || id === null || id === '') return undefined;
+    const pending = req.session.avatarUploads ?? [];
+    if (!AvatarStorage.isUploadId(id) || !pending.includes(id)) {
+      const message = 'The image upload has expired. Please choose the image again.';
+      throw new ValidationError('INVALID', message, { avatar: message });
+    }
+    return id;
+  }
+
+  private static useUp(req: Request, id: string | undefined): void {
+    if (id) req.session.avatarUploads = (req.session.avatarUploads ?? []).filter((p) => p !== id);
+  }
+
   protected routes(): void {
-    this.post('/auth/register', uploadAvatar, async (req: Request, res: Response) => {
+    // Step 1 of an avatar change, for guests (Create Account) and users alike: a signed upload URL.
+    this.post('/uploads/avatar', async (req: Request) => {
+      if (!this.avatars) throw new ServiceUnavailableError('STORAGE_UNAVAILABLE', 'Avatar uploads are not available right now.');
+      const ticket = await this.avatars.ticket(req.body ?? {});
+      req.session.avatarUploads = [...(req.session.avatarUploads ?? []), ticket.uploadId].slice(-MAX_PENDING_UPLOADS);
+      await save(req);
+      return ticket;
+    });
+
+    this.post('/auth/register', async (req: Request, res: Response) => {
       const b = req.body ?? {};
+      const upload = AuthController.pendingUpload(req);
       await this.auth.register(
         { email: str(b.email), username: str(b.username), password: str(b.password), confirmPassword: str(b.confirmPassword) },
-        req.file,
+        upload,
       );
+      AuthController.useUp(req, upload);
       res.status(201);
       return { ok: true };
     });
@@ -55,8 +93,9 @@ export class AuthController extends BaseController {
       return { user };
     });
 
-    this.patch('/account', requireAuth, uploadAvatar, async (req: Request) => {
+    this.patch('/account', requireAuth, async (req: Request) => {
       const b = req.body ?? {};
+      const upload = AuthController.pendingUpload(req);
       const user = await this.auth.updateAccount(
         req.viewerId!,
         {
@@ -67,22 +106,22 @@ export class AuthController extends BaseController {
           sharePortfolio: bool(b.sharePortfolio),
           removeAvatar: bool(b.removeAvatar),
         },
-        req.file,
+        upload,
       );
+      AuthController.useUp(req, upload);
       return { user };
     });
 
-    // Public: avatars appear beside lists and comments. Cached for good, since ?v= changes on each upload.
+    // Public: avatars appear beside lists and comments. This stable URL redirects to the image file
+    // (in AWS, the same site through CloudFront). ?v= changes on every upload, so a redirect for the
+    // current version can be cached for good.
     this.get('/users/:id/avatar', async (req: Request, res: Response) => {
       const id = BaseController.id(req.params.id);
-      const image = id === null ? null : await this.users.avatar(id);
-      if (!image) throw new NotFoundError('NOT_FOUND', 'No avatar.');
-      res.set({
-        'Content-Type': image.mimeType,
-        'Cache-Control': 'public, max-age=31536000, immutable',
-        'X-Content-Type-Options': 'nosniff',
-      });
-      res.send(image.data);
+      const version = id === null ? null : await this.users.avatarVersion(id);
+      if (!this.avatars || id === null || !version) throw new NotFoundError('NOT_FOUND', 'No avatar.');
+      const current = req.query.v === String(version);
+      res.set('Cache-Control', current ? 'public, max-age=31536000, immutable' : 'no-cache');
+      res.redirect(302, this.avatars.publicUrl(id, version));
       return undefined;
     });
   }

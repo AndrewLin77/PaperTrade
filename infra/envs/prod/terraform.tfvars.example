@@ -1,0 +1,10 @@
+# Copy to terraform.tfvars (gitignored) and fill in.
+alert_email = "you@example.com"
+
+# Defaults, shown for reference:
+# region                 = "us-east-1"
+# github_repository      = "AndrewLin77/PaperTrade"
+# instance_type          = "t3.micro"
+# db_instance_class      = "db.t4g.micro"
+# db_deletion_protection = true   # set false and apply before terraform destroy
+# monthly_budget_usd     = 1

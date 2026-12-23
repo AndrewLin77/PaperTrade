@@ -1,0 +1,48 @@
+#!/bin/bash
+# First boot of the API host (Amazon Linux 2023). Any change here replaces the instance, which keeps
+# no state of its own: configuration comes from SSM, the image from ECR, data from RDS and S3.
+set -euo pipefail
+
+# The Elastic IP is attached a few seconds after boot; retry network steps through the switch.
+retry() {
+  for i in 1 2 3 4 5 6 7 8 9 10; do
+    "$@" && return 0
+    echo "Attempt $i of: $* failed; retrying"
+    sleep 10
+  done
+  return 1
+}
+
+retry dnf install -y docker
+systemctl enable --now docker
+
+# 1 GB of swap next to the micro instance's 1 GB of memory, so a busy moment does not kill Node.
+if [ ! -f /swapfile ]; then
+  dd if=/dev/zero of=/swapfile bs=1M count=1024
+  chmod 600 /swapfile
+  mkswap /swapfile
+  swapon /swapfile
+  echo '/swapfile none swap defaults 0 0' >> /etc/fstab
+fi
+
+install -d -m 0700 /etc/papertrade /opt/papertrade
+
+# RDS certificate authorities, so the API verifies the database's certificate (sslmode=verify-full).
+retry curl -fsSL -o /etc/papertrade/rds-ca.pem https://truststore.pki.rds.amazonaws.com/global/global-bundle.pem
+chmod 0644 /etc/papertrade/rds-ca.pem
+
+cat > /etc/papertrade/deploy.conf <<'EOF'
+REGION=${region}
+PARAMETER_PREFIX=${parameter_prefix}
+REPOSITORY_URL=${repository_url}
+LOG_GROUP=${log_group}
+CA_BUNDLE=${ca_bundle_path}
+EOF
+
+base64 -d > /opt/papertrade/deploy.sh <<'EOF'
+${deploy_script}
+EOF
+chmod 0700 /opt/papertrade/deploy.sh
+
+# Start the current release, if one has been deployed (a replaced instance comes back on its own).
+retry /opt/papertrade/deploy.sh

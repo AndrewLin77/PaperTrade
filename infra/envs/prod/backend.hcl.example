@@ -1,0 +1,6 @@
+# Copy to backend.hcl (gitignored), or paste the backend_hcl output of infra/bootstrap.
+bucket       = "papertrade-tfstate-<account id>"
+key          = "prod/terraform.tfstate"
+region       = "us-east-1"
+use_lockfile = true
+encrypt      = true

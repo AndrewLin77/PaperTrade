@@ -1,0 +1,134 @@
+# Deploy to AWS after CI passes on main (or by hand from the Actions tab):
+#   1. build the API image and push it to ECR, tagged with the commit
+#   2. release it on the API host through SSM Run Command (migrations, container swap, health check,
+#      automatic rollback; see infra/modules/app/deploy.sh)
+#   3. publish the client from the same image to the web bucket and refresh CloudFront
+#
+# AWS access is by GitHub OIDC: the job assumes an IAM role that trusts only this repository's
+# "production" environment, so no AWS keys are stored in GitHub. The one setting is the repository
+# variable AWS_DEPLOY_ROLE_ARN (terraform output github_setup_command); until it exists, nothing runs.
+name: Deploy
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+# One deploy at a time, and never cancel one halfway.
+concurrency:
+  group: deploy-production
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'us-east-1' }}
+  DEPLOY_CONFIG: ${{ vars.DEPLOY_CONFIG_PARAMETER || '/papertrade/prod/deploy-config' }}
+  SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+
+jobs:
+  deploy:
+    name: Deploy to production
+    if: >-
+      vars.AWS_DEPLOY_ROLE_ARN != '' && (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment:
+      name: production
+      url: ${{ steps.config.outputs.site_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: '${{ env.SHA }}' }
+
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Read the deployment's resource names
+        id: config
+        run: |
+          config=$(aws ssm get-parameter --name "$DEPLOY_CONFIG" --query Parameter.Value --output text)
+          for key in repository_url instance_id web_bucket distribution_id image_tag_param site_url; do
+            echo "$key=$(jq -r ".$key" <<< "$config")" >> "$GITHUB_OUTPUT"
+          done
+          echo "image=$(jq -r .repository_url <<< "$config"):$SHA" >> "$GITHUB_OUTPUT"
+
+      - uses: aws-actions/amazon-ecr-login@v2
+
+      # Tags are immutable: a re-run for the same commit reuses the image it already pushed.
+      - name: Check for an existing image
+        id: existing
+        env: { REPOSITORY_URL: '${{ steps.config.outputs.repository_url }}' }
+        run: |
+          if aws ecr describe-images --repository-name "${REPOSITORY_URL#*/}" --image-ids imageTag="$SHA" > /dev/null 2>&1; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.existing.outputs.found != 'true'
+        uses: docker/setup-buildx-action@v4
+
+      - name: Build and push the image
+        if: steps.existing.outputs.found != 'true'
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          platforms: linux/amd64
+          push: true
+          tags: ${{ steps.config.outputs.image }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Release the API
+        env:
+          INSTANCE_ID: ${{ steps.config.outputs.instance_id }}
+          IMAGE_TAG_PARAM: ${{ steps.config.outputs.image_tag_param }}
+        run: |
+          aws ssm put-parameter --name "$IMAGE_TAG_PARAM" --value "$SHA" --type String --overwrite > /dev/null
+          command_id=$(aws ssm send-command --instance-ids "$INSTANCE_ID" \
+            --document-name AWS-RunShellScript --comment "Deploy ${SHA::12}" --timeout-seconds 600 \
+            --parameters 'commands=["/opt/papertrade/deploy.sh"]' --query Command.CommandId --output text)
+
+          status=Pending
+          for _ in $(seq 120); do
+            sleep 5
+            status=$(aws ssm get-command-invocation --command-id "$command_id" --instance-id "$INSTANCE_ID" \
+              --query Status --output text 2> /dev/null || echo Pending)
+            case "$status" in Pending|InProgress|Delayed) ;; *) break ;; esac
+          done
+
+          aws ssm get-command-invocation --command-id "$command_id" --instance-id "$INSTANCE_ID" \
+            --query '[StandardOutputContent, StandardErrorContent]' --output text
+          echo "Deploy command finished: $status"
+          [ "$status" = Success ]
+
+      # The client comes out of the image just released, so the two always match.
+      - name: Publish the client
+        env:
+          IMAGE: ${{ steps.config.outputs.image }}
+          BUCKET: ${{ steps.config.outputs.web_bucket }}
+          DISTRIBUTION_ID: ${{ steps.config.outputs.distribution_id }}
+        run: |
+          docker pull --quiet "$IMAGE"
+          container=$(docker create "$IMAGE")
+          docker cp "$container:/app/client/dist" web
+          docker rm "$container" > /dev/null
+
+          # Hashed assets first and cached for a year; old ones stay for pages loaded before this deploy.
+          aws s3 sync web/assets "s3://$BUCKET/assets" --cache-control "public, max-age=31536000, immutable"
+          # Then index.html and the other unhashed files, which browsers must revalidate.
+          aws s3 sync web "s3://$BUCKET" --exclude "assets/*" --delete --cache-control "no-cache"
+          aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION_ID" --paths "/*" \
+            --query Invalidation.Id --output text
+
+      - name: Smoke test
+        env: { SITE_URL: '${{ steps.config.outputs.site_url }}' }
+        run: |
+          curl -fsS --retry 5 --retry-all-errors --retry-delay 5 "$SITE_URL/api/health"
+          curl -fsS -o /dev/null --retry 3 --retry-delay 5 "$SITE_URL/"
+          echo "Deployed ${SHA::12} to $SITE_URL"

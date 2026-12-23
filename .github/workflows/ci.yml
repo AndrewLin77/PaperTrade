@@ -1,0 +1,143 @@
+# CI: type checks, builds, unit/integration tests, end-to-end tests, and Terraform checks (format,
+# validate, tflint, Trivy) on every push and pull request.
+# The database tests run against a throwaway Postgres service; no API keys are needed (the tests use an
+# invented market). Make these jobs required checks on main (Settings → Branches) to block bad merges.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: 24
+  # Two names on one server: the tests refuse to run unless TEST_DATABASE_URL differs from DATABASE_URL.
+  DATABASE_URL: postgres://postgres:postgres@localhost:5432/papertrade
+  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/papertrade_test
+
+jobs:
+  verify:
+    name: Type check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - name: Type check every workspace
+        run: for w in shared server client scripts; do npx tsc --noEmit -p "$w" || exit 1; done
+      - run: npm run build
+      - run: npm run build:server
+
+  test:
+    name: Unit and integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 30
+      s3:
+        image: adobe/s3mock:5.2.3
+        ports: ['9090:9090']
+    env:
+      S3_TEST_ENDPOINT: http://localhost:9090
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run db:schema:test
+      - run: npm test
+
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 2s --health-timeout 3s --health-retries 30
+      s3:
+        image: adobe/s3mock:5.2.3
+        ports: ['9090:9090']
+    env:
+      S3_ENDPOINT: http://localhost:9090
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: '${{ env.NODE_VERSION }}', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm run db:schema:test
+      - run: npm run test:e2e
+        env: { PW_CHANNEL: chromium }
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7
+
+  infra:
+    name: Terraform checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with: { terraform_version: 1.17.3, terraform_wrapper: false }
+      - name: Format
+        run: terraform fmt -check -recursive -diff infra
+      - name: Validate (no AWS access needed)
+        run: |
+          for dir in infra/bootstrap infra/envs/prod; do
+            terraform -chdir="$dir" init -backend=false -input=false -no-color > /dev/null
+            terraform -chdir="$dir" validate -no-color
+          done
+      - uses: terraform-linters/setup-tflint@v6
+        with: { tflint_version: v0.66.0 }
+      - name: Lint
+        working-directory: infra
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+        run: |
+          tflint --init
+          tflint --recursive --config "$PWD/.tflint.hcl" --format compact
+      # Accepted findings, each with its reason, are in infra/.trivyignore.yaml.
+      - name: Security scan (Trivy, HIGH and CRITICAL)
+        run: >-
+          docker run --rm -v "$PWD/infra:/src" -w /src aquasec/trivy:0.77.0
+          config --quiet --severity HIGH,CRITICAL --ignorefile .trivyignore.yaml --exit-code 1 .
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: docker/setup-buildx-action@v4
+      - name: Build the production image (not pushed)
+        uses: docker/build-push-action@v7
+        with:
+          context: .
+          push: false
+          tags: papertrade:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

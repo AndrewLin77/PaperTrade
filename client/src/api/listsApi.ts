@@ -1,8 +1,10 @@
-// listsApi — find, get, drafts, create, save, publish, addItem, copy, remove, like, unlike.
+// listsApi — find, get, drafts, create, save, publish, addItem, copy, remove, like, unlike, download.
 import {
   listQueryString,
   type AddToListRequest,
   type DraftSummary,
+  type ExportFormat,
+  type ExportLink,
   type LikeState,
   type ListCardView,
   type ListContent,
@@ -26,4 +28,5 @@ export const listsApi = {
   remove: (id: number) => api.delete<void>(path(id)),
   like: (id: number) => api.put<LikeState>(`${path(id)}/like`),
   unlike: (id: number) => api.delete<LikeState>(`${path(id)}/like`),
+  download: (id: number, format: ExportFormat) => api.post<ExportLink>(`${path(id)}/export`, { format }),
 };

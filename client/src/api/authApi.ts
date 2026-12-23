@@ -1,6 +1,31 @@
 // authApi — register, login, logout, me, updateAccount.
 import type { Me } from '@papertrade/shared';
-import { api } from './ApiClient';
+import { api, ApiError } from './ApiClient';
+
+interface UploadTicket {
+  uploadId: string;
+  url: string;
+  headers: Record<string, string>;
+}
+
+/**
+ * Sends an avatar straight to file storage and returns the upload ID to save with the form. The
+ * server signs a URL for exactly this type and size; it checks the bytes themselves on save.
+ */
+async function uploadAvatar(file: File): Promise<string> {
+  const ticket = await api.post<UploadTicket>('/uploads/avatar', { contentType: file.type, size: file.size });
+  let res: Response;
+  try {
+    res = await fetch(ticket.url, { method: 'PUT', headers: ticket.headers, body: file });
+  } catch {
+    res = new Response(null, { status: 0 });
+  }
+  if (!res.ok) {
+    const message = 'The image could not be uploaded. Please try again.';
+    throw new ApiError(res.status, 'UPLOAD_FAILED', message, { avatar: message });
+  }
+  return ticket.uploadId;
+}
 
 export interface RegisterInput {
   email: string;
@@ -28,26 +53,16 @@ export const authApi = {
 
   logout: () => api.post<void>('/auth/logout'),
 
-  register: (input: RegisterInput) => {
-    const form = new FormData();
-    form.set('email', input.email);
-    form.set('username', input.username);
-    form.set('password', input.password);
-    form.set('confirmPassword', input.confirmPassword);
-    if (input.avatar) form.set('avatar', input.avatar);
-    return api.post<{ ok: true }>('/auth/register', form);
+  register: async ({ avatar, ...fields }: RegisterInput) => {
+    const avatarUpload = avatar ? await uploadAvatar(avatar) : undefined;
+    return api.post<{ ok: true }>('/auth/register', { ...fields, avatarUpload });
   },
 
-  updateAccount: (input: UpdateAccountInput) => {
-    const form = new FormData();
-    form.set('username', input.username);
-    form.set('sharePortfolio', String(input.sharePortfolio));
-    form.set('currentPassword', input.currentPassword);
-    form.set('newPassword', input.newPassword);
-    form.set('confirmPassword', input.confirmPassword);
-    if (input.avatar === 'remove') form.set('removeAvatar', 'true');
-    else if (input.avatar) form.set('avatar', input.avatar);
-    return api.patch<{ user: Me }>('/account', form).then((r) => r.user);
+  updateAccount: async ({ avatar, ...fields }: UpdateAccountInput) => {
+    const avatarUpload = avatar instanceof File ? await uploadAvatar(avatar) : undefined;
+    return api
+      .patch<{ user: Me }>('/account', { ...fields, avatarUpload, removeAvatar: avatar === 'remove' })
+      .then((r) => r.user);
   },
 };
 

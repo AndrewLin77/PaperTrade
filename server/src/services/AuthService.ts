@@ -1,24 +1,21 @@
 // AuthService — register, login, me, updateAccount (spec 2.1–2.3, 2.31).
 import {
-  collectErrors, isChangingPassword, validateAvatar, validateCreateAccount, validateEditAccount,
+  isChangingPassword, validateCreateAccount, validateEditAccount,
   type CreateAccountInput, type EditAccountInput, type Me,
 } from '@papertrade/shared';
 import type { Database } from '../db/Database';
 import type { Hasher } from '../adapters/PasswordHasher';
-import { AuthError, ConflictError, NotFoundError, ValidationError } from '../errors/AppError';
+import { AuthError, ConflictError, NotFoundError, ServiceUnavailableError, ValidationError } from '../errors/AppError';
 import type { UserRepository } from '../repositories/UserRepository';
-
-/** An uploaded image whose type was already checked from its bytes (see uploadAvatar). */
-export interface AvatarUpload {
-  mimetype: string;
-  size: number;
-  buffer: Buffer;
-}
+import type { AvatarStorage } from './AvatarStorage';
 
 export interface UpdateAccountInput extends EditAccountInput {
   sharePortfolio?: boolean;
   removeAvatar?: boolean;
 }
+
+/** Something to tell when cleaning up an old file fails; it never fails the request. */
+export type CleanupLog = (err: unknown, what: string) => void;
 
 const BAD_CREDENTIALS = 'Incorrect email or password.';
 
@@ -30,17 +27,23 @@ export class AuthService {
     private readonly db: Pick<Database, 'transaction'>,
     private readonly users: UserRepository,
     private readonly hasher: Hasher,
+    private readonly avatarStorage: AvatarStorage | null = null,
+    private readonly logCleanup: CleanupLog = () => {},
   ) {}
 
+  private avatars(): AvatarStorage {
+    if (!this.avatarStorage) throw new ServiceUnavailableError('STORAGE_UNAVAILABLE', 'Avatar uploads are not available right now.');
+    return this.avatarStorage;
+  }
+
   /** Creates the account (spec 2.1). Does not log the user in. */
-  async register(input: CreateAccountInput, avatar?: AvatarUpload): Promise<number> {
+  /** @param avatarUpload An upload ID from AvatarStorage.ticket, already uploaded by the browser. */
+  async register(input: CreateAccountInput, avatarUpload?: string): Promise<number> {
     const email = input.email.trim();
     const username = input.username.trim();
-    const errors = {
-      ...validateCreateAccount({ ...input, email }),
-      ...collectErrors({ avatar: avatar ? validateAvatar(avatar) : null }),
-    };
+    const errors = validateCreateAccount({ ...input, email });
     if (Object.keys(errors).length > 0) throw new ValidationError('INVALID', 'Please fix the highlighted fields.', errors);
+    const avatarType = avatarUpload ? await this.avatars().check(avatarUpload) : null;
 
     const passwordHash = await this.hasher.hash(input.password);
     return this.db.transaction(async (tx) => {
@@ -51,7 +54,7 @@ export class AuthService {
           email: 'An account with this email already exists.',
         });
       }
-      if (avatar) await users.setAvatar(id, { mimeType: avatar.mimetype, data: avatar.buffer });
+      if (avatarUpload && avatarType) await this.avatars().publish(avatarUpload, id, await users.nextAvatarVersion(id), avatarType);
       return id;
     });
   }
@@ -69,24 +72,33 @@ export class AuthService {
   }
 
   /** Spec 2.3: email cannot change; a new password needs the current one. */
-  async updateAccount(id: number, input: UpdateAccountInput, avatar?: AvatarUpload): Promise<Me> {
-    const errors = {
-      ...validateEditAccount(input),
-      ...collectErrors({ avatar: avatar ? validateAvatar(avatar) : null }),
-    };
+  async updateAccount(id: number, input: UpdateAccountInput, avatarUpload?: string): Promise<Me> {
+    const errors = validateEditAccount(input);
     if (Object.keys(errors).length > 0) throw new ValidationError('INVALID', 'Please fix the highlighted fields.', errors);
+    const avatarType = avatarUpload ? await this.avatars().check(avatarUpload) : null;
 
     const passwordHash = isChangingPassword(input) ? await this.replacementHash(id, input) : undefined;
 
-    return this.db.transaction(async (tx) => {
+    let replaced = 0; // the avatar version this save replaces, whose file can go once it commits
+    const me = await this.db.transaction(async (tx) => {
       const users = this.users.withTx(tx);
+      const before = await users.findById(id);
+      if (!before) throw new NotFoundError('NOT_FOUND', 'Account not found.');
       await users.update(id, { username: input.username.trim(), passwordHash, sharePortfolio: input.sharePortfolio });
-      if (avatar) await users.setAvatar(id, { mimeType: avatar.mimetype, data: avatar.buffer });
-      else if (input.removeAvatar) await users.removeAvatar(id);
-      const me = await users.findById(id);
-      if (!me) throw new NotFoundError('NOT_FOUND', 'Account not found.');
-      return me;
+      if (avatarUpload && avatarType) {
+        // Published before the commit: if the copy fails, nothing changes and the old avatar stays.
+        await this.avatars().publish(avatarUpload, id, await users.nextAvatarVersion(id), avatarType);
+        replaced = before.avatarVersion;
+      } else if (input.removeAvatar && before.avatarVersion > 0) {
+        await users.clearAvatar(id);
+        replaced = before.avatarVersion;
+      }
+      return (await users.findById(id))!;
     });
+    if (replaced > 0 && this.avatarStorage) {
+      await this.avatarStorage.remove(id, replaced).catch((err) => this.logCleanup(err, `old avatar ${id}/${replaced}`));
+    }
+    return me;
   }
 
   /**

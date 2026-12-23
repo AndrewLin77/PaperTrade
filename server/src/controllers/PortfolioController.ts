@@ -1,9 +1,11 @@
 // PortfolioController — GET /portfolio, /portfolio/trades, /portfolio/account/:symbol;
-// POST /portfolio/orders, /portfolio/reset. Every route needs a logged-in user and acts on that user only.
+// POST /portfolio/orders, /portfolio/reset, /portfolio/trades/export. Every route needs a logged-in user and acts on that user only.
 import { requireAuth } from '../middleware/requireAuth';
 import type { SecurityRepository } from '../repositories/SecurityRepository';
 import type { TradingService } from '../services/TradingService';
 import { BaseController } from './BaseController';
+import { ServiceUnavailableError } from '../errors/AppError';
+import { parseFormat, type ExportService } from '../services/ExportService';
 
 const pageParam = (v: unknown): number => {
   const n = typeof v === 'string' && /^\d{1,6}$/.test(v) ? Number(v) : 1;
@@ -11,7 +13,11 @@ const pageParam = (v: unknown): number => {
 };
 
 export class PortfolioController extends BaseController {
-  constructor(private readonly trading: TradingService, private readonly securities: Pick<SecurityRepository, 'latestDate'>) {
+  constructor(
+    private readonly trading: TradingService,
+    private readonly securities: Pick<SecurityRepository, 'latestDate'>,
+    private readonly exports: ExportService | null = null,
+  ) {
     super();
   }
 
@@ -19,6 +25,12 @@ export class PortfolioController extends BaseController {
     this.get('/portfolio', requireAuth, async (req) =>
       this.trading.portfolio(req.viewerId!, await this.securities.latestDate()),
     );
+
+    this.post('/portfolio/trades/export', requireAuth, async (req) => {
+      const format = parseFormat(req.body?.format);
+      if (!this.exports) throw new ServiceUnavailableError('STORAGE_UNAVAILABLE', 'Downloads are not available right now.');
+      return this.exports.trades(await this.trading.allTrades(req.viewerId!), format);
+    });
 
     this.get('/portfolio/trades', requireAuth, (req) => this.trading.trades(req.viewerId!, pageParam(req.query.page)));
 

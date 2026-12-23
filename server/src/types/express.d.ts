@@ -4,6 +4,8 @@ import 'express-session';
 declare module 'express-session' {
   interface SessionData {
     userId?: number;
+    /** Avatar upload tickets given to this session and not used yet (AuthController). */
+    avatarUploads?: string[];
   }
 }
 
