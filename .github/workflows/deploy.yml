@@ -2,7 +2,8 @@
 #   1. build the API image and push it to ECR, tagged with the commit
 #   2. release it on the API host through SSM Run Command (migrations, container swap, health check,
 #      automatic rollback; see infra/modules/app/deploy.sh)
-#   3. publish the client from the same image to the web bucket and refresh CloudFront
+#   3. upload the price Lambdas' code (lambdas/), after the migrations they may depend on
+#   4. publish the client from the same image to the web bucket and refresh CloudFront
 #
 # AWS access is by GitHub OIDC: the job assumes an IAM role that trusts only this repository's
 # "production" environment, so no AWS keys are stored in GitHub. The one setting is the repository
@@ -58,6 +59,7 @@ jobs:
             echo "$key=$(jq -r ".$key" <<< "$config")" >> "$GITHUB_OUTPUT"
           done
           echo "image=$(jq -r .repository_url <<< "$config"):$SHA" >> "$GITHUB_OUTPUT"
+          echo "price_functions=$(jq -c '.price_functions // {}' <<< "$config")" >> "$GITHUB_OUTPUT"
 
       - uses: aws-actions/amazon-ecr-login@v2
 
@@ -106,6 +108,25 @@ jobs:
             --query '[StandardOutputContent, StandardErrorContent]' --output text
           echo "Deploy command finished: $status"
           [ "$status" = Success ]
+
+      - uses: actions/setup-node@v7
+        if: steps.config.outputs.price_functions != '{}'
+        with: { node-version: 24, cache: npm }
+
+      - name: Publish the price jobs
+        if: steps.config.outputs.price_functions != '{}'
+        env: { PRICE_FUNCTIONS: '${{ steps.config.outputs.price_functions }}' }
+        run: |
+          npm ci --no-audit --no-fund
+          npm run build:lambdas
+          # The list is read on its own descriptor, so nothing in the loop can swallow it from stdin.
+          while read -r folder function <&3; do
+            (cd "lambdas/dist/$folder" && zip -qr "$RUNNER_TEMP/$folder.zip" .)
+            aws lambda update-function-code --function-name "$function" \
+              --zip-file "fileb://$RUNNER_TEMP/$folder.zip" --query CodeSha256 --output text
+            aws lambda wait function-updated-v2 --function-name "$function"
+            echo "Updated $function"
+          done 3< <(jq -r 'to_entries[] | "\(.key) \(.value)"' <<< "$PRICE_FUNCTIONS")
 
       # The client comes out of the image just released, so the two always match.
       - name: Publish the client

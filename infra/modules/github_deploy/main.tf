@@ -96,6 +96,13 @@ resource "aws_iam_role_policy" "deploy" {
         Resource = var.web_bucket_arn
       },
       {
+        # The price Lambdas' code (lambdas/), built and uploaded with each release.
+        Sid      = "PublishPriceJobs"
+        Effect   = "Allow"
+        Action   = ["lambda:UpdateFunctionCode", "lambda:GetFunction", "lambda:GetFunctionConfiguration"]
+        Resource = var.lambda_function_arns
+      },
+      {
         Sid      = "RefreshEdge"
         Effect   = "Allow"
         Action   = ["cloudfront:CreateInvalidation", "cloudfront:GetInvalidation"]

@@ -61,5 +61,23 @@ resource "aws_ssm_parameter" "deploy_config" {
     image_tag_param    = aws_ssm_parameter.image_tag.name
     site_url           = module.edge.site_url
     api_log_group_name = module.app.log_group_name
+    # lambdas/dist/<folder> => function, for the step that uploads the code.
+    price_functions = {
+      fetch-prices = module.jobs.fetch_function_name
+      load-prices  = module.jobs.load_function_name
+    }
   })
+}
+
+# The Massive API key, for fetch-prices. Terraform creates it with a placeholder and never reads it back,
+# so the key stays out of tfvars and state: put it in with aws ssm put-parameter (infra/README.md). Not
+# under env/, so the API container never sees it.
+resource "aws_ssm_parameter" "massive_api_key" {
+  name        = "${local.parameter_prefix}/massive-api-key"
+  description = "Massive API key for the fetch-prices Lambda; set by hand"
+  type        = "SecureString"
+  value       = "change-me"
+  lifecycle {
+    ignore_changes = [value]
+  }
 }

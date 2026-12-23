@@ -7,3 +7,5 @@ crash.log
 *.tfvars
 !*.tfvars.example
 backend.hcl
+# Placeholder code archive for the price Lambdas, written by terraform plan (modules/jobs)
+.placeholder.zip

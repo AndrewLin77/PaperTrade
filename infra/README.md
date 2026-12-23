@@ -10,8 +10,11 @@ Browser ──HTTPS──> CloudFront (https://<id>.cloudfront.net)
                     └─ everything else -> S3 web bucket (the built client; client routes get index.html)
 EC2 (public subnet) ──TLS──> RDS PostgreSQL 18, db.t4g.micro (private subnets)
 EC2 ──> S3 media bucket (instance role; the browser PUTs avatars there with pre-signed URLs)
-GitHub Actions ──OIDC──> deploy role: ECR push, SSM Run Command on the host, S3 sync, invalidation
-CloudWatch Logs -> 5xx metric -> alarm -> SNS email; host auto-recovery; AWS Budget alert
+EventBridge Scheduler (weekdays 18:30 New York)
+  └─> Lambda fetch-prices (no VPC) ── Massive API ──> S3 raw bucket: raw/massive/grouped/<date>.json
+        └─ S3 event ─> Lambda load-prices (private subnets) ──TLS──> RDS; reads S3 via the gateway endpoint
+GitHub Actions ──OIDC──> deploy role: ECR push, SSM Run Command on the host, Lambda code, S3 sync, invalidation
+CloudWatch Logs -> 5xx metric -> alarm -> SNS email; Lambda error alarms; host auto-recovery; AWS Budget alert
 ```
 
 | Folder | What it holds |
@@ -20,9 +23,10 @@ CloudWatch Logs -> 5xx metric -> alarm -> SNS email; host auto-recovery; AWS Bud
 | `envs/prod/` | The production stack; wires the modules and holds the SSM parameters |
 | `modules/network` | VPC, 2 public + 2 private subnets, S3 gateway endpoint, no NAT |
 | `modules/database` | RDS PostgreSQL, its security group, the `DATABASE_URL` SecureString |
-| `modules/storage` | The web and media buckets; 1-day expiry for `uploads/` and `exports/` |
+| `modules/storage` | The web, media and raw (price archive) buckets; 1-day expiry for `uploads/` and `exports/` |
 | `modules/app` | ECR, the EC2 host, its role, security group and Elastic IP, the [deploy script](modules/app/deploy.sh) |
 | `modules/edge` | CloudFront, the SPA routing function, security headers, bucket policies, media CORS |
+| `modules/jobs` | The daily price import: the two Lambdas, their schedule, S3 trigger, roles and alarms |
 | `modules/observability` | Alarms, the SNS email topic, the monthly budget |
 | `modules/github_deploy` | The role GitHub Actions assumes to deploy |
 
@@ -30,7 +34,8 @@ CloudWatch Logs -> 5xx metric -> alarm -> SNS email; host auto-recovery; AWS Bud
 
 On an account in its free period, the free tier or the free plan's credits cover all of this: EC2 t3.micro, RDS db.t4g.micro with 20 GB,
 the public IPv4 address, S3, ECR (under 500 MB) and CloudWatch within limits. CloudFront (1 TB a
-month), SSM standard parameters, CloudFront Functions and three alarms are free with no time limit.
+month), SSM standard parameters, CloudFront Functions, five alarms, Lambda (a few minutes of compute
+a month against a free million requests) and EventBridge Scheduler are free with no time limit.
 After the free period it costs roughly $25 a month (EC2 ~$8, RDS ~$13, IPv4 ~$4). The budget alert
 emails you when the month's forecast passes `monthly_budget_usd` ($1 by default), and
 `terraform destroy` takes it all down (see the last section).
@@ -67,6 +72,13 @@ terraform apply tfplan                          # about 15 minutes, mostly RDS a
 
 AWS emails `alert_email` a subscription confirmation for the alarms; click the link.
 
+Then give the price import your Massive API key. Terraform creates the parameter with a placeholder
+and never reads it back, so the key is not in `terraform.tfvars` or the state:
+
+```sh
+aws ssm put-parameter --name /papertrade/prod/massive-api-key --type SecureString --overwrite --value <key>
+```
+
 ## 3. Deploy the app
 
 ```sh
@@ -81,7 +93,9 @@ From then on, every push to `main` that passes CI deploys itself ([deploy.yml](.
    The script refreshes the environment from SSM, applies migrations, replaces the container and
    waits for `/api/health`. If the new container is not healthy within a minute, it starts the previous
    image again and the workflow fails.
-3. It copies the client out of the same image to the web bucket and invalidates CloudFront.
+3. It builds [lambdas/](../lambdas) and uploads the two price functions' code. Terraform created them
+   with placeholder code and leaves the code alone after that.
+4. It copies the client out of the same image to the web bucket and invalidates CloudFront.
 
 Open the `site_url` output. The first deploy applies the schema, but the database has no market data
 or users yet. Load them as in the next section.
@@ -112,9 +126,26 @@ npm run import:fundamentals
 npm run seed                 # sample users, lists, comments and trades
 ```
 
-(PowerShell: `$env:DATABASE_URL = '...'`.) To add new trading days, rerun `npm run import:prices`
-the same way; it fetches only the days that are missing. Check the Massive plan's terms before making
-price data public.
+(PowerShell: `$env:DATABASE_URL = '...'`.) Check the Massive plan's terms before making price data public.
+
+## 5. New prices every day
+
+After that first load, new trading days arrive by themselves:
+
+1. EventBridge Scheduler runs **fetch-prices** at 18:30 New York time on weekdays, after Massive's free
+   plan publishes the day. It looks back a week and fetches each weekday whose file is not in the raw
+   bucket yet (normally just today), so a missed day is picked up the next evening. If today is not
+   published yet, it leaves it for the next run.
+2. Each new file, `raw/massive/grouped/<date>.json`, starts **load-prices** inside the VPC. It imports
+   that date with the same `PriceImporter` as `npm run import:prices`, then rebuilds the snapshots.
+
+Why two functions: a Lambda inside the VPC can reach RDS but not the internet without a NAT gateway
+(about $32 a month), and one outside can reach Massive but not the private database. The raw bucket
+joins them, and keeps every day's file so it can be loaded again. The loader has no route to SSM (that
+would need a paid interface endpoint), so its `DATABASE_URL` is an environment variable, encrypted at
+rest by Lambda.
+
+A failed run is retried once, then the function's alarm emails you.
 
 ## Operating it
 
@@ -126,6 +157,9 @@ price data public.
 | Roll back | Re-run the Deploy workflow of an earlier commit (Actions → Deploy → Re-run) |
 | Change configuration | Change Terraform (`envs/prod/parameters.tf`), apply, then redeploy |
 | Replace the host | `terraform apply -replace=module.app.aws_instance.api`. It rebuilds itself from SSM and ECR |
+| Fetch prices now | `aws lambda invoke --function-name papertrade-prod-fetch-prices out.json` |
+| Price job logs | `aws logs tail /aws/lambda/papertrade-prod-fetch-prices` (or `-load-prices`) |
+| Load a day again | Copy its file over itself, which starts load-prices: `f=s3://papertrade-prod-raw-<account id>/raw/massive/grouped/<date>.json; aws s3 cp $f $f --metadata-directive REPLACE --content-type application/json` |
 
 ## Security notes
 
@@ -135,10 +169,14 @@ price data public.
   an EC2 hostname cannot get a public certificate. With a custom domain, add a certificate to the host
   (for example Caddy with Let's Encrypt on `origin.<domain>`) and set the API origin to `https-only`.
 - Secrets (`DATABASE_URL`, `SESSION_SECRET`) are SSM SecureStrings. Terraform generates them, and they
-  are also in the Terraform state, which is in the private, encrypted, versioned state bucket.
-- The API verifies the database's certificate (`sslmode=verify-full` against the RDS CA bundle).
+  are also in the Terraform state, which is in the private, encrypted, versioned state bucket. The
+  Massive key is set by hand and never in the state. The price loader's `DATABASE_URL` is a Lambda
+  environment variable (see section 5), readable by anyone who may read the function's configuration.
+- The API and the price loader verify the database's certificate (`sslmode=verify-full` against the
+  RDS CA bundle, which the loader's code package includes).
 - The host requires IMDSv2. Its role can read only this app's parameters, pull only its image, and
-  write only to the media bucket.
+  write only to the media bucket. Each price function can touch only `raw/massive/grouped/` in the raw
+  bucket; the loader's security group allows PostgreSQL and S3, nothing else.
 - CI runs `terraform fmt`, `validate`, tflint and a Trivy scan. The findings accepted to stay free (a
   customer-managed KMS key, WAF, egress to AWS APIs) are listed with reasons in
   [.trivyignore.yaml](.trivyignore.yaml).

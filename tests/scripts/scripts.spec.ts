@@ -15,6 +15,7 @@ import { FundamentalsImporter, nearestQuarter } from '../../scripts/src/import/F
 import { PriceImporter } from '../../scripts/src/import/PriceImporter';
 import { UniverseImporter } from '../../scripts/src/import/UniverseImporter';
 import { installInventedMarket } from '../fixtures/inventedMarket';
+import { RolledBack } from '../fixtures/rolledBack';
 import { TestDatabase, testDatabaseUrl } from '../fixtures/testDatabase';
 
 const FIXTURES = fileURLToPath(new URL('../fixtures/edgar/', import.meta.url));
@@ -154,41 +155,6 @@ describe.skipIf(!url)('Import Fundamentals (2.34) on the TEST database', () => {
   });
 });
 
-/**
- * One TEST-database connection inside a transaction that is rolled back at the end, so these imports can
- * empty and refill the market tables without disturbing the invented market other tests use. Each
- * importer transaction becomes a savepoint, which keeps its all-or-nothing behaviour.
- */
-class RolledBack {
-  private constructor(private readonly client: pg.PoolClient) {}
-
-  static async open(pool: pg.Pool): Promise<RolledBack> {
-    const client = await pool.connect();
-    await client.query('BEGIN');
-    return new RolledBack(client);
-  }
-
-  query<R extends pg.QueryResultRow = any>(text: string, params?: unknown[]) {
-    return this.client.query<R>(text, params);
-  }
-
-  async transaction<T>(fn: (tx: pg.PoolClient) => Promise<T>): Promise<T> {
-    await this.client.query('SAVEPOINT import_step');
-    try {
-      const result = await fn(this.client);
-      await this.client.query('RELEASE SAVEPOINT import_step');
-      return result;
-    } catch (err) {
-      await this.client.query('ROLLBACK TO SAVEPOINT import_step');
-      throw err;
-    }
-  }
-
-  async close(): Promise<void> {
-    await this.client.query('ROLLBACK').catch(() => {});
-    this.client.release();
-  }
-}
 
 const FIXTURE_ROOT = fileURLToPath(new URL('../fixtures/', import.meta.url));
 /** The invented filler symbols' three letters, as the fixture files were generated (0 → AAA, 27 → ABB). */

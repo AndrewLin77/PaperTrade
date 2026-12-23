@@ -38,6 +38,10 @@ and trade with $100,000 of simulated money against real daily closing prices.
   run is a single transaction that writes nothing on failure. A rate limiter respects the free
   plan's 5 requests a minute, and the price import can be stopped and resumed: it fetches only the
   dates it is missing.
+- **Scheduled, serverless price import.** In AWS, EventBridge Scheduler runs a Lambda each weekday
+  evening that saves the day's prices to an S3 archive; the new file triggers a second Lambda inside the
+  VPC that loads it into PostgreSQL with the same importer the CLI uses. Splitting the two avoids a NAT
+  gateway, so it stays free, and any day can be loaded again from its archived file.
 - **Layered API.** Controllers → services → repositories, with a typed error hierarchy, request
   validation and SQL migrations.
 - **Shared domain rules.** Trading rules, list policy and validators live in one `shared/` package
@@ -167,8 +171,8 @@ steps in section 4. To use your existing database instead, set
 ### Or deploy it to AWS
 
 [`infra/`](infra/README.md) defines the whole AWS deployment in Terraform: CloudFront in front of the
-client in S3 and the API on EC2, RDS PostgreSQL, the S3 media bucket, alarms and a budget alert, sized
-for the free tier. GitHub Actions deploys every push to `main` that passes CI, assuming an IAM role
+client in S3 and the API on EC2, RDS PostgreSQL, the S3 media bucket, the scheduled price-import
+Lambdas, alarms and a budget alert, sized for the free tier. GitHub Actions deploys every push to `main` that passes CI, assuming an IAM role
 through OIDC. [infra/README.md](infra/README.md) walks through the first setup.
 
 The sample users' passwords above are public, so a deployment sets `DEMO_READ_ONLY=true`: anyone can
@@ -202,7 +206,8 @@ Every sample trade was made at a real imported closing price and follows the tra
 Rerun `npm run import:prices` (it fetches only the days you don't have) and, now and then,
 `npm run import:fundamentals` (it replaces the old figures). `npm run import:universe` is safe to
 rerun and never duplicates. `npm run snapshots` rebuilds the per-stock summaries from stored prices,
-though the price import already does this.
+though the price import already does this. (In AWS, new prices arrive by themselves every weekday
+evening: see [infra/README.md](infra/README.md#5-new-prices-every-day).)
 
 Price data must not be committed or redistributed: each person imports their own copy with their own
 key. `.env`, `data/` and database dumps are ignored by git.
@@ -238,4 +243,6 @@ npm run test:e2e         # end-to-end tests (Playwright), about 1 minute
 | `server/` | Express API: controllers → services → repositories, middleware, error hierarchy, SQL migrations |
 | `client/` | React (Vite) app: screens, modals, components, API facade, contexts, Edit List undo/redo |
 | `scripts/`| Developer npm scripts: import universe/prices/fundamentals, generate/reset sample data |
+| `lambdas/`| The AWS price import: fetch-prices (Massive → S3 archive) and load-prices (S3 → PostgreSQL), bundled by `npm run build:lambdas` |
+| `infra/`  | Terraform for the AWS deployment ([infra/README.md](infra/README.md)) |
 | `tests/`  | Unit and integration tests (Vitest), import and seed tests with fixtures in each provider's format, and Playwright end-to-end specs (one per use-case group) |

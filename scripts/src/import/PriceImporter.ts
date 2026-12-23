@@ -23,26 +23,37 @@ export class PriceImporter {
   }
 
   async run(): Promise<void> {
-    const universe = await this.universe();
-    if (universe.size === 0) throw new Error('No securities in the database. Run `npm run import:universe` first.');
-
     const pending = await this.pendingDates();
     if (pending.length === 0) {
       this.log.log('Prices are up to date.');
     } else {
       this.log.log(`${pending.length} date(s) to import (${pending.at(-1)} … ${pending[0]}), about ${Math.ceil(pending.length / 5)} min at 5 requests/min.`);
     }
+    await this.importDates(pending);
+  }
+
+  /**
+   * Imports the given dates in order, then rebuilds the snapshots. run() passes every pending date; the
+   * load-prices Lambda passes the one date whose file just arrived in S3.
+   */
+  async importDates(dates: readonly string[]): Promise<void> {
+    const universe = await this.universe();
+    if (universe.size === 0) throw new Error('No securities in the database. Run `npm run import:universe` first.');
 
     let done = 0;
-    for (const date of pending) {
+    for (const date of dates) {
       const rows = await this.importDate(date, universe);
       done++;
       const what = rows === null ? 'not published yet, will retry next run' : rows === 0 ? 'no trading (holiday)' : `${rows} prices`;
-      this.log.log(`  [${done}/${pending.length}] ${date}: ${what}`);
+      this.log.log(`  [${done}/${dates.length}] ${date}: ${what}`);
     }
 
     this.log.log('Rebuilding snapshots…');
-    const n = await this.db.transaction((tx) => rebuildSnapshots(tx));
+    const n = await this.db.transaction(async (tx) => {
+      // One rebuild at a time: several dates' files can arrive together, each starting its own loader.
+      await tx.query("SELECT pg_advisory_xact_lock(hashtext('papertrade:rebuild-snapshots'))");
+      return rebuildSnapshots(tx);
+    });
     this.log.log(`Done. ${n} security snapshots.`);
   }
 
