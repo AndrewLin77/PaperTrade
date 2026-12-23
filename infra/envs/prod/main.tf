@@ -75,6 +75,7 @@ module "github_deploy" {
   name                        = local.name
   region                      = var.region
   github_repository           = var.github_repository
+  github_subject_prefix       = var.github_subject_prefix
   repository_arn              = module.app.repository_arn
   instance_arn                = module.app.instance_arn
   web_bucket_arn              = module.storage.web_bucket.arn

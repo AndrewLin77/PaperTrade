@@ -11,6 +11,16 @@ variable "github_repository" {
   type        = string
 }
 
+variable "github_subject_prefix" {
+  description = <<-EOT
+    Start of the OIDC token's sub claim, before ":environment:...". GitHub issues immutable subjects
+    ("repo:<owner>@<owner id>/<name>@<repo id>") when the repository has them on, which this one does
+    (GET repos/<owner>/<name>/actions/oidc/customization/sub); null means the classic "repo:<owner>/<name>".
+  EOT
+  type        = string
+  default     = null
+}
+
 variable "github_environment" {
   description = "GitHub environment the deploy job runs in."
   type        = string

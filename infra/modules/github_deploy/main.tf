@@ -21,7 +21,7 @@ resource "aws_iam_role" "deploy" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repository}:environment:${var.github_environment}"
+          "token.actions.githubusercontent.com:sub" = "${local.subject_prefix}:environment:${var.github_environment}"
         }
       }
     }]
@@ -29,7 +29,8 @@ resource "aws_iam_role" "deploy" {
 }
 
 locals {
-  account_id = data.aws_caller_identity.current.account_id
+  account_id     = data.aws_caller_identity.current.account_id
+  subject_prefix = coalesce(var.github_subject_prefix, "repo:${var.github_repository}")
 }
 
 resource "aws_iam_role_policy" "deploy" {
