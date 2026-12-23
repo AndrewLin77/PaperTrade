@@ -20,6 +20,16 @@ variable "github_repository" {
   default     = "AndrewLin77/PaperTrade"
 }
 
+variable "github_subject_prefix" {
+  description = <<-EOT
+    The repository's OIDC subject prefix. It uses immutable subjects (owner and repository IDs), so the
+    deploy role must trust that form: gh api repos/<owner>/<name>/actions/oidc/customization/sub
+    shows it. Set null if the repository goes back to classic "repo:<owner>/<name>" subjects.
+  EOT
+  type        = string
+  default     = "repo:AndrewLin77@164393656/PaperTrade@1501456314"
+}
+
 variable "alert_email" {
   description = "Receives alarms and budget warnings. Keep it in terraform.tfvars (gitignored)."
   type        = string
