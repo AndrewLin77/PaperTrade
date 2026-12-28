@@ -12,8 +12,8 @@
     "start:prod": "node --enable-source-maps dist/index.js"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1196.0",
-    "@aws-sdk/s3-request-presigner": "^3.1196.0",
+    "@aws-sdk/client-s3": "^3.1197.0",
+    "@aws-sdk/s3-request-presigner": "^3.1197.0",
     "@papertrade/shared": "*",
     "bcryptjs": "^2.4.3",
     "connect-pg-simple": "^10.0.0",
